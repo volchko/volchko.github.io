@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="AI-assisted hackers hit NASA, Energy and about 80 government bodies">
+<meta property="og:description" content="Reuters reviewed exposed hacker logs showing two attackers used AI tools to exploit a just-patched Microsoft IIS web server flaw, hitting NASA, the Energy Department, the Patent Office and nearly 80 other federal, state and local bodies. Reuters could not confirm how deep the intrusions went; at NASA the logs point to stolen credentials and mailbox files.">
+<title>AI-assisted hackers hit NASA, Energy and about 80 government bodies</title>
+<style>
+  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
+  :root {
+    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
+    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
+    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
+    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
+      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
+      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
+      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 640px; margin: 0 auto;
+  }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grow { flex: 1; min-width: 0; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
+  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+
+  /* --- Top bar and tab bar --- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
+  .top .right { display: flex; gap: 8px; align-items: center; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .tabs a.on { color: var(--text); background: var(--raised); }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
+    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+
+  /* --- Cards --- */
+  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
+  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row.wrap { flex-wrap: wrap; gap: 8px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .ttl { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
+  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
+    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
+  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
+  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
+  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+
+  /* Minutes this week by kind of work. */
+  .kinds { display: grid; gap: 8px; margin-top: 12px; }
+  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+
+  /* --- Buttons and inputs --- */
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
+    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+  .btn.wide { width: 100%; }
+  .btn.good { background: var(--green); color: var(--on); }
+  .btn.bad { background: var(--red); color: var(--on); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
+  textarea { min-height: 80px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* --- Lists --- */
+  .items { margin-top: 12px; border-top: 1px solid var(--line); }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; }
+  .item.done .t { color: var(--muted); }
+  .item .s { color: var(--muted); font-size: 13px; }
+  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
+  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .st.read, .st.done { background: var(--green); border-color: var(--green); }
+  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
+  .warn { --c: var(--amber); }
+  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+
+  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
+  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
+  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .grid i.done { background: var(--c); }
+  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+
+  /* --- Lesson and item pages --- */
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumb a { color: var(--muted); }
+  .prose { font-size: 16px; line-height: 1.6; }
+  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
+  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
+  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
+  img.media { background: transparent; border: 1px solid var(--line); }
+  audio { width: 100%; }
+  .media-item { margin-top: 12px; }
+  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .media-item .label b { color: var(--text); font-weight: 600; }
+  .media-item .meter { margin-top: 8px; }
+  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
+  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+  ul.links { margin: 0; padding: 0; list-style: none; }
+  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
+  ul.links li:first-child { border-top: 0; }
+  .lab ol { margin: 8px 0; padding-left: 20px; }
+  .lab li { margin-bottom: 4px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* --- Questions --- */
+  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
+  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
+  .choice.picked { border-color: var(--c); }
+  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
+  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
+  .feedback { margin: 8px 0 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .error { --c: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pager .btn { min-width: 0; }
+  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pager .next { grid-column: 2; }
+  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
+  dl.legend dd { margin: 0; color: var(--soft); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">AI-assisted hackers hit NASA, Energy and about 80 government bodies</div><div class="sub">Mon, Dec 14, 2026 · 4 min · 8 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">Reuters backs the core claim of two hackers using AI tools against about 80 government bodies including NASA and Energy, but most victims are state and local, the severity is unknown, and the &#x27;3rd attack in 2 weeks&#x27; count is Rowan&#x27;s own.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<p>On December 14, <a href="https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/">Reuters reported</a> that a fresh wave of AI-assisted hacks hit NASA, the Department of Energy and the Patent Office, along with nearly 80 other federal, state and local government bodies. Named victims include federal courts, the National Park Service, Oak Ridge National Laboratory, the Nevada National Security Site, Kentucky's state government, and health and environment departments in Mississippi and New Mexico.</p>
+<p>Reuters found out because the two hackers left their own data exposed on the internet. Security firms SocRadar, Hudson Rock and Infrawatch spotted it, and Reuters reviewed the logs, which listed victims and gave a step-by-step account of how the attackers' AI tools helped them. At NASA, the logs point to stolen credentials and mailbox files.</p>
+<h2>How it works</h2>
+<p>The way in was not some new AI trick. It was a critical bug in Microsoft's IIS web server software, nicknamed NemesIIS, that lets an attacker take over a server without logging in. Microsoft shipped a fix on December 8. According to a <a href="https://www.vectra.ai/blog/nemesiis-artex-ran-full-attack-chains-hours-after-the-first-exploit">timeline compiled by Vectra</a>, the first attacks came the next morning, and the first runs of an AI attack framework followed about four and a half hours later.</p>
+<p>Security firms tie much of the campaign to ARTEX, an open-source framework that runs a penetration test on its own. An operator names a target and a goal, and AI agents plan and carry out the steps: find vulnerable servers, break in, then look around. On one server, Microsoft watched agents spend about 21 minutes searching settings for keys, pulling account and password-hash data from a database and probing a cloud login endpoint. Agents can do that on hundreds of servers at once.</p>
+<p>That is the real shift. AI did not find the hole. It shrank the gap between "fix released" and "you are breached" to hours, and let two people work at the scale of a large crew. SocRadar's CEO told Reuters AI lets attackers move "up to 100 times faster than before."</p>
+<p>Patching late is not enough, either. Attackers who stole a server's keys or planted a web shell can come back even after the fix is installed.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's line matches Reuters: two hackers, AI tools, about 80 government victims including NASA and Energy. Three things to add. Most of the 80 are state and local bodies, not federal agencies. Reuters "could not immediately ascertain the severity of the intrusions," so "broke into" does not mean anything classified was touched. And the security firms put the two hackers' potential victims above 300, so 80 is the government slice Reuters could check.</p>
+<p>"3rd major AI-powered attack I've covered in under 2 weeks" is Rowan's own tally. Reuters separately reports that some security firms are so overloaded by AI-powered intrusions they are turning new clients away.</p>
+<h2>Why it matters</h2>
+<p>Attackers using AI tools exploited a security fix within hours of its release, so the window to patch keeps shrinking. Installing updates promptly matters more than ever, for organizations and for anyone who runs their own servers.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://www.staradvertiser.com/2026/12/14/breaking-news/nasa-energy-patent-agencies-hit-by-new-ai-hacking-wave/" target="_blank" rel="noopener">Full Reuters text, syndicated by the Honolulu Star-Advertiser</a></li><li><a href="https://www.vectra.ai/blog/nemesiis-artex-ran-full-attack-chains-hours-after-the-first-exploit" target="_blank" rel="noopener">Vectra: NemesIIS timeline and how ARTEX ran attack chains</a></li><li><a href="https://thenextweb.com/news/ai-hacks-nasa-us-agencies-microsoft-iis" target="_blank" rel="noopener">The Next Web: AI-powered hackers hit NASA and dozens of US agencies</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AAI-assisted%20hackers%20hit%20NASA%2C%20Energy%20and%20about%2080%20government%20bodies%20%282026-12-14%29%0A%0AReuters%20reviewed%20exposed%20hacker%20logs%20showing%20two%20attackers%20used%20AI%20tools%20to%20exploit%20a%20just-patched%20Microsoft%20IIS%20web%20server%20flaw%2C%20hitting%20NASA%2C%20the%20Energy%20Department%2C%20the%20Patent%20Office%20and%20nearly%2080%20other%20federal%2C%20state%20and%20local%20bodies.%20Reuters%20could%20not%20confirm%20how%20deep%20the%20intrusions%20went%3B%20at%20NASA%20the%20logs%20point%20to%20stolen%20credentials%20and%20mailbox%20files.%0A%0APrimary%20source%3A%20https%3A%2F%2Fwww.reuters.com%2Flegal%2Fgovernment%2Fus-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14%2F%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2014%2C%20%5BReuters%20reported%5D%28https%3A%2F%2Fwww.reuters.com%2Flegal%2Fgovernment%2Fus-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14%2F%29%20that%20a%20fresh%20wave%20of%20AI-assisted%20hacks%20hit%20NASA%2C%20the%20Department%20of%20Energy%20and%20the%20Patent%20Office%2C%20along%20with%20nearly%2080%20other%20federal%2C%20state%20and%20local%20government%20bodies.%20Named%20victims%20include%20federal%20courts%2C%20the%20National%20Park%20Service%2C%20Oak%20Ridge%20National%20Laboratory%2C%20the%20Nevada%20National%20Security%20Site%2C%20Kentucky%27s%20state%20government%2C%20and%20health%20and%20environment%20departments%20in%20Mississippi%20and%20New%20Mexico.%0A%0AReuters%20found%20out%20because%20the%20two%20hackers%20left%20their%20own%20data%20exposed%20on%20the%20internet.%20Security%20firms%20SocRadar%2C%20Hudson%20Rock%20and%20Infrawatch%20spotted%20it%2C%20and%20Reuters%20reviewed%20the%20logs%2C%20which%20listed%20victims%20and%20gave%20a%20step-by-step%20account%20of%20how%20the%20attackers%27%20AI%20tools%20helped%20them.%20At%20NASA%2C%20the%20logs%20point%20to%20stolen%20credentials%20and%20mailbox%20files.%0A%0A%23%23%20How%20it%20works%0A%0AThe%20way%20in%20was%20not%20some%20new%20AI%20trick.%20It%20was%20a%20critical%20bug%20in%20Microsoft%27s%20IIS%20web%20server%20software%2C%20nicknamed%20NemesIIS%2C%20that%20lets%20an%20attacker%20take%20over%20a%20server%20without%20logging%20in.%20Microsoft%20shipped%20a%20fix%20on%20December%208.%20According%20to%20a%20%5Btimeline%20compiled%20by%20Vectra%5D%28https%3A%2F%2Fwww.vectra.ai%2Fblog%2Fnemesiis-artex-ran-full-attack-chains-hours-after-the-first-exploit%29%2C%20the%20first%20attacks%20came%20the%20next%20morning%2C%20and%20the%20first%20runs%20of%20an%20AI%20attack%20framework%20followed%20about%20four%20and%20a%20half%20hours%20later.%0A%0ASecurity%20firms%20tie%20much%20of%20the%20campaign%20to%20ARTEX%2C%20an%20open-source%20framework%20that%20runs%20a%20penetration%20test%20on%20its%20own.%20An%20operator%20names%20a%20target%20and%20a%20goal%2C%20and%20AI%20agents%20plan%20and%20carry%20out%20the%20steps%3A%20find%20vulnerable%20servers%2C%20break%20in%2C%20then%20look%20around.%20On%20one%20server%2C%20Microsoft%20watched%20agents%20spend%20about%2021%20minutes%20searching%20settings%20for%20keys%2C%20pulling%20account%20and%20password-hash%20data%20from%20a%20database%20and%20probing%20a%20cloud%20login%20endpoint.%20Agents%20can%20do%20that%20on%20hundreds%20of%20servers%20at%20once.%0A%0AThat%20is%20the%20real%20shift.%20AI%20did%20not%20find%20the%20hole.%20It%20shrank%20the%20gap%20between%20%22fix%20released%22%20and%20%22you%20are%20breached%22%20to%20hours%2C%20and%20let%20two%20people%20work%20at%20the%20scale%20of%20a%20large%20crew.%20SocRadar%27s%20CEO%20told%20Reuters%20AI%20lets%20attackers%20move%20%22up%20to%20100%20times%20faster%20than%20before.%22%0A%0APatching%20late%20is%20not%20enough%2C%20either.%20Attackers%20who%20stole%20a%20server%27s%20keys%20or%20planted%20a%20web%20shell%20can%20come%20back%20even%20after%20the%20fix%20is%20installed.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20line%20matches%20Reuters%3A%20two%20hackers%2C%20AI%20tools%2C%20about%2080%20government%20victims%20including%20NASA%20and%20Energy.%20Three%20things%20to%20add.%20Most%20of%20the%2080%20are%20state%20and%20local%20bodies%2C%20not%20federal%20agencies.%20Reuters%20%22could%20not%20immediately%20ascertain%20the%20severity%20of%20the%20intrusions%2C%22%20so%20%22broke%20into%22%20does%20not%20mean%20anything%20classified%20was%20touched.%20And%20the%20security%20firms%20put%20the%20two%20hackers%27%20potential%20victims%20above%20300%2C%20so%2080%20is%20the%20government%20slice%20Reuters%20could%20check.%0A%0A%223rd%20major%20AI-powered%20attack%20I%27ve%20covered%20in%20under%202%20weeks%22%20is%20Rowan%27s%20own%20tally.%20Reuters%20separately%20reports%20that%20some%20security%20firms%20are%20so%20overloaded%20by%20AI-powered%20intrusions%20they%20are%20turning%20new%20clients%20away.%0A%0A%23%23%20Why%20it%20matters%0A%0AAttackers%20using%20AI%20tools%20exploited%20a%20security%20fix%20within%20hours%20of%20its%20release%2C%20so%20the%20window%20to%20patch%20keeps%20shrinking.%20Installing%20updates%20promptly%20matters%20more%20than%20ever%2C%20for%20organizations%20and%20for%20anyone%20who%20runs%20their%20own%20servers.%0A%0A%0AMore%20links%3A%0A-%20Full%20Reuters%20text%2C%20syndicated%20by%20the%20Honolulu%20Star-Advertiser%3A%20https%3A%2F%2Fwww.staradvertiser.com%2F2026%2F12%2F14%2Fbreaking-news%2Fnasa-energy-patent-agencies-hit-by-new-ai-hacking-wave%2F%0A-%20Vectra%3A%20NemesIIS%20timeline%20and%20how%20ARTEX%20ran%20attack%20chains%3A%20https%3A%2F%2Fwww.vectra.ai%2Fblog%2Fnemesiis-artex-ran-full-attack-chains-hours-after-the-first-exploit%0A-%20The%20Next%20Web%3A%20AI-powered%20hackers%20hit%20NASA%20and%20dozens%20of%20US%20agencies%3A%20https%3A%2F%2Fthenextweb.com%2Fnews%2Fai-hacks-nasa-us-agencies-microsoft-iis%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../meta-brain-perception-decoder/"><span>‹ Meta rebuilds the gist of films from viewers&#x27; fMRI scans</span></a><a class="btn p next" href="../deepseek-v41-flash-1214/"><span>Next: DeepSeek&#x27;s free V4.1-Flash-1214 nears Opus 5.5 on coding tests ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
+<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Anthropic: 43,000 Claude agents at once against 5,300 staff">
+<meta property="og:description" content="The Anthropic Institute published eight months of internal data: by October its most-used agent platform had about 43,000 agents running at any one time against about 5,300 employees, agent hours were up about 500-fold since fall 2025, and over 99% of public internal messages went to or from an agent.">
+<title>Anthropic: 43,000 Claude agents at once against 5,300 staff</title>
+<style>
+  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
+  :root {
+    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
+    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
+    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
+    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
+      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
+      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
+      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 640px; margin: 0 auto;
+  }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grow { flex: 1; min-width: 0; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
+  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+
+  /* --- Top bar and tab bar --- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
+  .top .right { display: flex; gap: 8px; align-items: center; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .tabs a.on { color: var(--text); background: var(--raised); }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
+    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+
+  /* --- Cards --- */
+  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
+  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row.wrap { flex-wrap: wrap; gap: 8px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .ttl { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
+  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
+    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
+  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
+  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
+  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+
+  /* Minutes this week by kind of work. */
+  .kinds { display: grid; gap: 8px; margin-top: 12px; }
+  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+
+  /* --- Buttons and inputs --- */
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
+    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+  .btn.wide { width: 100%; }
+  .btn.good { background: var(--green); color: var(--on); }
+  .btn.bad { background: var(--red); color: var(--on); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
+  textarea { min-height: 80px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* --- Lists --- */
+  .items { margin-top: 12px; border-top: 1px solid var(--line); }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; }
+  .item.done .t { color: var(--muted); }
+  .item .s { color: var(--muted); font-size: 13px; }
+  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
+  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .st.read, .st.done { background: var(--green); border-color: var(--green); }
+  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
+  .warn { --c: var(--amber); }
+  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+
+  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
+  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
+  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .grid i.done { background: var(--c); }
+  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+
+  /* --- Lesson and item pages --- */
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumb a { color: var(--muted); }
+  .prose { font-size: 16px; line-height: 1.6; }
+  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
+  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
+  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
+  img.media { background: transparent; border: 1px solid var(--line); }
+  audio { width: 100%; }
+  .media-item { margin-top: 12px; }
+  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .media-item .label b { color: var(--text); font-weight: 600; }
+  .media-item .meter { margin-top: 8px; }
+  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
+  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+  ul.links { margin: 0; padding: 0; list-style: none; }
+  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
+  ul.links li:first-child { border-top: 0; }
+  .lab ol { margin: 8px 0; padding-left: 20px; }
+  .lab li { margin-bottom: 4px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* --- Questions --- */
+  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
+  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
+  .choice.picked { border-color: var(--c); }
+  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
+  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
+  .feedback { margin: 8px 0 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .error { --c: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pager .btn { min-width: 0; }
+  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pager .next { grid-column: 2; }
+  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
+  dl.legend dd { margin: 0; color: var(--soft); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">Anthropic: 43,000 Claude agents at once against 5,300 staff</div><div class="sub">Tue, Dec 15, 2026 · 3 min · 3 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">Both numbers are in Anthropic&#x27;s report, but &#x27;8 agents for every human&#x27; is Rowan&#x27;s arithmetic comparing agents running at once on one platform with all staff, and Anthropic itself says message and code volume overstates productivity.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<p>On December 15 the Anthropic Institute published <a href="https://www.anthropic.com/institute/scaling-agents">Evidence from scaling agents at Anthropic</a>, eight months of internal data from March to October 2026. The headline numbers:</p>
+<ul>
+<li>About 43,000 agents running at any one time on Anthropic's most-used internal agent platform in October, up from about 30,000 in August, against about 5,300 employees.</li>
+<li>About 500 times as many agent hours as in fall 2025, while headcount grew roughly on trend.</li>
+<li>The median employee on a research team peaks at about 10 agents working at once each day, up from about 3 in March. The top 10% peak at 50 or more.</li>
+<li>72% of agents work in teams of 10 or more, and 38% in teams of 100 or more.</li>
+<li>In March, 97% of messages in public internal channels were sent to or from a person. By October, over 99% were sent to or from an agent.</li>
+</ul>
+<h2>How it works</h2>
+<p>An agent team is many copies of Claude working on one project at the same time. A person usually talks to one coordinating agent. It splits the job, hands pieces to other agents and collects the results. Some act as shared services: one long-running agent manages a central database and spaces out other teams' large data pulls, "much like an air traffic controller."</p>
+<p>Anthropic measures how well this scales with a "team scaling factor." At 1, doubling the agents halves the time. At 0, extra agents add nothing. Across 14 internal tests it ranged from 0.38 to 0.91. Work that splits into independent pieces, such as hunting one kind of bug across a big codebase, scales well. Work where agents duplicate effort or wait on each other scales poorly. Bigger teams mainly buy speed: a 100-agent team reached 95% of the final score about 10 times faster than a 10-agent team, using only about 14% more tokens.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's numbers are right, and Anthropic itself says agents "substantially outnumber" employees. Context he left out:</p>
+<ul>
+<li>43,000 counts agents running at once on one platform, not worker-equivalents. Eight to one is Rowan's arithmetic against all staff, not a finding in the report.</li>
+<li>Anthropic says message and code volume "almost certainly overstates" productivity. One agent team asked another agent for permission 61,435 times in a day and brought on 11 more agents to handle the paperwork.</li>
+<li>It cannot isolate how much agents sped up research, since models, software and team sizes changed together. The work-volume figures rely on Claude estimating how long tasks would take a person.</li>
+<li>"Country of geniuses in a datacenter" is Dario Amodei's phrase from his 2024 essay, used here as Rowan's commentary.</li>
+</ul>
+<h2>Why it matters</h2>
+<p>It's one of the first detailed looks inside a company where AI agents outnumber the employees. Anthropic's own caveat, that more messages and code don't mean more output, is as useful as the headline numbers.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic (one-page summary, PDF)</a></li><li><a href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/" target="_blank" rel="noopener">Safely scaling multi-agent teams with Claude Fable 5.2</a></li><li><a href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">The political economy of multi-agent governance (Anthropic)</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AAnthropic%3A%2043%2C000%20Claude%20agents%20at%20once%20against%205%2C300%20staff%20%282026-12-15%29%0A%0AThe%20Anthropic%20Institute%20published%20eight%20months%20of%20internal%20data%3A%20by%20October%20its%20most-used%20agent%20platform%20had%20about%2043%2C000%20agents%20running%20at%20any%20one%20time%20against%20about%205%2C300%20employees%2C%20agent%20hours%20were%20up%20about%20500-fold%20since%20fall%202025%2C%20and%20over%2099%25%20of%20public%20internal%20messages%20went%20to%20or%20from%20an%20agent.%0A%0APrimary%20source%3A%20https%3A%2F%2Fwww.anthropic.com%2Finstitute%2Fscaling-agents%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2015%20the%20Anthropic%20Institute%20published%20%5BEvidence%20from%20scaling%20agents%20at%20Anthropic%5D%28https%3A%2F%2Fwww.anthropic.com%2Finstitute%2Fscaling-agents%29%2C%20eight%20months%20of%20internal%20data%20from%20March%20to%20October%202026.%20The%20headline%20numbers%3A%0A%0A-%20About%2043%2C000%20agents%20running%20at%20any%20one%20time%20on%20Anthropic%27s%20most-used%20internal%20agent%20platform%20in%20October%2C%20up%20from%20about%2030%2C000%20in%20August%2C%20against%20about%205%2C300%20employees.%0A-%20About%20500%20times%20as%20many%20agent%20hours%20as%20in%20fall%202025%2C%20while%20headcount%20grew%20roughly%20on%20trend.%0A-%20The%20median%20employee%20on%20a%20research%20team%20peaks%20at%20about%2010%20agents%20working%20at%20once%20each%20day%2C%20up%20from%20about%203%20in%20March.%20The%20top%2010%25%20peak%20at%2050%20or%20more.%0A-%2072%25%20of%20agents%20work%20in%20teams%20of%2010%20or%20more%2C%20and%2038%25%20in%20teams%20of%20100%20or%20more.%0A-%20In%20March%2C%2097%25%20of%20messages%20in%20public%20internal%20channels%20were%20sent%20to%20or%20from%20a%20person.%20By%20October%2C%20over%2099%25%20were%20sent%20to%20or%20from%20an%20agent.%0A%0A%23%23%20How%20it%20works%0A%0AAn%20agent%20team%20is%20many%20copies%20of%20Claude%20working%20on%20one%20project%20at%20the%20same%20time.%20A%20person%20usually%20talks%20to%20one%20coordinating%20agent.%20It%20splits%20the%20job%2C%20hands%20pieces%20to%20other%20agents%20and%20collects%20the%20results.%20Some%20act%20as%20shared%20services%3A%20one%20long-running%20agent%20manages%20a%20central%20database%20and%20spaces%20out%20other%20teams%27%20large%20data%20pulls%2C%20%22much%20like%20an%20air%20traffic%20controller.%22%0A%0AAnthropic%20measures%20how%20well%20this%20scales%20with%20a%20%22team%20scaling%20factor.%22%20At%201%2C%20doubling%20the%20agents%20halves%20the%20time.%20At%200%2C%20extra%20agents%20add%20nothing.%20Across%2014%20internal%20tests%20it%20ranged%20from%200.38%20to%200.91.%20Work%20that%20splits%20into%20independent%20pieces%2C%20such%20as%20hunting%20one%20kind%20of%20bug%20across%20a%20big%20codebase%2C%20scales%20well.%20Work%20where%20agents%20duplicate%20effort%20or%20wait%20on%20each%20other%20scales%20poorly.%20Bigger%20teams%20mainly%20buy%20speed%3A%20a%20100-agent%20team%20reached%2095%25%20of%20the%20final%20score%20about%2010%20times%20faster%20than%20a%2010-agent%20team%2C%20using%20only%20about%2014%25%20more%20tokens.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20numbers%20are%20right%2C%20and%20Anthropic%20itself%20says%20agents%20%22substantially%20outnumber%22%20employees.%20Context%20he%20left%20out%3A%0A%0A-%2043%2C000%20counts%20agents%20running%20at%20once%20on%20one%20platform%2C%20not%20worker-equivalents.%20Eight%20to%20one%20is%20Rowan%27s%20arithmetic%20against%20all%20staff%2C%20not%20a%20finding%20in%20the%20report.%0A-%20Anthropic%20says%20message%20and%20code%20volume%20%22almost%20certainly%20overstates%22%20productivity.%20One%20agent%20team%20asked%20another%20agent%20for%20permission%2061%2C435%20times%20in%20a%20day%20and%20brought%20on%2011%20more%20agents%20to%20handle%20the%20paperwork.%0A-%20It%20cannot%20isolate%20how%20much%20agents%20sped%20up%20research%2C%20since%20models%2C%20software%20and%20team%20sizes%20changed%20together.%20The%20work-volume%20figures%20rely%20on%20Claude%20estimating%20how%20long%20tasks%20would%20take%20a%20person.%0A-%20%22Country%20of%20geniuses%20in%20a%20datacenter%22%20is%20Dario%20Amodei%27s%20phrase%20from%20his%202024%20essay%2C%20used%20here%20as%20Rowan%27s%20commentary.%0A%0A%23%23%20Why%20it%20matters%0A%0AIt%27s%20one%20of%20the%20first%20detailed%20looks%20inside%20a%20company%20where%20AI%20agents%20outnumber%20the%20employees.%20Anthropic%27s%20own%20caveat%2C%20that%20more%20messages%20and%20code%20don%27t%20mean%20more%20output%2C%20is%20as%20useful%20as%20the%20headline%20numbers.%0A%0A%0AMore%20links%3A%0A-%20Evidence%20from%20scaling%20agents%20at%20Anthropic%20%28one-page%20summary%2C%20PDF%29%3A%20https%3A%2F%2Fassets.claude.com%2Fcf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf%0A-%20Safely%20scaling%20multi-agent%20teams%20with%20Claude%20Fable%205.2%3A%20https%3A%2F%2Fclaude.dev%2Fblog%2Fsafely-scaling-multi-agent-teams-with-fable-5-2%2F%0A-%20The%20political%20economy%20of%20multi-agent%20governance%20%28Anthropic%29%3A%20https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmulti-agent-governance%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../openai-beal-conjecture/"><span>‹ OpenAI posts a Lean-checked proof of Beal&#x27;s conjecture</span></a><a class="btn p next" href="../openai-skydive/"><span>Next: OpenAI&#x27;s Skydive lets ChatGPT drive your Mac by voice ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
+<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+</body>
+</html>

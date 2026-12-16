@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="OpenAI&#x27;s Skydive lets ChatGPT drive your Mac by voice">
+<meta property="og:description" content="OpenAI added Skydive to the ChatGPT desktop app for macOS on December 14: you talk or type, and it watches a live feed of your screen and clicks, types and scrolls for you. It needs a Pro plan or a Business Premium seat and runs on GPT-6.1 Terra.">
+<title>OpenAI&#x27;s Skydive lets ChatGPT drive your Mac by voice</title>
+<style>
+  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
+  :root {
+    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
+    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
+    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
+    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
+      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
+      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
+      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 640px; margin: 0 auto;
+  }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grow { flex: 1; min-width: 0; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
+  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+
+  /* --- Top bar and tab bar --- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
+  .top .right { display: flex; gap: 8px; align-items: center; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .tabs a.on { color: var(--text); background: var(--raised); }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
+    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+
+  /* --- Cards --- */
+  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
+  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row.wrap { flex-wrap: wrap; gap: 8px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .ttl { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
+  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
+    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
+  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
+  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
+  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+
+  /* Minutes this week by kind of work. */
+  .kinds { display: grid; gap: 8px; margin-top: 12px; }
+  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+
+  /* --- Buttons and inputs --- */
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
+    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+  .btn.wide { width: 100%; }
+  .btn.good { background: var(--green); color: var(--on); }
+  .btn.bad { background: var(--red); color: var(--on); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
+  textarea { min-height: 80px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* --- Lists --- */
+  .items { margin-top: 12px; border-top: 1px solid var(--line); }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; }
+  .item.done .t { color: var(--muted); }
+  .item .s { color: var(--muted); font-size: 13px; }
+  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
+  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .st.read, .st.done { background: var(--green); border-color: var(--green); }
+  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
+  .warn { --c: var(--amber); }
+  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+
+  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
+  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
+  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .grid i.done { background: var(--c); }
+  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+
+  /* --- Lesson and item pages --- */
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumb a { color: var(--muted); }
+  .prose { font-size: 16px; line-height: 1.6; }
+  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
+  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
+  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
+  img.media { background: transparent; border: 1px solid var(--line); }
+  audio { width: 100%; }
+  .media-item { margin-top: 12px; }
+  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .media-item .label b { color: var(--text); font-weight: 600; }
+  .media-item .meter { margin-top: 8px; }
+  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
+  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+  ul.links { margin: 0; padding: 0; list-style: none; }
+  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
+  ul.links li:first-child { border-top: 0; }
+  .lab ol { margin: 8px 0; padding-left: 20px; }
+  .lab li { margin-bottom: 4px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* --- Questions --- */
+  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
+  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
+  .choice.picked { border-color: var(--c); }
+  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
+  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
+  .feedback { margin: 8px 0 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .error { --c: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pager .btn { min-width: 0; }
+  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pager .next { grid-column: 2; }
+  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
+  dl.legend dd { margin: 0; color: var(--soft); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">OpenAI&#x27;s Skydive lets ChatGPT drive your Mac by voice</div><div class="sub">Mon, Dec 14, 2026 · 3 min · 4 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">The 17x is OpenAI&#x27;s own measure of response time on the Default tier (whole tasks run about 5x faster), the token burn is real at roughly 5 hours a week on Pro 100, and JARVIS is Rowan&#x27;s opinion.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<p>On December 14, OpenAI <a href="https://openai.com/index/meet-skydive/">launched Skydive</a>, a new mode in the ChatGPT desktop app for macOS. You start it from the sidebar, the Dock or a shortcut (Control+Space), then talk or type. It clicks, types, scrolls and moves between apps on your Mac while you watch, and it can draw on the screen to show where it is about to click.</p>
+<p>Access is narrow for now: macOS 26 or later, and a ChatGPT Pro plan (outside the EEA, UK and Switzerland) or a Business Premium seat. Windows is "soon". It runs on GPT-6.1 Terra and you cannot pick another model.</p>
+<h2>How it works</h2>
+<p>Older computer-use tools work in a loop: take a screenshot, send it to the model, wait for it to choose one action, do it, take another screenshot. Every step is a round trip, which is why they feel slow.</p>
+<p>Skydive swaps the screenshots for a live video feed of the desktop and listens to the microphone at the same time. The model sees, reasons and acts in parallel, so it can start the first step while you are still describing the task, and you can redirect it mid-sentence. Moving your own mouse overrides it, pressing Escape twice stops it, and it pauses for a few seconds before risky actions like sending a message or deleting files.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's "17x faster" is OpenAI's own number, and it is narrow: response time (how quickly it notices something new and clicks) on the Default tier, compared with ChatGPT's existing computer use on the same model. The Fastest tier claims 26x. On whole tasks in the OSWorld 2.1 benchmark the gain is smaller: about 2 minutes per task against 11, with similar accuracy. OpenAI's headline is "over 10x faster". None of these figures has been checked independently yet.</p>
+<p>"Burns a ton of tokens" holds up. OpenAI does not publish token counts, but it does publish hours: spending your whole allowance on Skydive gives about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500, or only 2.7 hours at the Fastest tier. Time spent listening counts even when you are silent.</p>
+<p>"Closest thing to JARVIS" is opinion. Voice plus vision plus action is the JARVIS idea, but this runs on one Mac, inside a weekly budget.</p>
+<h2>Why it matters</h2>
+<p>Software that runs your computer by voice is moving from demos to a paid product. It works by streaming your whole screen to the company that runs it, which is worth weighing before turning it on.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://learn.chatgpt.com/docs/features/skydive" target="_blank" rel="noopener">Skydive help page: requirements, plans and controls</a></li><li><a href="https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime" target="_blank" rel="noopener">VentureBeat: usage limits and the privacy questions</a></li><li><a href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener">OpenAI launch livestream (23 min)</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn wide" href="https://www.youtube.com/watch?v=PTuBIC_1tmc" target="_blank" rel="noopener">▶ Meet Skydive in ChatGPT (OpenAI, 2 min)</a><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AOpenAI%27s%20Skydive%20lets%20ChatGPT%20drive%20your%20Mac%20by%20voice%20%282026-12-14%29%0A%0AOpenAI%20added%20Skydive%20to%20the%20ChatGPT%20desktop%20app%20for%20macOS%20on%20December%2014%3A%20you%20talk%20or%20type%2C%20and%20it%20watches%20a%20live%20feed%20of%20your%20screen%20and%20clicks%2C%20types%20and%20scrolls%20for%20you.%20It%20needs%20a%20Pro%20plan%20or%20a%20Business%20Premium%20seat%20and%20runs%20on%20GPT-6.1%20Terra.%0A%0APrimary%20source%3A%20https%3A%2F%2Fopenai.com%2Findex%2Fmeet-skydive%2F%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2014%2C%20OpenAI%20%5Blaunched%20Skydive%5D%28https%3A%2F%2Fopenai.com%2Findex%2Fmeet-skydive%2F%29%2C%20a%20new%20mode%20in%20the%20ChatGPT%20desktop%20app%20for%20macOS.%20You%20start%20it%20from%20the%20sidebar%2C%20the%20Dock%20or%20a%20shortcut%20%28Control%2BSpace%29%2C%20then%20talk%20or%20type.%20It%20clicks%2C%20types%2C%20scrolls%20and%20moves%20between%20apps%20on%20your%20Mac%20while%20you%20watch%2C%20and%20it%20can%20draw%20on%20the%20screen%20to%20show%20where%20it%20is%20about%20to%20click.%0A%0AAccess%20is%20narrow%20for%20now%3A%20macOS%2026%20or%20later%2C%20and%20a%20ChatGPT%20Pro%20plan%20%28outside%20the%20EEA%2C%20UK%20and%20Switzerland%29%20or%20a%20Business%20Premium%20seat.%20Windows%20is%20%22soon%22.%20It%20runs%20on%20GPT-6.1%20Terra%20and%20you%20cannot%20pick%20another%20model.%0A%0A%23%23%20How%20it%20works%0A%0AOlder%20computer-use%20tools%20work%20in%20a%20loop%3A%20take%20a%20screenshot%2C%20send%20it%20to%20the%20model%2C%20wait%20for%20it%20to%20choose%20one%20action%2C%20do%20it%2C%20take%20another%20screenshot.%20Every%20step%20is%20a%20round%20trip%2C%20which%20is%20why%20they%20feel%20slow.%0A%0ASkydive%20swaps%20the%20screenshots%20for%20a%20live%20video%20feed%20of%20the%20desktop%20and%20listens%20to%20the%20microphone%20at%20the%20same%20time.%20The%20model%20sees%2C%20reasons%20and%20acts%20in%20parallel%2C%20so%20it%20can%20start%20the%20first%20step%20while%20you%20are%20still%20describing%20the%20task%2C%20and%20you%20can%20redirect%20it%20mid-sentence.%20Moving%20your%20own%20mouse%20overrides%20it%2C%20pressing%20Escape%20twice%20stops%20it%2C%20and%20it%20pauses%20for%20a%20few%20seconds%20before%20risky%20actions%20like%20sending%20a%20message%20or%20deleting%20files.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20%2217x%20faster%22%20is%20OpenAI%27s%20own%20number%2C%20and%20it%20is%20narrow%3A%20response%20time%20%28how%20quickly%20it%20notices%20something%20new%20and%20clicks%29%20on%20the%20Default%20tier%2C%20compared%20with%20ChatGPT%27s%20existing%20computer%20use%20on%20the%20same%20model.%20The%20Fastest%20tier%20claims%2026x.%20On%20whole%20tasks%20in%20the%20OSWorld%202.1%20benchmark%20the%20gain%20is%20smaller%3A%20about%202%20minutes%20per%20task%20against%2011%2C%20with%20similar%20accuracy.%20OpenAI%27s%20headline%20is%20%22over%2010x%20faster%22.%20None%20of%20these%20figures%20has%20been%20checked%20independently%20yet.%0A%0A%22Burns%20a%20ton%20of%20tokens%22%20holds%20up.%20OpenAI%20does%20not%20publish%20token%20counts%2C%20but%20it%20does%20publish%20hours%3A%20spending%20your%20whole%20allowance%20on%20Skydive%20gives%20about%205%20hours%20a%20week%20on%20Pro%20100%2C%2010%20on%20Pro%20200%20and%2025%20on%20Pro%20500%2C%20or%20only%202.7%20hours%20at%20the%20Fastest%20tier.%20Time%20spent%20listening%20counts%20even%20when%20you%20are%20silent.%0A%0A%22Closest%20thing%20to%20JARVIS%22%20is%20opinion.%20Voice%20plus%20vision%20plus%20action%20is%20the%20JARVIS%20idea%2C%20but%20this%20runs%20on%20one%20Mac%2C%20inside%20a%20weekly%20budget.%0A%0A%23%23%20Why%20it%20matters%0A%0ASoftware%20that%20runs%20your%20computer%20by%20voice%20is%20moving%20from%20demos%20to%20a%20paid%20product.%20It%20works%20by%20streaming%20your%20whole%20screen%20to%20the%20company%20that%20runs%20it%2C%20which%20is%20worth%20weighing%20before%20turning%20it%20on.%0A%0A%0AMore%20links%3A%0A-%20Skydive%20help%20page%3A%20requirements%2C%20plans%20and%20controls%3A%20https%3A%2F%2Flearn.chatgpt.com%2Fdocs%2Ffeatures%2Fskydive%0A-%20VentureBeat%3A%20usage%20limits%20and%20the%20privacy%20questions%3A%20https%3A%2F%2Fventurebeat.com%2Forchestration%2Fopenai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime%0A-%20OpenAI%20launch%20livestream%20%2823%20min%29%3A%20https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsuIHOhNhgao%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../anthropic-agent-teams/"><span>‹ Anthropic: 43,000 Claude agents at once against 5,300 staff</span></a><a class="btn p next" href="../google-lyria-4/"><span>Next: Google DeepMind&#x27;s Lyria 4 edits one part of a song, not all of it ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
+<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+</body>
+</html>

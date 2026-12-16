@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Google&#x27;s Gemini Decision 2 scores answers instead of writing them">
+<meta property="og:description" content="Google released Gemini Decision 2 on December 15, a preview model in the Gemini Decisions API that answers fixed yes/no, multiple-choice or rubric questions about text, images, audio, video or PDFs with probabilities instead of generated text. It is faster than Decision 1 and scores 13 points higher on Artificial Analysis&#x27;s Decision Index, at the same $0.10 per million input tokens.">
+<title>Google&#x27;s Gemini Decision 2 scores answers instead of writing them</title>
+<style>
+  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
+  :root {
+    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
+    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
+    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
+    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
+      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
+      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
+      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 640px; margin: 0 auto;
+  }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grow { flex: 1; min-width: 0; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
+  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+
+  /* --- Top bar and tab bar --- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
+  .top .right { display: flex; gap: 8px; align-items: center; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .tabs a.on { color: var(--text); background: var(--raised); }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
+    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+
+  /* --- Cards --- */
+  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
+  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row.wrap { flex-wrap: wrap; gap: 8px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .ttl { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
+  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
+    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
+  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
+  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
+  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+
+  /* Minutes this week by kind of work. */
+  .kinds { display: grid; gap: 8px; margin-top: 12px; }
+  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+
+  /* --- Buttons and inputs --- */
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
+    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+  .btn.wide { width: 100%; }
+  .btn.good { background: var(--green); color: var(--on); }
+  .btn.bad { background: var(--red); color: var(--on); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
+  textarea { min-height: 80px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* --- Lists --- */
+  .items { margin-top: 12px; border-top: 1px solid var(--line); }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; }
+  .item.done .t { color: var(--muted); }
+  .item .s { color: var(--muted); font-size: 13px; }
+  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
+  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .st.read, .st.done { background: var(--green); border-color: var(--green); }
+  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
+  .warn { --c: var(--amber); }
+  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+
+  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
+  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
+  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .grid i.done { background: var(--c); }
+  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+
+  /* --- Lesson and item pages --- */
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumb a { color: var(--muted); }
+  .prose { font-size: 16px; line-height: 1.6; }
+  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
+  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
+  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
+  img.media { background: transparent; border: 1px solid var(--line); }
+  audio { width: 100%; }
+  .media-item { margin-top: 12px; }
+  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .media-item .label b { color: var(--text); font-weight: 600; }
+  .media-item .meter { margin-top: 8px; }
+  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
+  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+  ul.links { margin: 0; padding: 0; list-style: none; }
+  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
+  ul.links li:first-child { border-top: 0; }
+  .lab ol { margin: 8px 0; padding-left: 20px; }
+  .lab li { margin-bottom: 4px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* --- Questions --- */
+  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
+  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
+  .choice.picked { border-color: var(--c); }
+  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
+  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
+  .feedback { margin: 8px 0 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .error { --c: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pager .btn { min-width: 0; }
+  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pager .next { grid-column: 2; }
+  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
+  dl.legend dd { margin: 0; color: var(--soft); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">Google&#x27;s Gemini Decision 2 scores answers instead of writing them</div><div class="sub">Tue, Dec 15, 2026 · 3 min · 6 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">Price, latency and input types match Google&#x27;s post, but the free output is no holiday gift: the price is unchanged from Decision 1 in November, and the model produces no output tokens at all, only probabilities.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<p>On December 15, Google <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">released Gemini Decision 2</a>, the second model for its Gemini Decisions API, which launched in November with Gemini Decision 1. It is in preview in Google AI Studio and on Google Cloud. Google says it scores 79 on the Artificial Analysis Decision Index, 13 points above Decision 1, and that end-to-end API latency is now 120 to 170 ms. Existing users switch by changing the model name to <code>gemini-decision-2</code>.</p>
+<h2>How it works</h2>
+<p>A normal chat model writes its answer one token at a time. A decision model does not write at all. You send it one shared input (a contract PDF, a call recording, a video, a screenshot) plus a list of fixed questions, and it returns a probability for each possible answer in a single pass.</p>
+<p>There are three question types: yes/no, multiple choice and rubric score (for example 1 to 5). One request can carry up to 1,000 questions about the same input, and each answer comes back with a confidence value, so unclear cases can go to a person or a bigger model. Google's examples include checking 100 PDF agreements in under a second, confirming the screen is in the right state before an agent clicks, grading content and routing queries. It cannot chat, call tools or produce text.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's numbers are right: text, image, audio, video and PDF input, $0.10 per million input tokens, $0 output, 120 to 170 ms.</p>
+<p>The "holiday gift" framing is the part to discount. First, the price is not new: Decision 1 launched in November at the same $0.10 and $0. Second, "free output tokens" is a trick of wording. The <a href="https://aistudio.google.com/docs/models/gemini-decision-2">model's docs</a> list its output token limit as 0, because it returns probabilities, not tokens, so there was never anything to charge for. What actually keeps it cheap is that the shared input is billed once per request however many questions you ask, and there are no thinking tokens.</p>
+<p>Two more caveats: it is a preview with no data residency commitment yet on Google Cloud's US or EU endpoints, and it does not support batch jobs or caching.</p>
+<h2>Why it matters</h2>
+<p>Many everyday AI jobs are really sorting and yes-or-no calls, and a model built only for those can be much faster and cheaper than a chatbot. The free output is a side effect of that design, not a giveaway.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://aistudio.google.com/docs/models/gemini-decision-2" target="_blank" rel="noopener">Gemini Decision 2 model page: limits, pricing, unsupported features</a></li><li><a href="https://docs.cloud.google.com/gemini/platform/models/gemini/decision" target="_blank" rel="noopener">Google Cloud docs: preview status and data residency</a></li><li><a href="https://x.com/Google/status/2132956217354133912" target="_blank" rel="noopener">Google&#x27;s launch post on X</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn wide" href="https://www.youtube.com/watch?v=E02Hngge0zI" target="_blank" rel="noopener">▶ Make fast multimodal decisions with the Gemini Decisions API (Google for Developers, Dec 11, before Decision 2)</a><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AGoogle%27s%20Gemini%20Decision%202%20scores%20answers%20instead%20of%20writing%20them%20%282026-12-15%29%0A%0AGoogle%20released%20Gemini%20Decision%202%20on%20December%2015%2C%20a%20preview%20model%20in%20the%20Gemini%20Decisions%20API%20that%20answers%20fixed%20yes%2Fno%2C%20multiple-choice%20or%20rubric%20questions%20about%20text%2C%20images%2C%20audio%2C%20video%20or%20PDFs%20with%20probabilities%20instead%20of%20generated%20text.%20It%20is%20faster%20than%20Decision%201%20and%20scores%2013%20points%20higher%20on%20Artificial%20Analysis%27s%20Decision%20Index%2C%20at%20the%20same%20%240.10%20per%20million%20input%20tokens.%0A%0APrimary%20source%3A%20https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fgemini-decision-2%2F%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2015%2C%20Google%20%5Breleased%20Gemini%20Decision%202%5D%28https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fgemini-decision-2%2F%29%2C%20the%20second%20model%20for%20its%20Gemini%20Decisions%20API%2C%20which%20launched%20in%20November%20with%20Gemini%20Decision%201.%20It%20is%20in%20preview%20in%20Google%20AI%20Studio%20and%20on%20Google%20Cloud.%20Google%20says%20it%20scores%2079%20on%20the%20Artificial%20Analysis%20Decision%20Index%2C%2013%20points%20above%20Decision%201%2C%20and%20that%20end-to-end%20API%20latency%20is%20now%20120%20to%20170%20ms.%20Existing%20users%20switch%20by%20changing%20the%20model%20name%20to%20%60gemini-decision-2%60.%0A%0A%23%23%20How%20it%20works%0A%0AA%20normal%20chat%20model%20writes%20its%20answer%20one%20token%20at%20a%20time.%20A%20decision%20model%20does%20not%20write%20at%20all.%20You%20send%20it%20one%20shared%20input%20%28a%20contract%20PDF%2C%20a%20call%20recording%2C%20a%20video%2C%20a%20screenshot%29%20plus%20a%20list%20of%20fixed%20questions%2C%20and%20it%20returns%20a%20probability%20for%20each%20possible%20answer%20in%20a%20single%20pass.%0A%0AThere%20are%20three%20question%20types%3A%20yes%2Fno%2C%20multiple%20choice%20and%20rubric%20score%20%28for%20example%201%20to%205%29.%20One%20request%20can%20carry%20up%20to%201%2C000%20questions%20about%20the%20same%20input%2C%20and%20each%20answer%20comes%20back%20with%20a%20confidence%20value%2C%20so%20unclear%20cases%20can%20go%20to%20a%20person%20or%20a%20bigger%20model.%20Google%27s%20examples%20include%20checking%20100%20PDF%20agreements%20in%20under%20a%20second%2C%20confirming%20the%20screen%20is%20in%20the%20right%20state%20before%20an%20agent%20clicks%2C%20grading%20content%20and%20routing%20queries.%20It%20cannot%20chat%2C%20call%20tools%20or%20produce%20text.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20numbers%20are%20right%3A%20text%2C%20image%2C%20audio%2C%20video%20and%20PDF%20input%2C%20%240.10%20per%20million%20input%20tokens%2C%20%240%20output%2C%20120%20to%20170%20ms.%0A%0AThe%20%22holiday%20gift%22%20framing%20is%20the%20part%20to%20discount.%20First%2C%20the%20price%20is%20not%20new%3A%20Decision%201%20launched%20in%20November%20at%20the%20same%20%240.10%20and%20%240.%20Second%2C%20%22free%20output%20tokens%22%20is%20a%20trick%20of%20wording.%20The%20%5Bmodel%27s%20docs%5D%28https%3A%2F%2Faistudio.google.com%2Fdocs%2Fmodels%2Fgemini-decision-2%29%20list%20its%20output%20token%20limit%20as%200%2C%20because%20it%20returns%20probabilities%2C%20not%20tokens%2C%20so%20there%20was%20never%20anything%20to%20charge%20for.%20What%20actually%20keeps%20it%20cheap%20is%20that%20the%20shared%20input%20is%20billed%20once%20per%20request%20however%20many%20questions%20you%20ask%2C%20and%20there%20are%20no%20thinking%20tokens.%0A%0ATwo%20more%20caveats%3A%20it%20is%20a%20preview%20with%20no%20data%20residency%20commitment%20yet%20on%20Google%20Cloud%27s%20US%20or%20EU%20endpoints%2C%20and%20it%20does%20not%20support%20batch%20jobs%20or%20caching.%0A%0A%23%23%20Why%20it%20matters%0A%0AMany%20everyday%20AI%20jobs%20are%20really%20sorting%20and%20yes-or-no%20calls%2C%20and%20a%20model%20built%20only%20for%20those%20can%20be%20much%20faster%20and%20cheaper%20than%20a%20chatbot.%20The%20free%20output%20is%20a%20side%20effect%20of%20that%20design%2C%20not%20a%20giveaway.%0A%0A%0AMore%20links%3A%0A-%20Gemini%20Decision%202%20model%20page%3A%20limits%2C%20pricing%2C%20unsupported%20features%3A%20https%3A%2F%2Faistudio.google.com%2Fdocs%2Fmodels%2Fgemini-decision-2%0A-%20Google%20Cloud%20docs%3A%20preview%20status%20and%20data%20residency%3A%20https%3A%2F%2Fdocs.cloud.google.com%2Fgemini%2Fplatform%2Fmodels%2Fgemini%2Fdecision%0A-%20Google%27s%20launch%20post%20on%20X%3A%20https%3A%2F%2Fx.com%2FGoogle%2Fstatus%2F2132956217354133912%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../google-lyria-4/"><span>‹ Google DeepMind&#x27;s Lyria 4 edits one part of a song, not all of it</span></a><a class="btn p next" href="../meta-brain-perception-decoder/"><span>Next: Meta rebuilds the gist of films from viewers&#x27; fMRI scans ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
+<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+</body>
+</html>

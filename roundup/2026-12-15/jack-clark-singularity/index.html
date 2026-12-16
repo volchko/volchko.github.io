@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Jack Clark says Anthropic thinks the singularity began this summer">
+<meta property="og:description" content="At an Anthropic conference in London, co-founder Jack Clark said the company &#x27;basically&#x27; thinks the singularity started in summer 2026, pointing to AI math breakthroughs. In a separate Sky News interview the same day he said 2027 will &#x27;feel like 10 times this year.&#x27;">
+<title>Jack Clark says Anthropic thinks the singularity began this summer</title>
+<style>
+  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
+  :root {
+    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
+    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
+    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
+    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
+      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
+      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
+      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 640px; margin: 0 auto;
+  }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grow { flex: 1; min-width: 0; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
+  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+
+  /* --- Top bar and tab bar --- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
+  .top .right { display: flex; gap: 8px; align-items: center; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .tabs a.on { color: var(--text); background: var(--raised); }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
+    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+
+  /* --- Cards --- */
+  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
+  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row.wrap { flex-wrap: wrap; gap: 8px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .ttl { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
+  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
+    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
+  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
+  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
+  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+
+  /* Minutes this week by kind of work. */
+  .kinds { display: grid; gap: 8px; margin-top: 12px; }
+  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+
+  /* --- Buttons and inputs --- */
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
+    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+  .btn.wide { width: 100%; }
+  .btn.good { background: var(--green); color: var(--on); }
+  .btn.bad { background: var(--red); color: var(--on); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
+  textarea { min-height: 80px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* --- Lists --- */
+  .items { margin-top: 12px; border-top: 1px solid var(--line); }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; }
+  .item.done .t { color: var(--muted); }
+  .item .s { color: var(--muted); font-size: 13px; }
+  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
+  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .st.read, .st.done { background: var(--green); border-color: var(--green); }
+  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
+  .warn { --c: var(--amber); }
+  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+
+  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
+  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
+  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .grid i.done { background: var(--c); }
+  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+
+  /* --- Lesson and item pages --- */
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumb a { color: var(--muted); }
+  .prose { font-size: 16px; line-height: 1.6; }
+  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
+  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
+  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
+  img.media { background: transparent; border: 1px solid var(--line); }
+  audio { width: 100%; }
+  .media-item { margin-top: 12px; }
+  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .media-item .label b { color: var(--text); font-weight: 600; }
+  .media-item .meter { margin-top: 8px; }
+  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
+  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+  ul.links { margin: 0; padding: 0; list-style: none; }
+  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
+  ul.links li:first-child { border-top: 0; }
+  .lab ol { margin: 8px 0; padding-left: 20px; }
+  .lab li { margin-bottom: 4px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* --- Questions --- */
+  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
+  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
+  .choice.picked { border-color: var(--c); }
+  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
+  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
+  .feedback { margin: 8px 0 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .error { --c: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pager .btn { min-width: 0; }
+  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pager .next { grid-column: 2; }
+  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
+  dl.legend dd { margin: 0; color: var(--soft); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">Jack Clark says Anthropic thinks the singularity began this summer</div><div class="sub">Tue, Dec 15, 2026 · 3 min · 1 of 10</div></div></div><div class="chips"><span class="chip blue">Claim</span><span class="chip"><a href="https://www.bbc.co.uk/news/articles/cq1436k00yvlo" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">Both quotes are real, but they come from two separate appearances, and &#x27;singularity&#x27; and &#x27;10x&#x27; are Clark&#x27;s judgment and feeling rather than measurements, with outside experts calling the term science fiction or hype.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<p>Anthropic co-founder Jack Clark, speaking at a conference Anthropic organized in London, said: "The thing that I'm spending all of my time on at Anthropic now is preparing for the singularity, which we basically think started this summer." The <a href="https://www.bbc.co.uk/news/articles/cq1436k00yvlo">BBC reported it</a> on December 15. His evidence was this year's run of AI math results: "Suddenly the science of mathematics is now running far ahead of humans' ability to understand the advances."</p>
+<p>The "10x" line comes from somewhere else: a <a href="https://www.youtube.com/watch?v=4JYEDaWYfY0">Sky News interview</a> with technology correspondent Rowland Manthorpe, posted the same day. Asked how far AI will travel next year, Clark said: "next year, it's going to feel like 10 times this year. So get some sleep over Christmas." He added that he now thinks full recursive self-improvement becomes technically possible in 2027 rather than 2028, while saying Anthropic believes humans should stay in control and it should not be done.</p>
+<h2>How it works</h2>
+<p>"Singularity" is a loose word. The BBC uses the classic meaning: the moment technology becomes more intelligent than humans. Most definitions add recursive self-improvement, where AI builds better AI with no person in the loop. The BBC notes that has not happened yet.</p>
+<p>Clark's version is narrower. In some fields, starting with math, AI now produces results faster than people can check or understand them. In November an Anthropic mathematician, Levent Alpöge, posted a claimed proof of the Riemann hypothesis made with Claude, and OpenAI has been publishing proofs of famous open problems almost weekly (see the Beal item). Anthropic's own report, out the same day, says hours of agent work inside the company are up about 500-fold since late 2025.</p>
+<h2>Fact vs hype</h2>
+<p>The quotes are real and Rowan reports them fairly. Keep in mind:</p>
+<ul>
+<li>They come from two separate appearances. The singularity line is from the London talk, which has no public transcript, so the BBC is the only account. The 10x line is from Sky News.</li>
+<li>"10 times" is a feeling about pace, not a measured number.</li>
+<li>Outside experts pushed back. Gina Neff of Queen Mary University called the term science fiction. Author Stephanie Hare said the singularity means AI surpassing all humans in all tasks: "We are far from that."</li>
+<li>Rowan's point about timing is fair. Anthropic listed on Nasdaq on November 19, so bold statements from its leaders now also speak to investors.</li>
+</ul>
+<h2>Why it matters</h2>
+<p>When a leading AI lab says it thinks the singularity has already started, it shows how fast insiders expect 2027 to move. Treat it as a forecast from people with a stake in it, not a measurement.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">When AI builds itself (Anthropic Institute, Clark and Favaro)</a></li><li><a href="https://www.quantamagazine.org/update/169564/" target="_blank" rel="noopener">A claimed proof of the Riemann hypothesis (Quanta Magazine)</a></li><li><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn wide" href="https://www.youtube.com/watch?v=4JYEDaWYfY0" target="_blank" rel="noopener">▶ &#x27;Get some sleep&#x27;: Anthropic co-founder on what&#x27;s coming next in AI (Sky News)</a><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AJack%20Clark%20says%20Anthropic%20thinks%20the%20singularity%20began%20this%20summer%20%282026-12-15%29%0A%0AAt%20an%20Anthropic%20conference%20in%20London%2C%20co-founder%20Jack%20Clark%20said%20the%20company%20%27basically%27%20thinks%20the%20singularity%20started%20in%20summer%202026%2C%20pointing%20to%20AI%20math%20breakthroughs.%20In%20a%20separate%20Sky%20News%20interview%20the%20same%20day%20he%20said%202027%20will%20%27feel%20like%2010%20times%20this%20year.%27%0A%0APrimary%20source%3A%20https%3A%2F%2Fwww.bbc.co.uk%2Fnews%2Farticles%2Fcq1436k00yvlo%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AAnthropic%20co-founder%20Jack%20Clark%2C%20speaking%20at%20a%20conference%20Anthropic%20organized%20in%20London%2C%20said%3A%20%22The%20thing%20that%20I%27m%20spending%20all%20of%20my%20time%20on%20at%20Anthropic%20now%20is%20preparing%20for%20the%20singularity%2C%20which%20we%20basically%20think%20started%20this%20summer.%22%20The%20%5BBBC%20reported%20it%5D%28https%3A%2F%2Fwww.bbc.co.uk%2Fnews%2Farticles%2Fcq1436k00yvlo%29%20on%20December%2015.%20His%20evidence%20was%20this%20year%27s%20run%20of%20AI%20math%20results%3A%20%22Suddenly%20the%20science%20of%20mathematics%20is%20now%20running%20far%20ahead%20of%20humans%27%20ability%20to%20understand%20the%20advances.%22%0A%0AThe%20%2210x%22%20line%20comes%20from%20somewhere%20else%3A%20a%20%5BSky%20News%20interview%5D%28https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D4JYEDaWYfY0%29%20with%20technology%20correspondent%20Rowland%20Manthorpe%2C%20posted%20the%20same%20day.%20Asked%20how%20far%20AI%20will%20travel%20next%20year%2C%20Clark%20said%3A%20%22next%20year%2C%20it%27s%20going%20to%20feel%20like%2010%20times%20this%20year.%20So%20get%20some%20sleep%20over%20Christmas.%22%20He%20added%20that%20he%20now%20thinks%20full%20recursive%20self-improvement%20becomes%20technically%20possible%20in%202027%20rather%20than%202028%2C%20while%20saying%20Anthropic%20believes%20humans%20should%20stay%20in%20control%20and%20it%20should%20not%20be%20done.%0A%0A%23%23%20How%20it%20works%0A%0A%22Singularity%22%20is%20a%20loose%20word.%20The%20BBC%20uses%20the%20classic%20meaning%3A%20the%20moment%20technology%20becomes%20more%20intelligent%20than%20humans.%20Most%20definitions%20add%20recursive%20self-improvement%2C%20where%20AI%20builds%20better%20AI%20with%20no%20person%20in%20the%20loop.%20The%20BBC%20notes%20that%20has%20not%20happened%20yet.%0A%0AClark%27s%20version%20is%20narrower.%20In%20some%20fields%2C%20starting%20with%20math%2C%20AI%20now%20produces%20results%20faster%20than%20people%20can%20check%20or%20understand%20them.%20In%20November%20an%20Anthropic%20mathematician%2C%20Levent%20Alp%C3%B6ge%2C%20posted%20a%20claimed%20proof%20of%20the%20Riemann%20hypothesis%20made%20with%20Claude%2C%20and%20OpenAI%20has%20been%20publishing%20proofs%20of%20famous%20open%20problems%20almost%20weekly%20%28see%20the%20Beal%20item%29.%20Anthropic%27s%20own%20report%2C%20out%20the%20same%20day%2C%20says%20hours%20of%20agent%20work%20inside%20the%20company%20are%20up%20about%20500-fold%20since%20late%202025.%0A%0A%23%23%20Fact%20vs%20hype%0A%0AThe%20quotes%20are%20real%20and%20Rowan%20reports%20them%20fairly.%20Keep%20in%20mind%3A%0A%0A-%20They%20come%20from%20two%20separate%20appearances.%20The%20singularity%20line%20is%20from%20the%20London%20talk%2C%20which%20has%20no%20public%20transcript%2C%20so%20the%20BBC%20is%20the%20only%20account.%20The%2010x%20line%20is%20from%20Sky%20News.%0A-%20%2210%20times%22%20is%20a%20feeling%20about%20pace%2C%20not%20a%20measured%20number.%0A-%20Outside%20experts%20pushed%20back.%20Gina%20Neff%20of%20Queen%20Mary%20University%20called%20the%20term%20science%20fiction.%20Author%20Stephanie%20Hare%20said%20the%20singularity%20means%20AI%20surpassing%20all%20humans%20in%20all%20tasks%3A%20%22We%20are%20far%20from%20that.%22%0A-%20Rowan%27s%20point%20about%20timing%20is%20fair.%20Anthropic%20listed%20on%20Nasdaq%20on%20November%2019%2C%20so%20bold%20statements%20from%20its%20leaders%20now%20also%20speak%20to%20investors.%0A%0A%23%23%20Why%20it%20matters%0A%0AWhen%20a%20leading%20AI%20lab%20says%20it%20thinks%20the%20singularity%20has%20already%20started%2C%20it%20shows%20how%20fast%20insiders%20expect%202027%20to%20move.%20Treat%20it%20as%20a%20forecast%20from%20people%20with%20a%20stake%20in%20it%2C%20not%20a%20measurement.%0A%0A%0AMore%20links%3A%0A-%20When%20AI%20builds%20itself%20%28Anthropic%20Institute%2C%20Clark%20and%20Favaro%29%3A%20https%3A%2F%2Fwww.anthropic.com%2Finstitute%2Frecursive-self-improvement%0A-%20A%20claimed%20proof%20of%20the%20Riemann%20hypothesis%20%28Quanta%20Magazine%29%3A%20https%3A%2F%2Fwww.quantamagazine.org%2Fupdate%2F169564%2F%0A-%20Evidence%20from%20scaling%20agents%20at%20Anthropic%3A%20https%3A%2F%2Fwww.anthropic.com%2Finstitute%2Fscaling-agents%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn p next" href="../openai-beal-conjecture/"><span>Next: OpenAI posts a Lean-checked proof of Beal&#x27;s conjecture ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
+<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+</body>
+</html>

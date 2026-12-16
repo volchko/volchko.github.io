@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Meta rebuilds the gist of films from viewers&#x27; fMRI scans">
+<meta property="og:description" content="Meta&#x27;s Brain &amp; AI team published Brain Perception Decoder on December 10: from 30 seconds of fMRI recorded while someone watches a film, it generates a matching video clip, soundtrack and dialogue transcript. It was trained on four volunteers from a public dataset, and the paper is not yet peer reviewed.">
+<title>Meta rebuilds the gist of films from viewers&#x27; fMRI scans</title>
+<style>
+  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
+  :root {
+    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
+    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
+    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
+    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
+      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
+      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
+      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 640px; margin: 0 auto;
+  }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grow { flex: 1; min-width: 0; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
+  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+
+  /* --- Top bar and tab bar --- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
+  .top .right { display: flex; gap: 8px; align-items: center; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .tabs a.on { color: var(--text); background: var(--raised); }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
+    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+
+  /* --- Cards --- */
+  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
+  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row.wrap { flex-wrap: wrap; gap: 8px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .ttl { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
+  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
+    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
+  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
+  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
+  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+
+  /* Minutes this week by kind of work. */
+  .kinds { display: grid; gap: 8px; margin-top: 12px; }
+  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+
+  /* --- Buttons and inputs --- */
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
+    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+  .btn.wide { width: 100%; }
+  .btn.good { background: var(--green); color: var(--on); }
+  .btn.bad { background: var(--red); color: var(--on); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
+  textarea { min-height: 80px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* --- Lists --- */
+  .items { margin-top: 12px; border-top: 1px solid var(--line); }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; }
+  .item.done .t { color: var(--muted); }
+  .item .s { color: var(--muted); font-size: 13px; }
+  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
+  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .st.read, .st.done { background: var(--green); border-color: var(--green); }
+  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
+  .warn { --c: var(--amber); }
+  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+
+  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
+  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
+  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .grid i.done { background: var(--c); }
+  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+
+  /* --- Lesson and item pages --- */
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumb a { color: var(--muted); }
+  .prose { font-size: 16px; line-height: 1.6; }
+  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
+  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
+  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
+  img.media { background: transparent; border: 1px solid var(--line); }
+  audio { width: 100%; }
+  .media-item { margin-top: 12px; }
+  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .media-item .label b { color: var(--text); font-weight: 600; }
+  .media-item .meter { margin-top: 8px; }
+  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
+  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+  ul.links { margin: 0; padding: 0; list-style: none; }
+  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
+  ul.links li:first-child { border-top: 0; }
+  .lab ol { margin: 8px 0; padding-left: 20px; }
+  .lab li { margin-bottom: 4px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* --- Questions --- */
+  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
+  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
+  .choice.picked { border-color: var(--c); }
+  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
+  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
+  .feedback { margin: 8px 0 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .error { --c: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pager .btn { min-width: 0; }
+  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pager .next { grid-column: 2; }
+  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
+  dl.legend dd { margin: 0; color: var(--soft); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">Meta rebuilds the gist of films from viewers&#x27; fMRI scans</div><div class="sub">Thu, Dec 10, 2026 · 3 min · 7 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://github.com/facebookresearch/brain-perception-decoder" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">Rough is the right word (the paper says outputs keep the gist, not exact images or words), but it is fMRI from four volunteers who spent many hours in a scanner, and it came out December 10, not in the past 48 hours.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<p>On December 10, Meta's Brain &amp; AI team (part of Meta FAIR, working with ENS, Inserm, Inria and CEA in France) released <a href="https://github.com/facebookresearch/brain-perception-decoder">Brain Perception Decoder</a>. Given up to 30 seconds of fMRI recorded while a person watches a film, it generates a 30-second video, a matching soundtrack and a transcript of what it thinks was said. Meta posted a paper (a manuscript, not yet peer reviewed) and an <a href="https://aidemos.atmeta.com/brain-perception-decoder/">online demo</a>. The code will be released only once the paper is accepted.</p>
+<h2>How it works</h2>
+<p>fMRI does not read thoughts directly. It measures blood flow across the brain, one snapshot about every 1.5 seconds, as a stand-in for which areas are active.</p>
+<p>The decoder never tries to rebuild pixels from that signal. For each snapshot it predicts what existing AI models would have produced for that moment of the film: their embeddings, compact lists of numbers that describe the scene, the sound and the dialogue (V-JEPA and CLIP for video, CLAP for sound, a language model for words). Then off-the-shelf generative models turn those embeddings back into video, audio and text. The output is a plausible rendering of what the brain seemed to be processing, not a recording.</p>
+<p>It was trained on the public Courtois NeuroMod dataset: four volunteers who watched episodes of Friends and four films, 263 hours of fMRI in total. It builds on Universal Brain Model, a brain-recording model Meta released the day before.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's "rough versions" is the honest word. The paper says reconstructions are "imperfect at the level of pixels, waveforms or words" but often keep "the gist". In its examples the video gets the setting and layout right (two men talking in a living room, a room going dark) but not who the characters are, and the transcript rarely recovers exact words, only the topic. Meta's Alexandr Wang called it a faithful reconstruction; the paper does not.</p>
+<p>"MRI" is close: it is functional MRI, which tracks activity over time, not a single structural scan. "Working only from their MRI scans" is true at decoding time, but each decoder is trained on many hours of that same person's scans. Used on a new person without extra training, it keeps only 41 to 55 percent of its above-chance score on an unseen film. On whole films left out of training, scores drop sharply for every method, though Meta's still beats earlier decoders on all 17 metrics.</p>
+<p>Also, this came out on December 10, not in the 48 hours the roundup covers.</p>
+<p>On privacy, the paper itself says the main limit is physics: decoding needs hours in a multi-ton scanner with the person's knowledge and cooperation, and it recovers what someone watched, not what they privately think.</p>
+<h2>Why it matters</h2>
+<p>Reading the gist of what someone is watching from brain scans is a real research step, and a reason privacy rules for brain data matter. For now it takes hours of a willing volunteer's time in an MRI scanner.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://github.com/facebookresearch/brain-perception-decoder/blob/main/paper/brain_perception_decoder.pdf" target="_blank" rel="noopener">The paper (PDF, manuscript)</a></li><li><a href="https://aidemos.atmeta.com/brain-perception-decoder/" target="_blank" rel="noopener">Interactive demo of reconstructions</a></li><li><a href="https://x.com/JeanRemiKing/status/2130973845553090665" target="_blank" rel="noopener">Jean-Rémi King&#x27;s announcement thread on X</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AMeta%20rebuilds%20the%20gist%20of%20films%20from%20viewers%27%20fMRI%20scans%20%282026-12-10%29%0A%0AMeta%27s%20Brain%20%26%20AI%20team%20published%20Brain%20Perception%20Decoder%20on%20December%2010%3A%20from%2030%20seconds%20of%20fMRI%20recorded%20while%20someone%20watches%20a%20film%2C%20it%20generates%20a%20matching%20video%20clip%2C%20soundtrack%20and%20dialogue%20transcript.%20It%20was%20trained%20on%20four%20volunteers%20from%20a%20public%20dataset%2C%20and%20the%20paper%20is%20not%20yet%20peer%20reviewed.%0A%0APrimary%20source%3A%20https%3A%2F%2Fgithub.com%2Ffacebookresearch%2Fbrain-perception-decoder%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2010%2C%20Meta%27s%20Brain%20%26%20AI%20team%20%28part%20of%20Meta%20FAIR%2C%20working%20with%20ENS%2C%20Inserm%2C%20Inria%20and%20CEA%20in%20France%29%20released%20%5BBrain%20Perception%20Decoder%5D%28https%3A%2F%2Fgithub.com%2Ffacebookresearch%2Fbrain-perception-decoder%29.%20Given%20up%20to%2030%20seconds%20of%20fMRI%20recorded%20while%20a%20person%20watches%20a%20film%2C%20it%20generates%20a%2030-second%20video%2C%20a%20matching%20soundtrack%20and%20a%20transcript%20of%20what%20it%20thinks%20was%20said.%20Meta%20posted%20a%20paper%20%28a%20manuscript%2C%20not%20yet%20peer%20reviewed%29%20and%20an%20%5Bonline%20demo%5D%28https%3A%2F%2Faidemos.atmeta.com%2Fbrain-perception-decoder%2F%29.%20The%20code%20will%20be%20released%20only%20once%20the%20paper%20is%20accepted.%0A%0A%23%23%20How%20it%20works%0A%0AfMRI%20does%20not%20read%20thoughts%20directly.%20It%20measures%20blood%20flow%20across%20the%20brain%2C%20one%20snapshot%20about%20every%201.5%20seconds%2C%20as%20a%20stand-in%20for%20which%20areas%20are%20active.%0A%0AThe%20decoder%20never%20tries%20to%20rebuild%20pixels%20from%20that%20signal.%20For%20each%20snapshot%20it%20predicts%20what%20existing%20AI%20models%20would%20have%20produced%20for%20that%20moment%20of%20the%20film%3A%20their%20embeddings%2C%20compact%20lists%20of%20numbers%20that%20describe%20the%20scene%2C%20the%20sound%20and%20the%20dialogue%20%28V-JEPA%20and%20CLIP%20for%20video%2C%20CLAP%20for%20sound%2C%20a%20language%20model%20for%20words%29.%20Then%20off-the-shelf%20generative%20models%20turn%20those%20embeddings%20back%20into%20video%2C%20audio%20and%20text.%20The%20output%20is%20a%20plausible%20rendering%20of%20what%20the%20brain%20seemed%20to%20be%20processing%2C%20not%20a%20recording.%0A%0AIt%20was%20trained%20on%20the%20public%20Courtois%20NeuroMod%20dataset%3A%20four%20volunteers%20who%20watched%20episodes%20of%20Friends%20and%20four%20films%2C%20263%20hours%20of%20fMRI%20in%20total.%20It%20builds%20on%20Universal%20Brain%20Model%2C%20a%20brain-recording%20model%20Meta%20released%20the%20day%20before.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20%22rough%20versions%22%20is%20the%20honest%20word.%20The%20paper%20says%20reconstructions%20are%20%22imperfect%20at%20the%20level%20of%20pixels%2C%20waveforms%20or%20words%22%20but%20often%20keep%20%22the%20gist%22.%20In%20its%20examples%20the%20video%20gets%20the%20setting%20and%20layout%20right%20%28two%20men%20talking%20in%20a%20living%20room%2C%20a%20room%20going%20dark%29%20but%20not%20who%20the%20characters%20are%2C%20and%20the%20transcript%20rarely%20recovers%20exact%20words%2C%20only%20the%20topic.%20Meta%27s%20Alexandr%20Wang%20called%20it%20a%20faithful%20reconstruction%3B%20the%20paper%20does%20not.%0A%0A%22MRI%22%20is%20close%3A%20it%20is%20functional%20MRI%2C%20which%20tracks%20activity%20over%20time%2C%20not%20a%20single%20structural%20scan.%20%22Working%20only%20from%20their%20MRI%20scans%22%20is%20true%20at%20decoding%20time%2C%20but%20each%20decoder%20is%20trained%20on%20many%20hours%20of%20that%20same%20person%27s%20scans.%20Used%20on%20a%20new%20person%20without%20extra%20training%2C%20it%20keeps%20only%2041%20to%2055%20percent%20of%20its%20above-chance%20score%20on%20an%20unseen%20film.%20On%20whole%20films%20left%20out%20of%20training%2C%20scores%20drop%20sharply%20for%20every%20method%2C%20though%20Meta%27s%20still%20beats%20earlier%20decoders%20on%20all%2017%20metrics.%0A%0AAlso%2C%20this%20came%20out%20on%20December%2010%2C%20not%20in%20the%2048%20hours%20the%20roundup%20covers.%0A%0AOn%20privacy%2C%20the%20paper%20itself%20says%20the%20main%20limit%20is%20physics%3A%20decoding%20needs%20hours%20in%20a%20multi-ton%20scanner%20with%20the%20person%27s%20knowledge%20and%20cooperation%2C%20and%20it%20recovers%20what%20someone%20watched%2C%20not%20what%20they%20privately%20think.%0A%0A%23%23%20Why%20it%20matters%0A%0AReading%20the%20gist%20of%20what%20someone%20is%20watching%20from%20brain%20scans%20is%20a%20real%20research%20step%2C%20and%20a%20reason%20privacy%20rules%20for%20brain%20data%20matter.%20For%20now%20it%20takes%20hours%20of%20a%20willing%20volunteer%27s%20time%20in%20an%20MRI%20scanner.%0A%0A%0AMore%20links%3A%0A-%20The%20paper%20%28PDF%2C%20manuscript%29%3A%20https%3A%2F%2Fgithub.com%2Ffacebookresearch%2Fbrain-perception-decoder%2Fblob%2Fmain%2Fpaper%2Fbrain_perception_decoder.pdf%0A-%20Interactive%20demo%20of%20reconstructions%3A%20https%3A%2F%2Faidemos.atmeta.com%2Fbrain-perception-decoder%2F%0A-%20Jean-R%C3%A9mi%20King%27s%20announcement%20thread%20on%20X%3A%20https%3A%2F%2Fx.com%2FJeanRemiKing%2Fstatus%2F2130973845553090665%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../gemini-decision-2/"><span>‹ Google&#x27;s Gemini Decision 2 scores answers instead of writing them</span></a><a class="btn p next" href="../ai-hackers-hit-us-agencies/"><span>Next: AI-assisted hackers hit NASA, Energy and about 80 government bodies ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
+<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+</body>
+</html>
