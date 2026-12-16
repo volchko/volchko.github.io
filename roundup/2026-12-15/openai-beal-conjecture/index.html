@@ -4,178 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="OpenAI added a 45-page paper to its public math repository claiming an unreleased internal model proved Beal&#x27;s conjecture, a 1993 problem with a $1 million prize, plus a separate Lean proof a computer can check. The equal-exponent case gives a new proof of Fermat&#x27;s Last Theorem.">
 <meta property="og:title" content="OpenAI posts a Lean-checked proof of Beal&#x27;s conjecture">
 <meta property="og:description" content="OpenAI added a 45-page paper to its public math repository claiming an unreleased internal model proved Beal&#x27;s conjecture, a 1993 problem with a $1 million prize, plus a separate Lean proof a computer can check. The equal-exponent case gives a new proof of Fermat&#x27;s Last Theorem.">
 <title>OpenAI posts a Lean-checked proof of Beal&#x27;s conjecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 <style>
-  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
-  :root {
-    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
-    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
-    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
-    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
-      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
-      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
-      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
-      color-scheme: dark;
-    }
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); }
-  body {
-    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
-    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
-    max-width: 640px; margin: 0 auto;
-  }
-  a { color: var(--blue); }
-  button, input, select, textarea { font: inherit; color: inherit; }
-  .muted { color: var(--muted); }
-  .small { font-size: 13px; }
-  .grow { flex: 1; min-width: 0; }
-  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
-  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  /* --- Top bar and tab bar --- */
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
-  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
-  .top .right { display: flex; gap: 8px; align-items: center; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
-  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
-  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
-  .tabs a.on { color: var(--text); background: var(--raised); }
-  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
-    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
 
-  /* --- Cards --- */
-  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
-  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
-  .row { display: flex; align-items: center; gap: 12px; }
-  .row.wrap { flex-wrap: wrap; gap: 8px; }
-  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
-    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
-  .ttl { font-weight: 700; font-size: 16px; }
-  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
-  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
-  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
-    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
-  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
-  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
-  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
-  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
 
-  /* Minutes this week by kind of work. */
-  .kinds { display: grid; gap: 8px; margin-top: 12px; }
-  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
-  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
-  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
 
-  /* --- Buttons and inputs --- */
-  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
-    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
-    text-decoration: none; cursor: pointer; text-align: center; }
-  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
-  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
-  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
-  .btn.wide { width: 100%; }
-  .btn.good { background: var(--green); color: var(--on); }
-  .btn.bad { background: var(--red); color: var(--on); }
-  .btn[disabled] { opacity: .5; cursor: default; }
-  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
-  textarea { min-height: 80px; }
-  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
-  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 
-  /* --- Lists --- */
-  .items { margin-top: 12px; border-top: 1px solid var(--line); }
-  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
-    text-decoration: none; color: var(--text); }
-  .item:last-child { border-bottom: 0; }
-  .item .t { font-weight: 600; }
-  .item.done .t { color: var(--muted); }
-  .item .s { color: var(--muted); font-size: 13px; }
-  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
-  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
-  .st.read, .st.done { background: var(--green); border-color: var(--green); }
-  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
-  .warn { --c: var(--amber); }
-  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
-  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
-  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
-  .grid i.done { background: var(--c); }
-  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
-  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
 
-  /* --- Lesson and item pages --- */
-  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .crumb a { color: var(--muted); }
-  .prose { font-size: 16px; line-height: 1.6; }
-  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
-  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
-  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
-  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
-  .prose pre code { background: none; padding: 0; }
-  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
-  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
-  img.media { background: transparent; border: 1px solid var(--line); }
-  audio { width: 100%; }
-  .media-item { margin-top: 12px; }
-  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  .media-item .label b { color: var(--text); font-weight: 600; }
-  .media-item .meter { margin-top: 8px; }
-  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
-  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
-  ul.links { margin: 0; padding: 0; list-style: none; }
-  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
-  ul.links li:first-child { border-top: 0; }
-  .lab ol { margin: 8px 0; padding-left: 20px; }
-  .lab li { margin-bottom: 4px; }
-  .pager { display: flex; justify-content: space-between; gap: 10px; }
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
 
-  /* --- Questions --- */
-  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
-  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
-  .choice.picked { border-color: var(--c); }
-  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
-  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
-  .feedback { margin: 8px 0 16px; }
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
 
-  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
-    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
-    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
-  .toast.show { opacity: 1; }
-  .error { --c: var(--red); }
-  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
-
-  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
-  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  .pager .btn { min-width: 0; }
-  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pager .next { grid-column: 2; }
-  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
-  dl.legend dd { margin: 0; color: var(--soft); }
-  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
 </style>
 </head>
 <body>
-<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">OpenAI posts a Lean-checked proof of Beal&#x27;s conjecture</div><div class="sub">Mon, Dec 14, 2026 · 3 min · 2 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://github.com/openai/math/blob/main/history.md#december-14-2026" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">OpenAI really did post the claim and a Lean proof, but the paper is not peer reviewed, the Lean proof uses a different argument from the paper, and outside checking is only days old.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 15</a><span aria-hidden="true">/</span><span>2 of 10</span></nav>
+<main id="main">
+<p class="meta"><b>02</b> / 10 · Mon, Dec 14, 2026 · 3 min read</p><h1>OpenAI posts a Lean-checked proof of Beal&#x27;s conjecture</h1><p class="lede">OpenAI added a 45-page paper to its public math repository claiming an unreleased internal model proved Beal&#x27;s conjecture, a 1993 problem with a $1 million prize, plus a separate Lean proof a computer can check. The equal-exponent case gives a new proof of Fermat&#x27;s Last Theorem.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>OpenAI really did post the claim and a Lean proof, but the paper is not peer reviewed, the Lean proof uses a different argument from the paper, and outside checking is only days old.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://github.com/openai/math/blob/main/history.md#december-14-2026" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
 <p>On December 14, OpenAI added four papers to its public <a href="https://github.com/openai/math/blob/main/history.md#december-14-2026">math repository on GitHub</a>. The headline one, "Beal's conjecture and primes of order three," is 45 pages and opens with "We prove Beal's conjecture." It credits an unnamed, unreleased internal model. OpenAI researcher Dan Roberts announced it on X the next morning with a deadpan <a href="https://x.com/danintheory/status/2132744117432033454">"We made a marginal update to our math repo."</a></p>
 <p>Beal's conjecture dates from 1993. It says that if <code>x^i + y^j = z^k</code> in positive whole numbers, with every exponent at least 3, then x, y and z share a prime factor. For example 3^6 + 18^3 = 9^4 (both sides are 6,561), and 3 divides all three bases. When all the exponents are equal it becomes Fermat's Last Theorem, so the work also gives a new proof of Fermat. Banker Andrew Beal backs a $1 million prize for it.</p>
 <h2>How it works</h2>
@@ -192,7 +164,8 @@
 <li>Access is real frustration. OpenAI says it is "working to responsibly release" the model, with no date.</li>
 </ul>
 <h2>Why it matters</h2>
-<p>A proof that a computer checker accepts is much harder to fake than a press release, so AI math results that come with one deserve more weight. It also shows AI starting to settle problems people have worked on for decades.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf" target="_blank" rel="noopener">Beal&#x27;s conjecture and primes of order three (paper, PDF)</a></li><li><a href="https://github.com/openai/math/blob/main/lean/docs/385.md" target="_blank" rel="noopener">What the Lean formalization covers (openai/math)</a></li><li><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/" target="_blank" rel="noopener">Sharing AI progress in mathematics (OpenAI, October 2026)</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AOpenAI%20posts%20a%20Lean-checked%20proof%20of%20Beal%27s%20conjecture%20%282026-12-14%29%0A%0AOpenAI%20added%20a%2045-page%20paper%20to%20its%20public%20math%20repository%20claiming%20an%20unreleased%20internal%20model%20proved%20Beal%27s%20conjecture%2C%20a%201993%20problem%20with%20a%20%241%20million%20prize%2C%20plus%20a%20separate%20Lean%20proof%20a%20computer%20can%20check.%20The%20equal-exponent%20case%20gives%20a%20new%20proof%20of%20Fermat%27s%20Last%20Theorem.%0A%0APrimary%20source%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Fhistory.md%23december-14-2026%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2014%2C%20OpenAI%20added%20four%20papers%20to%20its%20public%20%5Bmath%20repository%20on%20GitHub%5D%28https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Fhistory.md%23december-14-2026%29.%20The%20headline%20one%2C%20%22Beal%27s%20conjecture%20and%20primes%20of%20order%20three%2C%22%20is%2045%20pages%20and%20opens%20with%20%22We%20prove%20Beal%27s%20conjecture.%22%20It%20credits%20an%20unnamed%2C%20unreleased%20internal%20model.%20OpenAI%20researcher%20Dan%20Roberts%20announced%20it%20on%20X%20the%20next%20morning%20with%20a%20deadpan%20%5B%22We%20made%20a%20marginal%20update%20to%20our%20math%20repo.%22%5D%28https%3A%2F%2Fx.com%2Fdanintheory%2Fstatus%2F2132744117432033454%29%0A%0ABeal%27s%20conjecture%20dates%20from%201993.%20It%20says%20that%20if%20%60x%5Ei%20%2B%20y%5Ej%20%3D%20z%5Ek%60%20in%20positive%20whole%20numbers%2C%20with%20every%20exponent%20at%20least%203%2C%20then%20x%2C%20y%20and%20z%20share%20a%20prime%20factor.%20For%20example%203%5E6%20%2B%2018%5E3%20%3D%209%5E4%20%28both%20sides%20are%206%2C561%29%2C%20and%203%20divides%20all%20three%20bases.%20When%20all%20the%20exponents%20are%20equal%20it%20becomes%20Fermat%27s%20Last%20Theorem%2C%20so%20the%20work%20also%20gives%20a%20new%20proof%20of%20Fermat.%20Banker%20Andrew%20Beal%20backs%20a%20%241%20million%20prize%20for%20it.%0A%0A%23%23%20How%20it%20works%0A%0AA%20normal%20proof%20is%20an%20argument%20written%20for%20human%20experts%2C%20and%20experts%20can%20miss%20a%20mistake.%20A%20machine-checked%20proof%20is%20written%20in%20a%20proof%20language%20such%20as%20Lean.%20Every%20step%20must%20follow%20from%20earlier%20ones%20by%20exact%20rules%2C%20and%20a%20small%20trusted%20program%20checks%20all%20of%20it.%20If%20one%20step%20is%20wrong%2C%20it%20does%20not%20compile.%20Think%20of%20code%20that%20must%20pass%20the%20compiler%20and%20every%20test%2C%20where%20the%20test%20is%20mathematical%20truth.%0A%0AThe%20catch%20is%20that%20Lean%20checks%20the%20proof%20proves%20the%20statement%20as%20written%2C%20not%20that%20the%20statement%20means%20what%20you%20think.%20OpenAI%20handled%20this%20in%20two%20ways.%20Its%20target%20statement%20of%20Beal%27s%20conjecture%20comes%20from%20Formal%20Conjectures%2C%20an%20outside%20library%20of%20problem%20statements%20started%20by%20Google%20DeepMind%2C%20so%20OpenAI%20did%20not%20write%20the%20question%20it%20answered.%20And%20a%20tool%20called%20Comparator%20checks%20that%20the%20proof%20has%20not%20quietly%20redefined%20key%20terms%20to%20make%20the%20problem%20easier.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20summary%20is%20accurate.%20What%20to%20know%3A%0A%0A-%20Not%20peer%20reviewed.%20OpenAI%20calls%20the%20repository%20%22raw%20research%20data%22%20and%20warns%20that%20results%20without%20Lean%20%22could%20have%20issues.%22%20It%20withdrew%20three%20papers%20in%20October%20over%20a%20sign%20error.%0A-%20The%20Lean%20proof%20uses%20a%20different%20argument%20from%20the%20paper.%20The%20computer%20has%20checked%20a%20proof%3B%20the%2045-page%20paper%20still%20needs%20human%20readers.%0A-%20Outside%20checking%20has%20started%20but%20is%20days%20old.%20AI%20benchmarker%20Lech%20Mazur%20says%20he%20confirmed%20the%20formal%20statements%20match%20the%20standard%20problem.%20The%20Neuron%20reports%20that%20MIT%20mathematician%20Andrew%20Sutherland%20reran%20the%20Lean%20checks%20and%20they%20passed%3B%20I%20could%20not%20find%20his%20own%20write-up.%0A-%20Nobody%20collects%20the%20prize%20soon.%20It%20requires%20publication%20in%20a%20refereed%20journal%20and%20acceptance%20by%20mathematicians%20after%20a%20waiting%20period.%0A-%20%22Weekly%20thing%22%20is%20fair%3A%20the%20repository%20had%20major%20additions%20on%20November%2024%2C%20December%204%2C%20December%2012%20and%20December%2014.%0A-%20Access%20is%20real%20frustration.%20OpenAI%20says%20it%20is%20%22working%20to%20responsibly%20release%22%20the%20model%2C%20with%20no%20date.%0A%0A%23%23%20Why%20it%20matters%0A%0AA%20proof%20that%20a%20computer%20checker%20accepts%20is%20much%20harder%20to%20fake%20than%20a%20press%20release%2C%20so%20AI%20math%20results%20that%20come%20with%20one%20deserve%20more%20weight.%20It%20also%20shows%20AI%20starting%20to%20settle%20problems%20people%20have%20worked%20on%20for%20decades.%0A%0A%0AMore%20links%3A%0A-%20Beal%27s%20conjecture%20and%20primes%20of%20order%20three%20%28paper%2C%20PDF%29%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Fpreprints%2FBeals-conjecture-and-primes-of-order-three-December-14-2026%2Fpaper.pdf%0A-%20What%20the%20Lean%20formalization%20covers%20%28openai%2Fmath%29%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Flean%2Fdocs%2F385.md%0A-%20Sharing%20AI%20progress%20in%20mathematics%20%28OpenAI%2C%20October%202026%29%3A%20https%3A%2F%2Fopenai.com%2Findex%2Fsharing-ai-progress-in-mathematics%2F%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../jack-clark-singularity/"><span>‹ Jack Clark says Anthropic thinks the singularity began this summer</span></a><a class="btn p next" href="../anthropic-agent-teams/"><span>Next: Anthropic: 43,000 Claude agents at once against 5,300 staff ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
-<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+<p>A proof that a computer checker accepts is much harder to fake than a press release, so AI math results that come with one deserve more weight. It also shows AI starting to settle problems people have worked on for decades.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf" target="_blank" rel="noopener"><span>Beal&#x27;s conjecture and primes of order three (paper, PDF)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://github.com/openai/math/blob/main/lean/docs/385.md" target="_blank" rel="noopener"><span>What the Lean formalization covers (openai/math)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/" target="_blank" rel="noopener"><span>Sharing AI progress in mathematics (OpenAI, October 2026)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AOpenAI%20posts%20a%20Lean-checked%20proof%20of%20Beal%27s%20conjecture%20%282026-12-14%29%0A%0AOpenAI%20added%20a%2045-page%20paper%20to%20its%20public%20math%20repository%20claiming%20an%20unreleased%20internal%20model%20proved%20Beal%27s%20conjecture%2C%20a%201993%20problem%20with%20a%20%241%20million%20prize%2C%20plus%20a%20separate%20Lean%20proof%20a%20computer%20can%20check.%20The%20equal-exponent%20case%20gives%20a%20new%20proof%20of%20Fermat%27s%20Last%20Theorem.%0A%0APrimary%20source%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Fhistory.md%23december-14-2026%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2014%2C%20OpenAI%20added%20four%20papers%20to%20its%20public%20%5Bmath%20repository%20on%20GitHub%5D%28https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Fhistory.md%23december-14-2026%29.%20The%20headline%20one%2C%20%22Beal%27s%20conjecture%20and%20primes%20of%20order%20three%2C%22%20is%2045%20pages%20and%20opens%20with%20%22We%20prove%20Beal%27s%20conjecture.%22%20It%20credits%20an%20unnamed%2C%20unreleased%20internal%20model.%20OpenAI%20researcher%20Dan%20Roberts%20announced%20it%20on%20X%20the%20next%20morning%20with%20a%20deadpan%20%5B%22We%20made%20a%20marginal%20update%20to%20our%20math%20repo.%22%5D%28https%3A%2F%2Fx.com%2Fdanintheory%2Fstatus%2F2132744117432033454%29%0A%0ABeal%27s%20conjecture%20dates%20from%201993.%20It%20says%20that%20if%20%60x%5Ei%20%2B%20y%5Ej%20%3D%20z%5Ek%60%20in%20positive%20whole%20numbers%2C%20with%20every%20exponent%20at%20least%203%2C%20then%20x%2C%20y%20and%20z%20share%20a%20prime%20factor.%20For%20example%203%5E6%20%2B%2018%5E3%20%3D%209%5E4%20%28both%20sides%20are%206%2C561%29%2C%20and%203%20divides%20all%20three%20bases.%20When%20all%20the%20exponents%20are%20equal%20it%20becomes%20Fermat%27s%20Last%20Theorem%2C%20so%20the%20work%20also%20gives%20a%20new%20proof%20of%20Fermat.%20Banker%20Andrew%20Beal%20backs%20a%20%241%20million%20prize%20for%20it.%0A%0A%23%23%20How%20it%20works%0A%0AA%20normal%20proof%20is%20an%20argument%20written%20for%20human%20experts%2C%20and%20experts%20can%20miss%20a%20mistake.%20A%20machine-checked%20proof%20is%20written%20in%20a%20proof%20language%20such%20as%20Lean.%20Every%20step%20must%20follow%20from%20earlier%20ones%20by%20exact%20rules%2C%20and%20a%20small%20trusted%20program%20checks%20all%20of%20it.%20If%20one%20step%20is%20wrong%2C%20it%20does%20not%20compile.%20Think%20of%20code%20that%20must%20pass%20the%20compiler%20and%20every%20test%2C%20where%20the%20test%20is%20mathematical%20truth.%0A%0AThe%20catch%20is%20that%20Lean%20checks%20the%20proof%20proves%20the%20statement%20as%20written%2C%20not%20that%20the%20statement%20means%20what%20you%20think.%20OpenAI%20handled%20this%20in%20two%20ways.%20Its%20target%20statement%20of%20Beal%27s%20conjecture%20comes%20from%20Formal%20Conjectures%2C%20an%20outside%20library%20of%20problem%20statements%20started%20by%20Google%20DeepMind%2C%20so%20OpenAI%20did%20not%20write%20the%20question%20it%20answered.%20And%20a%20tool%20called%20Comparator%20checks%20that%20the%20proof%20has%20not%20quietly%20redefined%20key%20terms%20to%20make%20the%20problem%20easier.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20summary%20is%20accurate.%20What%20to%20know%3A%0A%0A-%20Not%20peer%20reviewed.%20OpenAI%20calls%20the%20repository%20%22raw%20research%20data%22%20and%20warns%20that%20results%20without%20Lean%20%22could%20have%20issues.%22%20It%20withdrew%20three%20papers%20in%20October%20over%20a%20sign%20error.%0A-%20The%20Lean%20proof%20uses%20a%20different%20argument%20from%20the%20paper.%20The%20computer%20has%20checked%20a%20proof%3B%20the%2045-page%20paper%20still%20needs%20human%20readers.%0A-%20Outside%20checking%20has%20started%20but%20is%20days%20old.%20AI%20benchmarker%20Lech%20Mazur%20says%20he%20confirmed%20the%20formal%20statements%20match%20the%20standard%20problem.%20The%20Neuron%20reports%20that%20MIT%20mathematician%20Andrew%20Sutherland%20reran%20the%20Lean%20checks%20and%20they%20passed%3B%20I%20could%20not%20find%20his%20own%20write-up.%0A-%20Nobody%20collects%20the%20prize%20soon.%20It%20requires%20publication%20in%20a%20refereed%20journal%20and%20acceptance%20by%20mathematicians%20after%20a%20waiting%20period.%0A-%20%22Weekly%20thing%22%20is%20fair%3A%20the%20repository%20had%20major%20additions%20on%20November%2024%2C%20December%204%2C%20December%2012%20and%20December%2014.%0A-%20Access%20is%20real%20frustration.%20OpenAI%20says%20it%20is%20%22working%20to%20responsibly%20release%22%20the%20model%2C%20with%20no%20date.%0A%0A%23%23%20Why%20it%20matters%0A%0AA%20proof%20that%20a%20computer%20checker%20accepts%20is%20much%20harder%20to%20fake%20than%20a%20press%20release%2C%20so%20AI%20math%20results%20that%20come%20with%20one%20deserve%20more%20weight.%20It%20also%20shows%20AI%20starting%20to%20settle%20problems%20people%20have%20worked%20on%20for%20decades.%0A%0A%0AMore%20links%3A%0A-%20Beal%27s%20conjecture%20and%20primes%20of%20order%20three%20%28paper%2C%20PDF%29%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Fpreprints%2FBeals-conjecture-and-primes-of-order-three-December-14-2026%2Fpaper.pdf%0A-%20What%20the%20Lean%20formalization%20covers%20%28openai%2Fmath%29%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%2Fblob%2Fmain%2Flean%2Fdocs%2F385.md%0A-%20Sharing%20AI%20progress%20in%20mathematics%20%28OpenAI%2C%20October%202026%29%3A%20https%3A%2F%2Fopenai.com%2Findex%2Fsharing-ai-progress-in-mathematics%2F%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../jack-clark-singularity/"><span class="k">Previous</span><span class="t">Jack Clark says Anthropic thinks the singularity began this summer</span></a><a class="next" href="../anthropic-agent-teams/"><span class="k">Next</span><span class="t">Anthropic: 43,000 Claude agents at once against 5,300 staff</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
 </body>
 </html>

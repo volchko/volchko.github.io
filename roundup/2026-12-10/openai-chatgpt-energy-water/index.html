@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="OpenAI published a study estimating that the median ChatGPT or Codex query in July 2026 used 0.33 watt-hours of electricity, about 15 seconds of TV, and 0.002 milliliters of water at the data center, about a sesame seed. The average query used 2.9 watt-hours and 0.97 milliliters, and at US sites, generating the electricity used more water still.">
+<meta property="og:title" content="OpenAI measures the energy and water behind a ChatGPT query">
+<meta property="og:description" content="OpenAI published a study estimating that the median ChatGPT or Codex query in July 2026 used 0.33 watt-hours of electricity, about 15 seconds of TV, and 0.002 milliliters of water at the data center, about a sesame seed. The average query used 2.9 watt-hours and 0.97 milliliters, and at US sites, generating the electricity used more water still.">
+<title>OpenAI measures the energy and water behind a ChatGPT query</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>5 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>05</b> / 12 · Wed, Dec 9, 2026 · 3 min read</p><h1>OpenAI measures the energy and water behind a ChatGPT query</h1><p class="lede">OpenAI published a study estimating that the median ChatGPT or Codex query in July 2026 used 0.33 watt-hours of electricity, about 15 seconds of TV, and 0.002 milliliters of water at the data center, about a sesame seed. The average query used 2.9 watt-hours and 0.97 milliliters, and at US sites, generating the electricity used more water still.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The TV and sesame seed figures match OpenAI&#x27;s report, but they are medians (the average query uses about 9 times the energy and roughly 500 times the onsite water), the study is self-reported, and &quot;the water argument against AI is looking weak&quot; is Rowan&#x27;s opinion.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 9, OpenAI published <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">an estimate of the electricity and water it takes to answer a ChatGPT or Codex query</a>, backed by an 18-page <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">technical report</a>. The headline: in July 2026 the median query used 0.33 watt-hours, "about as much as a TV uses in 15 seconds," and 0.002 milliliters of water at the data center, "a drop about the size of a sesame seed."</p>
+<h2>How it works</h2>
+<p>OpenAI sampled 0.1% of all ChatGPT and Codex queries in July, including text, image and audio. A query is one user turn plus every model call needed to answer it. Each request got a share of the measured hourly GPU energy of the servers that handled it, based on how many tokens it used. OpenAI then scaled that up to each data center's metered total, so CPUs, networking, idle and spare machines, and cooling all count. The data came from Google Cloud, Azure and CoreWeave sites covering just over a quarter of OpenAI's inference capacity.</p>
+<p>Water comes in two kinds. Direct water is what the data center evaporates to cool servers. Indirect water is what power plants consume to make the electricity, mostly for steam and cooling at thermal plants and through evaporation behind hydro dams. OpenAI reports both, which it calls a first for the industry, though indirect water covers US sites only.</p>
+<ul>
+<li>Energy: median 0.33 Wh, average 2.9 Wh (about two minutes of TV).</li>
+<li>Direct water: median 0.002 mL, average 0.97 mL (a fifth of a teaspoon).</li>
+<li>Indirect water, US only: median 0.91 mL, average 11 mL.</li>
+</ul>
+<p>Average energy per query fell 27% from March to July even as queries got longer, mostly from software improvements.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan quotes the figures correctly, and he is right that they leave out training. What else to know:</p>
+<ul>
+<li>These are medians. Heavy users pull the average up to about 9 times the median for energy and roughly 500 times for direct water. OpenAI suspects the median water query ran in a data center whose cooling evaporates no water at all.</li>
+<li>Power-plant water is far larger than data-center water, so "a sesame seed" is the smallest way to count.</li>
+<li>Training is not ignored entirely. The report puts one recent flagship model's pretraining at 2.43 Wh per query so far, more than seven times the median query, a figure that falls as the model serves more queries. Fine-tuning, API traffic, chip making and construction are left out.</li>
+<li>It is OpenAI grading itself. An outside expert reviewed the method but, per the report, did not see the data or verify the results.</li>
+<li>Per-query numbers say nothing about OpenAI's total use or about one data center's effect on its town, and the report says so. Much of the opposition to data centers is about exactly that, so "the water argument is looking weak" is Rowan's opinion, not something this study settles.</li>
+</ul>
+<h2>Why it matters</h2>
+<p>This is the most detailed per-query footprint a major AI lab has published, and it counts water used at power plants as well as at data centers. It makes a single chat look small, but it does not measure total use or the local strain of any one data center, which is where most of the debate sits.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noopener"><span>Inference Water and Energy Use (OpenAI technical report, PDF)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/" target="_blank" rel="noopener"><span>How much energy and water does a ChatGPT answer use? (ABC News)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AOpenAI%20measures%20the%20energy%20and%20water%20behind%20a%20ChatGPT%20query%20%282026-12-09%29%0A%0AOpenAI%20published%20a%20study%20estimating%20that%20the%20median%20ChatGPT%20or%20Codex%20query%20in%20July%202026%20used%200.33%20watt-hours%20of%20electricity%2C%20about%2015%20seconds%20of%20TV%2C%20and%200.002%20milliliters%20of%20water%20at%20the%20data%20center%2C%20about%20a%20sesame%20seed.%20The%20average%20query%20used%202.9%20watt-hours%20and%200.97%20milliliters%2C%20and%20at%20US%20sites%2C%20generating%20the%20electricity%20used%20more%20water%20still.%0A%0APrimary%20source%3A%20https%3A%2F%2Fopenai.com%2Findex%2Fhow-much-water-and-electricity-does-ai-use%2F%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%209%2C%20OpenAI%20published%20%5Ban%20estimate%20of%20the%20electricity%20and%20water%20it%20takes%20to%20answer%20a%20ChatGPT%20or%20Codex%20query%5D%28https%3A%2F%2Fopenai.com%2Findex%2Fhow-much-water-and-electricity-does-ai-use%2F%29%2C%20backed%20by%20an%2018-page%20%5Btechnical%20report%5D%28https%3A%2F%2Fcdn.openai.com%2Fpdf%2Finference-energy-and-water-use.pdf%29.%20The%20headline%3A%20in%20July%202026%20the%20median%20query%20used%200.33%20watt-hours%2C%20%22about%20as%20much%20as%20a%20TV%20uses%20in%2015%20seconds%2C%22%20and%200.002%20milliliters%20of%20water%20at%20the%20data%20center%2C%20%22a%20drop%20about%20the%20size%20of%20a%20sesame%20seed.%22%0A%0A%23%23%20How%20it%20works%0A%0AOpenAI%20sampled%200.1%25%20of%20all%20ChatGPT%20and%20Codex%20queries%20in%20July%2C%20including%20text%2C%20image%20and%20audio.%20A%20query%20is%20one%20user%20turn%20plus%20every%20model%20call%20needed%20to%20answer%20it.%20Each%20request%20got%20a%20share%20of%20the%20measured%20hourly%20GPU%20energy%20of%20the%20servers%20that%20handled%20it%2C%20based%20on%20how%20many%20tokens%20it%20used.%20OpenAI%20then%20scaled%20that%20up%20to%20each%20data%20center%27s%20metered%20total%2C%20so%20CPUs%2C%20networking%2C%20idle%20and%20spare%20machines%2C%20and%20cooling%20all%20count.%20The%20data%20came%20from%20Google%20Cloud%2C%20Azure%20and%20CoreWeave%20sites%20covering%20just%20over%20a%20quarter%20of%20OpenAI%27s%20inference%20capacity.%0A%0AWater%20comes%20in%20two%20kinds.%20Direct%20water%20is%20what%20the%20data%20center%20evaporates%20to%20cool%20servers.%20Indirect%20water%20is%20what%20power%20plants%20consume%20to%20make%20the%20electricity%2C%20mostly%20for%20steam%20and%20cooling%20at%20thermal%20plants%20and%20through%20evaporation%20behind%20hydro%20dams.%20OpenAI%20reports%20both%2C%20which%20it%20calls%20a%20first%20for%20the%20industry%2C%20though%20indirect%20water%20covers%20US%20sites%20only.%0A%0A-%20Energy%3A%20median%200.33%20Wh%2C%20average%202.9%20Wh%20%28about%20two%20minutes%20of%20TV%29.%0A-%20Direct%20water%3A%20median%200.002%20mL%2C%20average%200.97%20mL%20%28a%20fifth%20of%20a%20teaspoon%29.%0A-%20Indirect%20water%2C%20US%20only%3A%20median%200.91%20mL%2C%20average%2011%20mL.%0A%0AAverage%20energy%20per%20query%20fell%2027%25%20from%20March%20to%20July%20even%20as%20queries%20got%20longer%2C%20mostly%20from%20software%20improvements.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%20quotes%20the%20figures%20correctly%2C%20and%20he%20is%20right%20that%20they%20leave%20out%20training.%20What%20else%20to%20know%3A%0A%0A-%20These%20are%20medians.%20Heavy%20users%20pull%20the%20average%20up%20to%20about%209%20times%20the%20median%20for%20energy%20and%20roughly%20500%20times%20for%20direct%20water.%20OpenAI%20suspects%20the%20median%20water%20query%20ran%20in%20a%20data%20center%20whose%20cooling%20evaporates%20no%20water%20at%20all.%0A-%20Power-plant%20water%20is%20far%20larger%20than%20data-center%20water%2C%20so%20%22a%20sesame%20seed%22%20is%20the%20smallest%20way%20to%20count.%0A-%20Training%20is%20not%20ignored%20entirely.%20The%20report%20puts%20one%20recent%20flagship%20model%27s%20pretraining%20at%202.43%20Wh%20per%20query%20so%20far%2C%20more%20than%20seven%20times%20the%20median%20query%2C%20a%20figure%20that%20falls%20as%20the%20model%20serves%20more%20queries.%20Fine-tuning%2C%20API%20traffic%2C%20chip%20making%20and%20construction%20are%20left%20out.%0A-%20It%20is%20OpenAI%20grading%20itself.%20An%20outside%20expert%20reviewed%20the%20method%20but%2C%20per%20the%20report%2C%20did%20not%20see%20the%20data%20or%20verify%20the%20results.%0A-%20Per-query%20numbers%20say%20nothing%20about%20OpenAI%27s%20total%20use%20or%20about%20one%20data%20center%27s%20effect%20on%20its%20town%2C%20and%20the%20report%20says%20so.%20Much%20of%20the%20opposition%20to%20data%20centers%20is%20about%20exactly%20that%2C%20so%20%22the%20water%20argument%20is%20looking%20weak%22%20is%20Rowan%27s%20opinion%2C%20not%20something%20this%20study%20settles.%0A%0A%23%23%20Why%20it%20matters%0A%0AThis%20is%20the%20most%20detailed%20per-query%20footprint%20a%20major%20AI%20lab%20has%20published%2C%20and%20it%20counts%20water%20used%20at%20power%20plants%20as%20well%20as%20at%20data%20centers.%20It%20makes%20a%20single%20chat%20look%20small%2C%20but%20it%20does%20not%20measure%20total%20use%20or%20the%20local%20strain%20of%20any%20one%20data%20center%2C%20which%20is%20where%20most%20of%20the%20debate%20sits.%0A%0A%0AMore%20links%3A%0A-%20Inference%20Water%20and%20Energy%20Use%20%28OpenAI%20technical%20report%2C%20PDF%29%3A%20https%3A%2F%2Fcdn.openai.com%2Fpdf%2Finference-energy-and-water-use.pdf%0A-%20How%20much%20energy%20and%20water%20does%20a%20ChatGPT%20answer%20use%3F%20%28ABC%20News%29%3A%20https%3A%2F%2F6abc.com%2Fstory%2Fhow-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request%2F20146369%2F%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../google-gemini-agent-global/"><span class="k">Previous</span><span class="t">Google opens its Gemini work agent to businesses worldwide</span></a><a class="next" href="../claude-dwarf-planet-candidate/"><span class="k">Next</span><span class="t">Claude helps a PhD student spot a dwarf planet candidate</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

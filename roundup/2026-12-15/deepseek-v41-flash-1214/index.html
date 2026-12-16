@@ -4,178 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f3f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="DeepSeek released V4.1-Flash-1214, an upgraded open-weight version of its V4.1-Flash model with better long-running agent work and computer use, free to download under the MIT license and on its API at $0.60 to $1.20 per million output tokens. Its own benchmarks put it a few points behind Claude Opus 5.5 on most coding tests and ahead on one.">
 <meta property="og:title" content="DeepSeek&#x27;s free V4.1-Flash-1214 nears Opus 5.5 on coding tests">
 <meta property="og:description" content="DeepSeek released V4.1-Flash-1214, an upgraded open-weight version of its V4.1-Flash model with better long-running agent work and computer use, free to download under the MIT license and on its API at $0.60 to $1.20 per million output tokens. Its own benchmarks put it a few points behind Claude Opus 5.5 on most coding tests and ahead on one.">
 <title>DeepSeek&#x27;s free V4.1-Flash-1214 nears Opus 5.5 on coding tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 <style>
-  /* HabitKit look, as on the study site. Card colour comes from --c on each card. */
-  :root {
-    --bg: #f3f3f6; --card: #ffffff; --raised: #eeeef3; --line: #e4e4ea;
-    --text: #16161a; --muted: #6b6b76; --soft: #3d3d46;
-    --red: #d9473f; --green: #0f9f6e; --blue: #5b63e6; --amber: #b7791f; --purple: #9b4fd6; --teal: #0f9488;
-    --tint: 9%; --on: #ffffff; --bar: rgba(255, 255, 255, .9);
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0d0d10; --card: #18181c; --raised: #222228; --line: #26262c;
-      --text: #f2f2f5; --muted: #8b8b95; --soft: #c9c9d1;
-      --red: #ff6b6b; --green: #34d399; --blue: #8b93ff; --amber: #fbbf24; --purple: #c084fc; --teal: #2dd4bf;
-      --tint: 16%; --on: #111114; --bar: rgba(30, 30, 35, .92);
-      color-scheme: dark;
-    }
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); }
-  body {
-    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
-    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px);
-    max-width: 640px; margin: 0 auto;
-  }
-  a { color: var(--blue); }
-  button, input, select, textarea { font: inherit; color: inherit; }
-  .muted { color: var(--muted); }
-  .small { font-size: 13px; }
-  .grow { flex: 1; min-width: 0; }
-  h1 { font-size: 21px; line-height: 1.3; margin: 0; }
-  h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; font-weight: 600; }
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  /* --- Top bar and tab bar --- */
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
-  .top .brand { font-size: 17px; font-weight: 800; text-decoration: none; color: var(--text); }
-  .top .right { display: flex; gap: 8px; align-items: center; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; z-index: 5; pointer-events: none; }
-  .tabs nav { display: flex; gap: 4px; background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 5px;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
-  .tabs a { font-size: 14px; padding: 9px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
-  .tabs a.on { color: var(--text); background: var(--raised); }
-  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--blue);
-    color: var(--on); font-size: 11px; text-align: center; line-height: 18px; }
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
 
-  /* --- Cards --- */
-  .card { --c: var(--teal); border-radius: 20px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--line);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 60%); }
-  .card.inner { background: var(--raised); border-color: transparent; border-radius: 14px; padding: 12px; margin: 12px 0 0; }
-  .row { display: flex; align-items: center; gap: 12px; }
-  .row.wrap { flex-wrap: wrap; gap: 8px; }
-  .ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center;
-    font-size: 19px; background: color-mix(in srgb, var(--c) 22%, transparent); }
-  .ttl { font-weight: 700; font-size: 16px; }
-  .sub { color: var(--muted); font-size: 13px; margin-top: 1px; }
-  .big { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1; margin: 14px 0 4px; letter-spacing: -.5px; }
-  .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-  .chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--c, var(--teal));
-    background: color-mix(in srgb, var(--c, var(--teal)) 14%, transparent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .chip.green { --c: var(--green); } .chip.amber { --c: var(--amber); } .chip.purple { --c: var(--purple); } .chip.grey { --c: var(--muted); }
-  .chip.blue { --c: var(--blue); } .chip.red { --c: var(--red); }
-  .item .s .chip { padding: 1px 7px; margin-right: 4px; vertical-align: 1px; }
-  .meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); overflow: hidden; }
-  .meter > span { display: block; height: 100%; background: var(--c); border-radius: 3px; max-width: 100%; }
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
 
-  /* Minutes this week by kind of work. */
-  .kinds { display: grid; gap: 8px; margin-top: 12px; }
-  .kind-row { display: grid; grid-template-columns: 64px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
-  .kind-row .n { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
-  .k-current { --c: var(--blue); } .k-core { --c: var(--purple); } .k-build { --c: var(--amber); }
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
 
-  /* --- Buttons and inputs --- */
-  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 14px;
-    border-radius: 12px; border: 0; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 700;
-    text-decoration: none; cursor: pointer; text-align: center; }
-  .btn.p { background: var(--c, var(--teal)); color: var(--on); }
-  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
-  .btn.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
-  .btn.wide { width: 100%; }
-  .btn.good { background: var(--green); color: var(--on); }
-  .btn.bad { background: var(--red); color: var(--on); }
-  .btn[disabled] { opacity: .5; cursor: default; }
-  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  select, input[type=text], input[type=url], input[type=date], input[type=number], textarea {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px; font-size: 16px; width: 100%; }
-  textarea { min-height: 80px; }
-  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
-  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 
-  /* --- Lists --- */
-  .items { margin-top: 12px; border-top: 1px solid var(--line); }
-  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line);
-    text-decoration: none; color: var(--text); }
-  .item:last-child { border-bottom: 0; }
-  .item .t { font-weight: 600; }
-  .item.done .t { color: var(--muted); }
-  .item .s { color: var(--muted); font-size: 13px; }
-  .item .go { color: var(--muted); margin-left: auto; align-self: center; }
-  .st { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); }
-  .st.read, .st.done { background: var(--green); border-color: var(--green); }
-  .st.known { background: linear-gradient(90deg, var(--green) 50%, transparent 50%); border-color: var(--green); }
-  .warn { --c: var(--amber); }
-  .warn ul { margin: 8px 0 0; padding-left: 18px; }
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* --- Day grid: columns are weeks, rows Monday to Sunday --- */
-  .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 3px; margin: 14px 0 8px; max-width: 460px; }
-  .grid i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
-  .grid i.done { background: var(--c); }
-  .grid i.before, .grid i.future { background: color-mix(in srgb, var(--c) 6%, transparent); }
-  .grid i.today { outline: 2px solid var(--c); outline-offset: -2px; }
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
 
-  /* --- Lesson and item pages --- */
-  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .crumb a { color: var(--muted); }
-  .prose { font-size: 16px; line-height: 1.6; }
-  .prose h1 { font-size: 22px; margin: 4px 0 10px; }
-  .prose h2 { font-size: 18px; margin: 20px 0 6px; }
-  .prose code { background: var(--raised); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
-  .prose pre { background: var(--raised); padding: 12px; border-radius: 12px; overflow-x: auto; }
-  .prose pre code { background: none; padding: 0; }
-  .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
-  video, img.media { width: 100%; border-radius: 14px; background: #000; display: block; }
-  img.media { background: transparent; border: 1px solid var(--line); }
-  audio { width: 100%; }
-  .media-item { margin-top: 12px; }
-  .media-item .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  .media-item .label b { color: var(--text); font-weight: 600; }
-  .media-item .meter { margin-top: 8px; }
-  pre.notes { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--raised); padding: 12px; border-radius: 12px; margin: 0; max-height: 420px; overflow: auto; }
-  .prompt { background: var(--raised); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
-  ul.links { margin: 0; padding: 0; list-style: none; }
-  ul.links li { padding: 8px 0; border-top: 1px solid var(--line); }
-  ul.links li:first-child { border-top: 0; }
-  .lab ol { margin: 8px 0; padding-left: 20px; }
-  .lab li { margin-bottom: 4px; }
-  .pager { display: flex; justify-content: space-between; gap: 10px; }
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
 
-  /* --- Questions --- */
-  .q-prompt { font-size: 19px; font-weight: 650; margin: 10px 0 16px; line-height: 1.35; }
-  .choice { display: block; width: 100%; text-align: left; margin-bottom: 8px; font-weight: 500; border: 1px solid transparent; }
-  .choice.picked { border-color: var(--c); }
-  .choice.right { background: color-mix(in srgb, var(--green) 20%, var(--raised)); border-color: var(--green); }
-  .choice.wrong { background: color-mix(in srgb, var(--red) 18%, var(--raised)); border-color: var(--red); }
-  .feedback { margin: 8px 0 16px; }
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
 
-  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); z-index: 20;
-    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0;
-    transition: opacity .2s; pointer-events: none; max-width: 90vw; }
-  .toast.show { opacity: 1; }
-  .error { --c: var(--red); }
-  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
-
-  body { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
-  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  .pager .btn { min-width: 0; }
-  .pager .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pager .next { grid-column: 2; }
-  dl.legend { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; font-size: 14px; }
-  dl.legend dd { margin: 0; color: var(--soft); }
-  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
 </style>
 </head>
 <body>
-<div class="crumb"><a href="../../">AI roundups</a> · <a href="../">Rowan Cheung · Dec 15</a></div><section class="card" style="--c:var(--blue)"><div class="row"><div class="ico" aria-hidden="true">📰</div><div class="grow"><div class="ttl">DeepSeek&#x27;s free V4.1-Flash-1214 nears Opus 5.5 on coding tests</div><div class="sub">Mon, Dec 14, 2026 · 4 min · 9 of 10</div></div></div><div class="chips"><span class="chip green">Confirmed</span><span class="chip"><a href="https://api-docs.deepseek.com/news/news261214" target="_blank" rel="noopener">Source</a></span><span class="chip grey"><a href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Roundup post</a></span></div><p class="small muted" style="margin:8px 0 0">DeepSeek&#x27;s own table puts it about 5 points behind Opus 5.5 on Terminal-Bench and ahead on SWE-sweep, and $0.60 is its real off-peak output price ($1.20 at peak), but the scores are self-reported and DeepSeek admits a gap to top proprietary models remains.</p><div class="prose" style="margin-top:10px"><h2>What happened</h2>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 15</a><span aria-hidden="true">/</span><span>9 of 10</span></nav>
+<main id="main">
+<p class="meta"><b>09</b> / 10 · Mon, Dec 14, 2026 · 4 min read</p><h1>DeepSeek&#x27;s free V4.1-Flash-1214 nears Opus 5.5 on coding tests</h1><p class="lede">DeepSeek released V4.1-Flash-1214, an upgraded open-weight version of its V4.1-Flash model with better long-running agent work and computer use, free to download under the MIT license and on its API at $0.60 to $1.20 per million output tokens. Its own benchmarks put it a few points behind Claude Opus 5.5 on most coding tests and ahead on one.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>DeepSeek&#x27;s own table puts it about 5 points behind Opus 5.5 on Terminal-Bench and ahead on SWE-sweep, and $0.60 is its real off-peak output price ($1.20 at peak), but the scores are self-reported and DeepSeek admits a gap to top proprietary models remains.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://api-docs.deepseek.com/news/news261214" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2132977919509324082" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
 <p>On December 14, DeepSeek released <a href="https://api-docs.deepseek.com/news/news261214">DeepSeek-V4.1-Flash-1214</a>, an upgraded version of the V4.1-Flash model it first shipped in September. It is live in DeepSeek's app and API, and the weights are free to download from Hugging Face under the MIT license, which allows commercial use.</p>
 <p>DeepSeek's pitch is agents: more reliable long tasks, faster end-to-end work by running tool calls in parallel, and better "computer use," where the model reads your screen and operates apps. It also claims gains on work needed to train future models, such as writing code for Huawei's Ascend AI chips.</p>
 <h2>How it works</h2>
@@ -187,7 +159,8 @@
 <p>On price, $0.60 per million output tokens is DeepSeek's off-peak rate. Peak is $1.20, and peak hours are 8 to 11 pm and 1 to 5 am Eastern on weeknights, so US daytime is off-peak. Opus 5.5 is $20 per million output tokens on <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's pricing page</a>. That is a gap of about 17 to 33 times, before counting that the models use different tokenizers and different amounts of output per task.</p>
 <p>"So much for China's models stalling" is opinion. What the data supports: an open model is now within a few points of the best closed models on some coding tests.</p>
 <h2>Why it matters</h2>
-<p>Free, downloadable models are getting close to the best paid ones at a fraction of the price, which pushes prices down for everyone. Where a provider keeps your data still matters when choosing one.</p></div><h3>Go further</h3><ul class="links"><li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">Hugging Face model card with the benchmark table</a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek API pricing, peak and off-peak</a></li><li><a href="https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control" target="_blank" rel="noopener">VentureBeat: hardware needs, pricing and skepticism</a></li></ul></section><section class="card" style="--c:var(--purple)"><div class="row"><div class="ico" aria-hidden="true">🔎</div><div class="grow"><div class="ttl">Dig in</div><div class="sub">Watch it, or ask Claude your own questions.</div></div></div><div class="btns"><a class="btn p wide" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0ADeepSeek%27s%20free%20V4.1-Flash-1214%20nears%20Opus%205.5%20on%20coding%20tests%20%282026-12-14%29%0A%0ADeepSeek%20released%20V4.1-Flash-1214%2C%20an%20upgraded%20open-weight%20version%20of%20its%20V4.1-Flash%20model%20with%20better%20long-running%20agent%20work%20and%20computer%20use%2C%20free%20to%20download%20under%20the%20MIT%20license%20and%20on%20its%20API%20at%20%240.60%20to%20%241.20%20per%20million%20output%20tokens.%20Its%20own%20benchmarks%20put%20it%20a%20few%20points%20behind%20Claude%20Opus%205.5%20on%20most%20coding%20tests%20and%20ahead%20on%20one.%0A%0APrimary%20source%3A%20https%3A%2F%2Fapi-docs.deepseek.com%2Fnews%2Fnews261214%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2014%2C%20DeepSeek%20released%20%5BDeepSeek-V4.1-Flash-1214%5D%28https%3A%2F%2Fapi-docs.deepseek.com%2Fnews%2Fnews261214%29%2C%20an%20upgraded%20version%20of%20the%20V4.1-Flash%20model%20it%20first%20shipped%20in%20September.%20It%20is%20live%20in%20DeepSeek%27s%20app%20and%20API%2C%20and%20the%20weights%20are%20free%20to%20download%20from%20Hugging%20Face%20under%20the%20MIT%20license%2C%20which%20allows%20commercial%20use.%0A%0ADeepSeek%27s%20pitch%20is%20agents%3A%20more%20reliable%20long%20tasks%2C%20faster%20end-to-end%20work%20by%20running%20tool%20calls%20in%20parallel%2C%20and%20better%20%22computer%20use%2C%22%20where%20the%20model%20reads%20your%20screen%20and%20operates%20apps.%20It%20also%20claims%20gains%20on%20work%20needed%20to%20train%20future%20models%2C%20such%20as%20writing%20code%20for%20Huawei%27s%20Ascend%20AI%20chips.%0A%0A%23%23%20How%20it%20works%0A%0A%22Open-weight%22%20means%20you%20can%20download%20the%20trained%20model%20itself%20and%20run%20it%20on%20your%20own%20hardware%2C%20instead%20of%20only%20renting%20it%20through%20an%20API.%20%22Flash%22%20is%20DeepSeek%27s%20name%20for%20its%20smaller%2C%20cheaper%20tier.%20Small%20is%20relative%3A%20V4.1-Flash%20has%20552%20billion%20parameters%20and%20the%20download%20is%20over%20500%20GB%2C%20so%20it%20needs%20several%20data-center%20GPUs%20%28VentureBeat%20lists%20four%20Nvidia%20H200s%20as%20a%20minimum%29%2C%20not%20a%20Mac%20or%20a%20home%20server.%0A%0AIt%20is%20cheap%20to%20serve%20because%20it%20is%20a%20mixture-of-experts%20model.%20Only%20a%20small%20slice%20of%20the%20network%2C%20about%208%20billion%20parameters%20for%20reading%20input%20and%2016%20billion%20for%20writing%20output%2C%20does%20the%20work%20on%20each%20token.%20DeepSeek%20also%20shrank%20the%20memory%20the%20model%20keeps%20for%20long%20conversations%20%28the%20KV%20cache%29%20to%20a%20quarter%20of%20the%20previous%20generation%27s.%20That%20matters%20for%20agents%2C%20which%20reread%20the%20same%20context%20over%20and%20over.%20Cheaper%20to%20run%20means%20DeepSeek%20can%20charge%20less.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20numbers%20check%20out%2C%20with%20fine%20print.%20In%20DeepSeek%27s%20%5Bown%20benchmark%20table%5D%28https%3A%2F%2Fhuggingface.co%2Fdeepseek-ai%2FDeepSeek-V4.1-Flash-1214%29%2C%20Flash%20scores%2061.1%20on%20Terminal-Bench%204.1%20against%2066.4%20for%20Claude%20Opus%205.5%2C%20and%20beats%20it%20on%20SWE-sweep%20%2813.1%20to%2010.1%29.%20Opus%205.5%20still%20leads%20on%20Terminal-Bench%20Science%20%2863.3%20to%2046.5%29%2C%20OSWorld%20computer%20use%20%2887.2%20to%2083.3%29%20and%20research%20math%20%2881.3%20to%2065.7%29.%20DeepSeek%20itself%20says%20%22a%20gap%20remains%20with%20leading%20proprietary%20models.%22%0A%0ATwo%20catches.%20Anthropic%20%5Bpublished%20its%2066.4%5D%28https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fclaude-opus-5-5%29%20for%20Opus%205.5%20on%20Terminal-Bench%204.0%2C%20while%20DeepSeek%27s%20table%20shows%20the%20same%20number%20in%20a%204.1%20row%2C%20so%20that%20comparison%20may%20mix%20test%20versions.%20And%20DeepSeek%20ran%20its%20own%20coding%20scores%2C%20using%20the%20Claude%20Code%20harness.%20Nobody%20independent%20has%20checked%20them%20yet.%0A%0AOn%20price%2C%20%240.60%20per%20million%20output%20tokens%20is%20DeepSeek%27s%20off-peak%20rate.%20Peak%20is%20%241.20%2C%20and%20peak%20hours%20are%208%20to%2011%20pm%20and%201%20to%205%20am%20Eastern%20on%20weeknights%2C%20so%20US%20daytime%20is%20off-peak.%20Opus%205.5%20is%20%2420%20per%20million%20output%20tokens%20on%20%5BAnthropic%27s%20pricing%20page%5D%28https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fabout-claude%2Fpricing%29.%20That%20is%20a%20gap%20of%20about%2017%20to%2033%20times%2C%20before%20counting%20that%20the%20models%20use%20different%20tokenizers%20and%20different%20amounts%20of%20output%20per%20task.%0A%0A%22So%20much%20for%20China%27s%20models%20stalling%22%20is%20opinion.%20What%20the%20data%20supports%3A%20an%20open%20model%20is%20now%20within%20a%20few%20points%20of%20the%20best%20closed%20models%20on%20some%20coding%20tests.%0A%0A%23%23%20Why%20it%20matters%0A%0AFree%2C%20downloadable%20models%20are%20getting%20close%20to%20the%20best%20paid%20ones%20at%20a%20fraction%20of%20the%20price%2C%20which%20pushes%20prices%20down%20for%20everyone.%20Where%20a%20provider%20keeps%20your%20data%20still%20matters%20when%20choosing%20one.%0A%0A%0AMore%20links%3A%0A-%20Hugging%20Face%20model%20card%20with%20the%20benchmark%20table%3A%20https%3A%2F%2Fhuggingface.co%2Fdeepseek-ai%2FDeepSeek-V4.1-Flash-1214%0A-%20DeepSeek%20API%20pricing%2C%20peak%20and%20off-peak%3A%20https%3A%2F%2Fapi-docs.deepseek.com%2Fquick_start%2Fpricing%0A-%20VentureBeat%3A%20hardware%20needs%2C%20pricing%20and%20skepticism%3A%20https%3A%2F%2Fventurebeat.com%2Ftechnology%2Fdeepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" style="--c:var(--blue)"><a class="btn ghost prev" href="../ai-hackers-hit-us-agencies/"><span>‹ AI-assisted hackers hit NASA, Energy and about 80 government bodies</span></a><a class="btn p next" href="../claude-home-screen-widgets/"><span>Next: Claude can now build Home Screen widgets for iPhone and Android ›</span></a></nav><div class="btns"><a class="btn ghost wide" href="../">Back to the roundup</a></div>
-<footer>Written from each item's primary source. Verdicts say how the roundup's wording holds up.</footer>
+<p>Free, downloadable models are getting close to the best paid ones at a fraction of the price, which pushes prices down for everyone. Where a provider keeps your data still matters when choosing one.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><span>Hugging Face model card with the benchmark table</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener"><span>DeepSeek API pricing, peak and off-peak</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control" target="_blank" rel="noopener"><span>VentureBeat: hardware needs, pricing and skepticism</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0ADeepSeek%27s%20free%20V4.1-Flash-1214%20nears%20Opus%205.5%20on%20coding%20tests%20%282026-12-14%29%0A%0ADeepSeek%20released%20V4.1-Flash-1214%2C%20an%20upgraded%20open-weight%20version%20of%20its%20V4.1-Flash%20model%20with%20better%20long-running%20agent%20work%20and%20computer%20use%2C%20free%20to%20download%20under%20the%20MIT%20license%20and%20on%20its%20API%20at%20%240.60%20to%20%241.20%20per%20million%20output%20tokens.%20Its%20own%20benchmarks%20put%20it%20a%20few%20points%20behind%20Claude%20Opus%205.5%20on%20most%20coding%20tests%20and%20ahead%20on%20one.%0A%0APrimary%20source%3A%20https%3A%2F%2Fapi-docs.deepseek.com%2Fnews%2Fnews261214%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2132977919509324082%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2014%2C%20DeepSeek%20released%20%5BDeepSeek-V4.1-Flash-1214%5D%28https%3A%2F%2Fapi-docs.deepseek.com%2Fnews%2Fnews261214%29%2C%20an%20upgraded%20version%20of%20the%20V4.1-Flash%20model%20it%20first%20shipped%20in%20September.%20It%20is%20live%20in%20DeepSeek%27s%20app%20and%20API%2C%20and%20the%20weights%20are%20free%20to%20download%20from%20Hugging%20Face%20under%20the%20MIT%20license%2C%20which%20allows%20commercial%20use.%0A%0ADeepSeek%27s%20pitch%20is%20agents%3A%20more%20reliable%20long%20tasks%2C%20faster%20end-to-end%20work%20by%20running%20tool%20calls%20in%20parallel%2C%20and%20better%20%22computer%20use%2C%22%20where%20the%20model%20reads%20your%20screen%20and%20operates%20apps.%20It%20also%20claims%20gains%20on%20work%20needed%20to%20train%20future%20models%2C%20such%20as%20writing%20code%20for%20Huawei%27s%20Ascend%20AI%20chips.%0A%0A%23%23%20How%20it%20works%0A%0A%22Open-weight%22%20means%20you%20can%20download%20the%20trained%20model%20itself%20and%20run%20it%20on%20your%20own%20hardware%2C%20instead%20of%20only%20renting%20it%20through%20an%20API.%20%22Flash%22%20is%20DeepSeek%27s%20name%20for%20its%20smaller%2C%20cheaper%20tier.%20Small%20is%20relative%3A%20V4.1-Flash%20has%20552%20billion%20parameters%20and%20the%20download%20is%20over%20500%20GB%2C%20so%20it%20needs%20several%20data-center%20GPUs%20%28VentureBeat%20lists%20four%20Nvidia%20H200s%20as%20a%20minimum%29%2C%20not%20a%20Mac%20or%20a%20home%20server.%0A%0AIt%20is%20cheap%20to%20serve%20because%20it%20is%20a%20mixture-of-experts%20model.%20Only%20a%20small%20slice%20of%20the%20network%2C%20about%208%20billion%20parameters%20for%20reading%20input%20and%2016%20billion%20for%20writing%20output%2C%20does%20the%20work%20on%20each%20token.%20DeepSeek%20also%20shrank%20the%20memory%20the%20model%20keeps%20for%20long%20conversations%20%28the%20KV%20cache%29%20to%20a%20quarter%20of%20the%20previous%20generation%27s.%20That%20matters%20for%20agents%2C%20which%20reread%20the%20same%20context%20over%20and%20over.%20Cheaper%20to%20run%20means%20DeepSeek%20can%20charge%20less.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20numbers%20check%20out%2C%20with%20fine%20print.%20In%20DeepSeek%27s%20%5Bown%20benchmark%20table%5D%28https%3A%2F%2Fhuggingface.co%2Fdeepseek-ai%2FDeepSeek-V4.1-Flash-1214%29%2C%20Flash%20scores%2061.1%20on%20Terminal-Bench%204.1%20against%2066.4%20for%20Claude%20Opus%205.5%2C%20and%20beats%20it%20on%20SWE-sweep%20%2813.1%20to%2010.1%29.%20Opus%205.5%20still%20leads%20on%20Terminal-Bench%20Science%20%2863.3%20to%2046.5%29%2C%20OSWorld%20computer%20use%20%2887.2%20to%2083.3%29%20and%20research%20math%20%2881.3%20to%2065.7%29.%20DeepSeek%20itself%20says%20%22a%20gap%20remains%20with%20leading%20proprietary%20models.%22%0A%0ATwo%20catches.%20Anthropic%20%5Bpublished%20its%2066.4%5D%28https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fclaude-opus-5-5%29%20for%20Opus%205.5%20on%20Terminal-Bench%204.0%2C%20while%20DeepSeek%27s%20table%20shows%20the%20same%20number%20in%20a%204.1%20row%2C%20so%20that%20comparison%20may%20mix%20test%20versions.%20And%20DeepSeek%20ran%20its%20own%20coding%20scores%2C%20using%20the%20Claude%20Code%20harness.%20Nobody%20independent%20has%20checked%20them%20yet.%0A%0AOn%20price%2C%20%240.60%20per%20million%20output%20tokens%20is%20DeepSeek%27s%20off-peak%20rate.%20Peak%20is%20%241.20%2C%20and%20peak%20hours%20are%208%20to%2011%20pm%20and%201%20to%205%20am%20Eastern%20on%20weeknights%2C%20so%20US%20daytime%20is%20off-peak.%20Opus%205.5%20is%20%2420%20per%20million%20output%20tokens%20on%20%5BAnthropic%27s%20pricing%20page%5D%28https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fabout-claude%2Fpricing%29.%20That%20is%20a%20gap%20of%20about%2017%20to%2033%20times%2C%20before%20counting%20that%20the%20models%20use%20different%20tokenizers%20and%20different%20amounts%20of%20output%20per%20task.%0A%0A%22So%20much%20for%20China%27s%20models%20stalling%22%20is%20opinion.%20What%20the%20data%20supports%3A%20an%20open%20model%20is%20now%20within%20a%20few%20points%20of%20the%20best%20closed%20models%20on%20some%20coding%20tests.%0A%0A%23%23%20Why%20it%20matters%0A%0AFree%2C%20downloadable%20models%20are%20getting%20close%20to%20the%20best%20paid%20ones%20at%20a%20fraction%20of%20the%20price%2C%20which%20pushes%20prices%20down%20for%20everyone.%20Where%20a%20provider%20keeps%20your%20data%20still%20matters%20when%20choosing%20one.%0A%0A%0AMore%20links%3A%0A-%20Hugging%20Face%20model%20card%20with%20the%20benchmark%20table%3A%20https%3A%2F%2Fhuggingface.co%2Fdeepseek-ai%2FDeepSeek-V4.1-Flash-1214%0A-%20DeepSeek%20API%20pricing%2C%20peak%20and%20off-peak%3A%20https%3A%2F%2Fapi-docs.deepseek.com%2Fquick_start%2Fpricing%0A-%20VentureBeat%3A%20hardware%20needs%2C%20pricing%20and%20skepticism%3A%20https%3A%2F%2Fventurebeat.com%2Ftechnology%2Fdeepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../ai-hackers-hit-us-agencies/"><span class="k">Previous</span><span class="t">AI-assisted hackers hit NASA, Energy and about 80 government bodies</span></a><a class="next" href="../claude-home-screen-widgets/"><span class="k">Next</span><span class="t">Claude can now build Home Screen widgets for iPhone and Android</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
 </body>
 </html>

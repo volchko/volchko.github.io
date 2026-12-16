@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Reps. Josh Gottheimer and John Moolenaar introduced the TRACE Act on December 9, which would require sites like Hugging Face and GitHub to collect identity details from anyone who uploads or downloads AI models, agents or hacking tools tied to China and other foreign adversaries. It has been referred to committee with no hearing or vote.">
+<meta property="og:title" content="TRACE Act would make AI model hubs register users of Chinese models">
+<meta property="og:description" content="Reps. Josh Gottheimer and John Moolenaar introduced the TRACE Act on December 9, which would require sites like Hugging Face and GitHub to collect identity details from anyone who uploads or downloads AI models, agents or hacking tools tied to China and other foreign adversaries. It has been referred to committee with no hearing or vote.">
+<title>TRACE Act would make AI model hubs register users of Chinese models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>7 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>07</b> / 12 · Wed, Dec 9, 2026 · 3 min read</p><h1>TRACE Act would make AI model hubs register users of Chinese models</h1><p class="lede">Reps. Josh Gottheimer and John Moolenaar introduced the TRACE Act on December 9, which would require sites like Hugging Face and GitHub to collect identity details from anyone who uploads or downloads AI models, agents or hacking tools tied to China and other foreign adversaries. It has been referred to committee with no hearing or vote.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The bill matches Rowan&#x27;s summary and &#x27;KYC&#x27; is the sponsors&#x27; own framing, but only uploaders would show a government ID (downloaders give name, country and a verified email and phone), it covers only adversary-linked models and their copies, and it is an introduced bill with weeks left in this Congress, not a law.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 9, Reps. Josh Gottheimer (D-N.J.) and John Moolenaar (R-Mich.), who chairs the House Select Committee on China, <a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools">introduced the TRACE Act</a>. It would require sites that host AI models for download, with Hugging Face and GitHub named in the announcement, to register anyone who uploads or downloads certain AI models, agents and hacking tools tied to foreign adversaries. The bill, H.R. 11301, was referred to the House Energy and Commerce Committee the same day. That is the only step it has taken.</p>
+<h2>How it works</h2>
+<p>The <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm">bill text</a> has two tiers. Downloaders would give their name, country, affiliation, a verified email and phone number, and payment details if there are any. Uploaders give more: a government ID for a person, or formation papers, a tax ID and verified beneficial owners for a company.</p>
+<p>It only applies to "covered models." A model is covered if a "foreign entity of concern" made it, or if it was derived from one by fine-tuning, distilling, merging or quantizing. That term comes from existing law and reaches companies owned by or subject to the governments of China, Russia, Iran or North Korea, plus groups on US terrorism and sanctions lists. A foundation model must also cross a parameter count the Commerce Department would set, be designated by Commerce, or be declared by its uploader as built for cyberattacks or weapons of mass destruction. "Tools" that add those abilities or strip a model's safety training count too.</p>
+<p>Commerce would get a year after enactment to write the rules. Platforms could be fined up to $50,000 per violation, and users who knowingly lie up to $10,000. Platforms could not sell the data or use it for ads or AI training, and would delete it two years after an account was last used.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's summary is close, and "KYC" is the sponsors' own framing: Moolenaar said platforms that distribute AI models need "to know their customers." Two details matter:</p>
+<ul>
+<li>Only uploaders show a government ID. Downloaders register with contact details, which is lighter than bank-style KYC.</li>
+<li>It is not KYC for all open-source AI, only for adversary-linked models. But because fine-tuned and quantized copies count and the size threshold is not set yet, the reach could be wide. <a href="https://letsdatascience.com/blog/congress-wants-id-checks-chinese-ai-downloads-quantized-copies">One analysis</a> notes Alibaba's Qwen alone has more than 180,000 derivatives on Hugging Face.</li>
+</ul>
+<p>The sponsors say Chinese state-backed hackers already use free open-source AI tools against American targets, and investigators cannot trace who downloaded them. <a href="https://www.semafor.com/article/12/09/2026/bipartisan-duo-wants-to-trace-ai-model-use">Semafor</a> reported Microsoft president Brad Smith floated a similar idea the day before. Critics disagree: Peter Van Valkenburgh of Coin Center <a href="https://x.com/valkenburgh/status/2130838641249304932">called it</a> "constitutionally suspect," arguing it burdens anonymous publishing of software while adversaries simply use foreign mirrors. Hugging Face CEO Clem Delangue asked Gottheimer for a meeting.</p>
+<p>Status: introduced only, with no hearing. This Congress ends January 3 and unpassed bills expire then, so it would have to be reintroduced next year.</p>
+<h2>Why it matters</h2>
+<p>Open-weight AI models spread because anyone can download them anonymously. This is a serious proposal in Congress to attach identity to downloads of some of the most popular ones, Chinese models and their many derivatives, and it sets national security arguments against free-speech and privacy objections.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm" target="_blank" rel="noopener"><span>TRACE Act bill text, H.R. 11301 (GovInfo)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.semafor.com/article/12/09/2026/bipartisan-duo-wants-to-trace-ai-model-use" target="_blank" rel="noopener"><span>Bipartisan duo wants to trace AI model use (Semafor)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.bankless.com/read/news/trace-act-would-put-kyc-on-open-weight-ai-downloads" target="_blank" rel="noopener"><span>TRACE Act would put KYC on open-weight AI downloads (Bankless, reactions)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0ATRACE%20Act%20would%20make%20AI%20model%20hubs%20register%20users%20of%20Chinese%20models%20%282026-12-09%29%0A%0AReps.%20Josh%20Gottheimer%20and%20John%20Moolenaar%20introduced%20the%20TRACE%20Act%20on%20December%209%2C%20which%20would%20require%20sites%20like%20Hugging%20Face%20and%20GitHub%20to%20collect%20identity%20details%20from%20anyone%20who%20uploads%20or%20downloads%20AI%20models%2C%20agents%20or%20hacking%20tools%20tied%20to%20China%20and%20other%20foreign%20adversaries.%20It%20has%20been%20referred%20to%20committee%20with%20no%20hearing%20or%20vote.%0A%0APrimary%20source%3A%20https%3A%2F%2Fgottheimer.house.gov%2Fposts%2Frelease-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%209%2C%20Reps.%20Josh%20Gottheimer%20%28D-N.J.%29%20and%20John%20Moolenaar%20%28R-Mich.%29%2C%20who%20chairs%20the%20House%20Select%20Committee%20on%20China%2C%20%5Bintroduced%20the%20TRACE%20Act%5D%28https%3A%2F%2Fgottheimer.house.gov%2Fposts%2Frelease-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools%29.%20It%20would%20require%20sites%20that%20host%20AI%20models%20for%20download%2C%20with%20Hugging%20Face%20and%20GitHub%20named%20in%20the%20announcement%2C%20to%20register%20anyone%20who%20uploads%20or%20downloads%20certain%20AI%20models%2C%20agents%20and%20hacking%20tools%20tied%20to%20foreign%20adversaries.%20The%20bill%2C%20H.R.%2011301%2C%20was%20referred%20to%20the%20House%20Energy%20and%20Commerce%20Committee%20the%20same%20day.%20That%20is%20the%20only%20step%20it%20has%20taken.%0A%0A%23%23%20How%20it%20works%0A%0AThe%20%5Bbill%20text%5D%28https%3A%2F%2Fwww.govinfo.gov%2Fcontent%2Fpkg%2FBILLS-119hr11301ih%2Fhtml%2FBILLS-119hr11301ih.htm%29%20has%20two%20tiers.%20Downloaders%20would%20give%20their%20name%2C%20country%2C%20affiliation%2C%20a%20verified%20email%20and%20phone%20number%2C%20and%20payment%20details%20if%20there%20are%20any.%20Uploaders%20give%20more%3A%20a%20government%20ID%20for%20a%20person%2C%20or%20formation%20papers%2C%20a%20tax%20ID%20and%20verified%20beneficial%20owners%20for%20a%20company.%0A%0AIt%20only%20applies%20to%20%22covered%20models.%22%20A%20model%20is%20covered%20if%20a%20%22foreign%20entity%20of%20concern%22%20made%20it%2C%20or%20if%20it%20was%20derived%20from%20one%20by%20fine-tuning%2C%20distilling%2C%20merging%20or%20quantizing.%20That%20term%20comes%20from%20existing%20law%20and%20reaches%20companies%20owned%20by%20or%20subject%20to%20the%20governments%20of%20China%2C%20Russia%2C%20Iran%20or%20North%20Korea%2C%20plus%20groups%20on%20US%20terrorism%20and%20sanctions%20lists.%20A%20foundation%20model%20must%20also%20cross%20a%20parameter%20count%20the%20Commerce%20Department%20would%20set%2C%20be%20designated%20by%20Commerce%2C%20or%20be%20declared%20by%20its%20uploader%20as%20built%20for%20cyberattacks%20or%20weapons%20of%20mass%20destruction.%20%22Tools%22%20that%20add%20those%20abilities%20or%20strip%20a%20model%27s%20safety%20training%20count%20too.%0A%0ACommerce%20would%20get%20a%20year%20after%20enactment%20to%20write%20the%20rules.%20Platforms%20could%20be%20fined%20up%20to%20%2450%2C000%20per%20violation%2C%20and%20users%20who%20knowingly%20lie%20up%20to%20%2410%2C000.%20Platforms%20could%20not%20sell%20the%20data%20or%20use%20it%20for%20ads%20or%20AI%20training%2C%20and%20would%20delete%20it%20two%20years%20after%20an%20account%20was%20last%20used.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20summary%20is%20close%2C%20and%20%22KYC%22%20is%20the%20sponsors%27%20own%20framing%3A%20Moolenaar%20said%20platforms%20that%20distribute%20AI%20models%20need%20%22to%20know%20their%20customers.%22%20Two%20details%20matter%3A%0A%0A-%20Only%20uploaders%20show%20a%20government%20ID.%20Downloaders%20register%20with%20contact%20details%2C%20which%20is%20lighter%20than%20bank-style%20KYC.%0A-%20It%20is%20not%20KYC%20for%20all%20open-source%20AI%2C%20only%20for%20adversary-linked%20models.%20But%20because%20fine-tuned%20and%20quantized%20copies%20count%20and%20the%20size%20threshold%20is%20not%20set%20yet%2C%20the%20reach%20could%20be%20wide.%20%5BOne%20analysis%5D%28https%3A%2F%2Fletsdatascience.com%2Fblog%2Fcongress-wants-id-checks-chinese-ai-downloads-quantized-copies%29%20notes%20Alibaba%27s%20Qwen%20alone%20has%20more%20than%20180%2C000%20derivatives%20on%20Hugging%20Face.%0A%0AThe%20sponsors%20say%20Chinese%20state-backed%20hackers%20already%20use%20free%20open-source%20AI%20tools%20against%20American%20targets%2C%20and%20investigators%20cannot%20trace%20who%20downloaded%20them.%20%5BSemafor%5D%28https%3A%2F%2Fwww.semafor.com%2Farticle%2F12%2F09%2F2026%2Fbipartisan-duo-wants-to-trace-ai-model-use%29%20reported%20Microsoft%20president%20Brad%20Smith%20floated%20a%20similar%20idea%20the%20day%20before.%20Critics%20disagree%3A%20Peter%20Van%20Valkenburgh%20of%20Coin%20Center%20%5Bcalled%20it%5D%28https%3A%2F%2Fx.com%2Fvalkenburgh%2Fstatus%2F2130838641249304932%29%20%22constitutionally%20suspect%2C%22%20arguing%20it%20burdens%20anonymous%20publishing%20of%20software%20while%20adversaries%20simply%20use%20foreign%20mirrors.%20Hugging%20Face%20CEO%20Clem%20Delangue%20asked%20Gottheimer%20for%20a%20meeting.%0A%0AStatus%3A%20introduced%20only%2C%20with%20no%20hearing.%20This%20Congress%20ends%20January%203%20and%20unpassed%20bills%20expire%20then%2C%20so%20it%20would%20have%20to%20be%20reintroduced%20next%20year.%0A%0A%23%23%20Why%20it%20matters%0A%0AOpen-weight%20AI%20models%20spread%20because%20anyone%20can%20download%20them%20anonymously.%20This%20is%20a%20serious%20proposal%20in%20Congress%20to%20attach%20identity%20to%20downloads%20of%20some%20of%20the%20most%20popular%20ones%2C%20Chinese%20models%20and%20their%20many%20derivatives%2C%20and%20it%20sets%20national%20security%20arguments%20against%20free-speech%20and%20privacy%20objections.%0A%0A%0AMore%20links%3A%0A-%20TRACE%20Act%20bill%20text%2C%20H.R.%2011301%20%28GovInfo%29%3A%20https%3A%2F%2Fwww.govinfo.gov%2Fcontent%2Fpkg%2FBILLS-119hr11301ih%2Fhtml%2FBILLS-119hr11301ih.htm%0A-%20Bipartisan%20duo%20wants%20to%20trace%20AI%20model%20use%20%28Semafor%29%3A%20https%3A%2F%2Fwww.semafor.com%2Farticle%2F12%2F09%2F2026%2Fbipartisan-duo-wants-to-trace-ai-model-use%0A-%20TRACE%20Act%20would%20put%20KYC%20on%20open-weight%20AI%20downloads%20%28Bankless%2C%20reactions%29%3A%20https%3A%2F%2Fwww.bankless.com%2Fread%2Fnews%2Ftrace-act-would-put-kyc-on-open-weight-ai-downloads%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../claude-dwarf-planet-candidate/"><span class="k">Previous</span><span class="t">Claude helps a PhD student spot a dwarf planet candidate</span></a><a class="next" href="../hawley-data-center-moratorium/"><span class="k">Next</span><span class="t">Hawley bill would pause large AI data center builds for a year</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

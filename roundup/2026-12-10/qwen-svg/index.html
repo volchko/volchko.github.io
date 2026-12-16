@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Alibaba&#x27;s Qwen team published Qwen-SVG, a research report on a model that writes images, animation, text and sound as SVG code. Its showcase is a 4.4-second cartoon scene with drawing, movement, subtitles and voice all in one 45 KB file you can open in a browser.">
+<meta property="og:title" content="Qwen-SVG writes picture, motion, text and sound as one SVG file">
+<meta property="og:description" content="Alibaba&#x27;s Qwen team published Qwen-SVG, a research report on a model that writes images, animation, text and sound as SVG code. Its showcase is a 4.4-second cartoon scene with drawing, movement, subtitles and voice all in one 45 KB file you can open in a browser.">
+<title>Qwen-SVG writes picture, motion, text and sound as one SVG file</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>10 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>10</b> / 12 · Thu, Dec 10, 2026 · 3 min read</p><h1>Qwen-SVG writes picture, motion, text and sound as one SVG file</h1><p class="lede">Alibaba&#x27;s Qwen team published Qwen-SVG, a research report on a model that writes images, animation, text and sound as SVG code. Its showcase is a 4.4-second cartoon scene with drawing, movement, subtitles and voice all in one 45 KB file you can open in a browser.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The sample file really does hold a drawing, animation, subtitles and a voice clip in one SVG, but this is a research report with demo files: no model weights, no code or API to run it, and no benchmark numbers.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://github.com/QwenLM/Qwen-SVG" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 10, Alibaba's Qwen team published <a href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG on GitHub</a>, with a <a href="https://arxiv.org/abs/2612.15631">technical report on arXiv</a>. The team describes it as unified vision, language and audio generation "via pure code representation." Instead of producing pixels or a sound file, the model writes SVG, the vector image format every browser can open.</p>
+<p>The showcase is a 4.4-second cartoon: Doraemon lifts a teacup, a Chinese subtitle appears, and you hear his voice. The README says "All four appear in a single SVG file." I downloaded the sample and it checks out: one 45 KB file holds the drawing, the animation, two subtitle lines, 107 lines of audio data and a short script that plays them.</p>
+<h2>How it works</h2>
+<p>The report splits the job into four kinds of code:</p>
+<ul>
+<li><strong>CodeImage</strong>: shapes drawn with paths, gradients and groups, the normal building blocks of SVG.</li>
+<li><strong>CodeVideo</strong>: motion added with SVG animation tags or CSS keyframes, so a shape moves, turns or grows over time.</li>
+<li><strong>CodeLanguage</strong>: text kept as editable text, or traced as letter outlines for calligraphy.</li>
+<li><strong>CodeAudio</strong>: the new part. Sound is cut into short overlapping slices (64 ms each), and each slice is described by a few cosine wave strengths, written as lines like <code>&lt;cosine at="0.032s" bins="18:-7 37:-6,-8"/&gt;</code>. It is the same family of math (the MDCT) that MP3 and AAC use. A JavaScript decoder inside the file rebuilds the sound in the browser.</li>
+</ul>
+<p>The team's analogy: a control point shapes a curve in space, and a cosine coefficient shapes a sound wave in time. Both are plain numbers you can read and change by hand.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's description is accurate, and the single-file claim holds up. What he leaves out:</p>
+<ul>
+<li><strong>You cannot use it.</strong> The repository holds a README and the report PDF, nothing else: no model weights, no code to run it, no API and no license file. This is a research preview, not a release.</li>
+<li><strong>"Writes audio" needs a footnote.</strong> The sound is not an audio track tucked inside. It is a list of numbers plus a small program that turns them into sound when the page runs. Open the file in a viewer that blocks scripts and you get a silent picture.</li>
+<li><strong>No numbers.</strong> The paper shows nine kinds of task (text to image, text to animation with sound and so on) as examples only, with no benchmarks or comparisons to other models. It does not name the base model or its size.</li>
+<li><strong>Simple scenes only.</strong> The team says SVG "cannot yet capture the full complexity of the real world" and calls the work "an initial exploration." Expect clean cartoon art, not photos.</li>
+</ul>
+<p>"One editable file for everything is honestly a really clever idea" is Rowan's opinion, and a fair one. The idea is real even though the product is not here yet.</p>
+<h2>Why it matters</h2>
+<p>Most AI images, video and audio come out as pixels or waveforms you can only regenerate, not edit. Media written as code can be opened, tweaked and version-controlled like any text file, though for now it suits simple cartoon-style scenes and the model is not available to use.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://arxiv.org/abs/2612.15631" target="_blank" rel="noopener"><span>Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation (arXiv)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.alibabacloud.com/blog/qwen-svg-unified-vision-language-audio-generation-via-pure-code-representation_603875" target="_blank" rel="noopener"><span>Qwen-SVG write-up (Alibaba Cloud blog)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AQwen-SVG%20writes%20picture%2C%20motion%2C%20text%20and%20sound%20as%20one%20SVG%20file%20%282026-12-10%29%0A%0AAlibaba%27s%20Qwen%20team%20published%20Qwen-SVG%2C%20a%20research%20report%20on%20a%20model%20that%20writes%20images%2C%20animation%2C%20text%20and%20sound%20as%20SVG%20code.%20Its%20showcase%20is%20a%204.4-second%20cartoon%20scene%20with%20drawing%2C%20movement%2C%20subtitles%20and%20voice%20all%20in%20one%2045%20KB%20file%20you%20can%20open%20in%20a%20browser.%0A%0APrimary%20source%3A%20https%3A%2F%2Fgithub.com%2FQwenLM%2FQwen-SVG%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2010%2C%20Alibaba%27s%20Qwen%20team%20published%20%5BQwen-SVG%20on%20GitHub%5D%28https%3A%2F%2Fgithub.com%2FQwenLM%2FQwen-SVG%29%2C%20with%20a%20%5Btechnical%20report%20on%20arXiv%5D%28https%3A%2F%2Farxiv.org%2Fabs%2F2612.15631%29.%20The%20team%20describes%20it%20as%20unified%20vision%2C%20language%20and%20audio%20generation%20%22via%20pure%20code%20representation.%22%20Instead%20of%20producing%20pixels%20or%20a%20sound%20file%2C%20the%20model%20writes%20SVG%2C%20the%20vector%20image%20format%20every%20browser%20can%20open.%0A%0AThe%20showcase%20is%20a%204.4-second%20cartoon%3A%20Doraemon%20lifts%20a%20teacup%2C%20a%20Chinese%20subtitle%20appears%2C%20and%20you%20hear%20his%20voice.%20The%20README%20says%20%22All%20four%20appear%20in%20a%20single%20SVG%20file.%22%20I%20downloaded%20the%20sample%20and%20it%20checks%20out%3A%20one%2045%20KB%20file%20holds%20the%20drawing%2C%20the%20animation%2C%20two%20subtitle%20lines%2C%20107%20lines%20of%20audio%20data%20and%20a%20short%20script%20that%20plays%20them.%0A%0A%23%23%20How%20it%20works%0A%0AThe%20report%20splits%20the%20job%20into%20four%20kinds%20of%20code%3A%0A%0A-%20%2A%2ACodeImage%2A%2A%3A%20shapes%20drawn%20with%20paths%2C%20gradients%20and%20groups%2C%20the%20normal%20building%20blocks%20of%20SVG.%0A-%20%2A%2ACodeVideo%2A%2A%3A%20motion%20added%20with%20SVG%20animation%20tags%20or%20CSS%20keyframes%2C%20so%20a%20shape%20moves%2C%20turns%20or%20grows%20over%20time.%0A-%20%2A%2ACodeLanguage%2A%2A%3A%20text%20kept%20as%20editable%20text%2C%20or%20traced%20as%20letter%20outlines%20for%20calligraphy.%0A-%20%2A%2ACodeAudio%2A%2A%3A%20the%20new%20part.%20Sound%20is%20cut%20into%20short%20overlapping%20slices%20%2864%20ms%20each%29%2C%20and%20each%20slice%20is%20described%20by%20a%20few%20cosine%20wave%20strengths%2C%20written%20as%20lines%20like%20%60%3Ccosine%20at%3D%220.032s%22%20bins%3D%2218%3A-7%2037%3A-6%2C-8%22%2F%3E%60.%20It%20is%20the%20same%20family%20of%20math%20%28the%20MDCT%29%20that%20MP3%20and%20AAC%20use.%20A%20JavaScript%20decoder%20inside%20the%20file%20rebuilds%20the%20sound%20in%20the%20browser.%0A%0AThe%20team%27s%20analogy%3A%20a%20control%20point%20shapes%20a%20curve%20in%20space%2C%20and%20a%20cosine%20coefficient%20shapes%20a%20sound%20wave%20in%20time.%20Both%20are%20plain%20numbers%20you%20can%20read%20and%20change%20by%20hand.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20description%20is%20accurate%2C%20and%20the%20single-file%20claim%20holds%20up.%20What%20he%20leaves%20out%3A%0A%0A-%20%2A%2AYou%20cannot%20use%20it.%2A%2A%20The%20repository%20holds%20a%20README%20and%20the%20report%20PDF%2C%20nothing%20else%3A%20no%20model%20weights%2C%20no%20code%20to%20run%20it%2C%20no%20API%20and%20no%20license%20file.%20This%20is%20a%20research%20preview%2C%20not%20a%20release.%0A-%20%2A%2A%22Writes%20audio%22%20needs%20a%20footnote.%2A%2A%20The%20sound%20is%20not%20an%20audio%20track%20tucked%20inside.%20It%20is%20a%20list%20of%20numbers%20plus%20a%20small%20program%20that%20turns%20them%20into%20sound%20when%20the%20page%20runs.%20Open%20the%20file%20in%20a%20viewer%20that%20blocks%20scripts%20and%20you%20get%20a%20silent%20picture.%0A-%20%2A%2ANo%20numbers.%2A%2A%20The%20paper%20shows%20nine%20kinds%20of%20task%20%28text%20to%20image%2C%20text%20to%20animation%20with%20sound%20and%20so%20on%29%20as%20examples%20only%2C%20with%20no%20benchmarks%20or%20comparisons%20to%20other%20models.%20It%20does%20not%20name%20the%20base%20model%20or%20its%20size.%0A-%20%2A%2ASimple%20scenes%20only.%2A%2A%20The%20team%20says%20SVG%20%22cannot%20yet%20capture%20the%20full%20complexity%20of%20the%20real%20world%22%20and%20calls%20the%20work%20%22an%20initial%20exploration.%22%20Expect%20clean%20cartoon%20art%2C%20not%20photos.%0A%0A%22One%20editable%20file%20for%20everything%20is%20honestly%20a%20really%20clever%20idea%22%20is%20Rowan%27s%20opinion%2C%20and%20a%20fair%20one.%20The%20idea%20is%20real%20even%20though%20the%20product%20is%20not%20here%20yet.%0A%0A%23%23%20Why%20it%20matters%0A%0AMost%20AI%20images%2C%20video%20and%20audio%20come%20out%20as%20pixels%20or%20waveforms%20you%20can%20only%20regenerate%2C%20not%20edit.%20Media%20written%20as%20code%20can%20be%20opened%2C%20tweaked%20and%20version-controlled%20like%20any%20text%20file%2C%20though%20for%20now%20it%20suits%20simple%20cartoon-style%20scenes%20and%20the%20model%20is%20not%20available%20to%20use.%0A%0A%0AMore%20links%3A%0A-%20Qwen-SVG%3A%20Unified%20Vision-Language-Audio%20Generation%20via%20Pure%20Code%20Representation%20%28arXiv%29%3A%20https%3A%2F%2Farxiv.org%2Fabs%2F2612.15631%0A-%20Qwen-SVG%20write-up%20%28Alibaba%20Cloud%20blog%29%3A%20https%3A%2F%2Fwww.alibabacloud.com%2Fblog%2Fqwen-svg-unified-vision-language-audio-generation-via-pure-code-representation_603875%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../black-forest-labs-mimic/"><span class="k">Previous</span><span class="t">Black Forest Labs, maker of FLUX, buys Zurich robot startup mimic</span></a><a class="next" href="../elevenlabs-elevenai/"><span class="k">Next</span><span class="t">ElevenLabs&#x27; ElevenAI: Mac meeting notes and dictation in any app</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

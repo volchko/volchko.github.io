@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Google began a phased worldwide rollout of the Gemini agent, its single AI agent for work, putting it inside Gmail, Docs, Sheets, Slides, Drive and Chat and adding &quot;minis,&quot; smaller agents for repeat tasks. Google says the agent works from one shared memory of your work context across those apps and devices.">
+<meta property="og:title" content="Google opens its Gemini work agent to businesses worldwide">
+<meta property="og:description" content="Google began a phased worldwide rollout of the Gemini agent, its single AI agent for work, putting it inside Gmail, Docs, Sheets, Slides, Drive and Chat and adding &quot;minis,&quot; smaller agents for repeat tasks. Google says the agent works from one shared memory of your work context across those apps and devices.">
+<title>Google opens its Gemini work agent to businesses worldwide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>4 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>04</b> / 12 · Wed, Dec 9, 2026 · 3 min read</p><h1>Google opens its Gemini work agent to businesses worldwide</h1><p class="lede">Google began a phased worldwide rollout of the Gemini agent, its single AI agent for work, putting it inside Gmail, Docs, Sheets, Slides, Drive and Chat and adding &quot;minis,&quot; smaller agents for repeat tasks. Google says the agent works from one shared memory of your work context across those apps and devices.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Google did announce global access on December 9 and itself describes &quot;one shared cloud memory,&quot; but the rollout is phased (new self-service Workspace customers first, existing ones over the coming weeks, minis in preview) and &quot;only Microsoft could match this&quot; is Rowan&#x27;s opinion.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 9, Google began opening the Gemini agent, which it calls a "single agent for work," to businesses of any size around the world, on web and mobile. That is according to <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud's announcement</a> and a <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion">post from CEO Sundar Pichai</a>. The agent launched in October for select enterprise customers. From one prompt box it can research, analyze data, write and run code, make images, and take actions inside Google Workspace.</p>
+<p>Gmail gets an AI Inbox that surfaces priority mail and hands off multi-step jobs, such as pulling a project timeline from Drive and staging a reply for you to approve. In Docs, Sheets and Slides the agent can build and co-edit files. Google also added "minis," smaller coworker agents for repeat work like onboarding or a weekly pipeline report. Team minis get their own Workspace account and can be @mentioned in a Docs comment or a Chat space.</p>
+<h2>How it works</h2>
+<p>Most AI side panels only see the document in front of them. Google's pitch is context. The agent is grounded in what Google calls Workspace Intelligence, so it can draw on your Gmail, Drive, Docs, Sheets, Slides and Chat together. It also keeps what Google calls "one continuous cloud memory and set of skills," so a task you start on the web can carry on from your phone or inside Gmail. Google's <a href="https://support.google.com/workspace-studio/answer/18992393?hl=en">help page</a> says the agent "remembers conversations and context across all Workspace apps," and users manage that memory in Workspace Studio.</p>
+<p>The memory still sits inside normal permissions. Team minis start with no access to private data and see only the folders, threads and Chat spaces you share with them. Admins choose which models run (Claude Opus 5.5 and Sonnet 5.5 can be switched on now, with OpenAI models in preview the following week), what data the agent can reach, and when a person must approve an action.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's facts hold up. Google did announce global access that day, and "one shared cloud memory" is Google's own phrase. What the one-liner skips:</p>
+<ul>
+<li>The rollout is phased. It starts with new self-service customers on Business Standard and Business Plus. Existing Business and Enterprise customers get it "over the coming weeks," or sooner through the Gemini Beta program. Business Starter gets only the standalone agent, and Education, Enterprise Starter and personal accounts are not part of this rollout, per the <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Workspace blog</a>.</li>
+<li>Minis are in preview, rolling out over about ten days.</li>
+<li>Some features are narrower still. The AI Inbox is Gmail on the web, in English, in the US.</li>
+<li>Extra data residency and compliance controls for regulated industries arrive in early 2027.</li>
+<li>"Only Microsoft could match this" is Rowan's opinion. The reasoning is fair, since Google and Microsoft own the email, files and calendars where work context lives. But the Gemini agent also reaches into Microsoft 365, Salesforce, Slack and others through connectors.</li>
+</ul>
+<h2>Why it matters</h2>
+<p>The workplace AI race is now about context: an assistant that can see your email, files, chats and calendar together can do far more than a chatbot in a separate tab. Google and Microsoft own those suites, which gives them an edge, and the trade-off is how much of your work you let one agent remember.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion" target="_blank" rel="noopener"><span>Bringing the Gemini agent to businesses everywhere (Sundar Pichai)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank" rel="noopener"><span>Introducing the Gemini agent and minis in Google Workspace</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://support.google.com/workspace-studio/answer/18992393?hl=en" target="_blank" rel="noopener"><span>Use agents across Google Workspace (Google help)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn" href="https://www.youtube.com/watch?v=W82-tiIofK4" target="_blank" rel="noopener">▶ Delegate tasks from your Gmail inbox with Gemini (Google Workspace)</a><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AGoogle%20opens%20its%20Gemini%20work%20agent%20to%20businesses%20worldwide%20%282026-12-09%29%0A%0AGoogle%20began%20a%20phased%20worldwide%20rollout%20of%20the%20Gemini%20agent%2C%20its%20single%20AI%20agent%20for%20work%2C%20putting%20it%20inside%20Gmail%2C%20Docs%2C%20Sheets%2C%20Slides%2C%20Drive%20and%20Chat%20and%20adding%20%22minis%2C%22%20smaller%20agents%20for%20repeat%20tasks.%20Google%20says%20the%20agent%20works%20from%20one%20shared%20memory%20of%20your%20work%20context%20across%20those%20apps%20and%20devices.%0A%0APrimary%20source%3A%20https%3A%2F%2Fcloud.google.com%2Fblog%2Fproducts%2Fai-machine-learning%2Fwhats-new-gemini-agent%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%209%2C%20Google%20began%20opening%20the%20Gemini%20agent%2C%20which%20it%20calls%20a%20%22single%20agent%20for%20work%2C%22%20to%20businesses%20of%20any%20size%20around%20the%20world%2C%20on%20web%20and%20mobile.%20That%20is%20according%20to%20%5BGoogle%20Cloud%27s%20announcement%5D%28https%3A%2F%2Fcloud.google.com%2Fblog%2Fproducts%2Fai-machine-learning%2Fwhats-new-gemini-agent%29%20and%20a%20%5Bpost%20from%20CEO%20Sundar%20Pichai%5D%28https%3A%2F%2Fblog.google%2Fcompany-news%2Finside-google%2Fmessage-ceo%2Fgemini-agent-expansion%29.%20The%20agent%20launched%20in%20October%20for%20select%20enterprise%20customers.%20From%20one%20prompt%20box%20it%20can%20research%2C%20analyze%20data%2C%20write%20and%20run%20code%2C%20make%20images%2C%20and%20take%20actions%20inside%20Google%20Workspace.%0A%0AGmail%20gets%20an%20AI%20Inbox%20that%20surfaces%20priority%20mail%20and%20hands%20off%20multi-step%20jobs%2C%20such%20as%20pulling%20a%20project%20timeline%20from%20Drive%20and%20staging%20a%20reply%20for%20you%20to%20approve.%20In%20Docs%2C%20Sheets%20and%20Slides%20the%20agent%20can%20build%20and%20co-edit%20files.%20Google%20also%20added%20%22minis%2C%22%20smaller%20coworker%20agents%20for%20repeat%20work%20like%20onboarding%20or%20a%20weekly%20pipeline%20report.%20Team%20minis%20get%20their%20own%20Workspace%20account%20and%20can%20be%20%40mentioned%20in%20a%20Docs%20comment%20or%20a%20Chat%20space.%0A%0A%23%23%20How%20it%20works%0A%0AMost%20AI%20side%20panels%20only%20see%20the%20document%20in%20front%20of%20them.%20Google%27s%20pitch%20is%20context.%20The%20agent%20is%20grounded%20in%20what%20Google%20calls%20Workspace%20Intelligence%2C%20so%20it%20can%20draw%20on%20your%20Gmail%2C%20Drive%2C%20Docs%2C%20Sheets%2C%20Slides%20and%20Chat%20together.%20It%20also%20keeps%20what%20Google%20calls%20%22one%20continuous%20cloud%20memory%20and%20set%20of%20skills%2C%22%20so%20a%20task%20you%20start%20on%20the%20web%20can%20carry%20on%20from%20your%20phone%20or%20inside%20Gmail.%20Google%27s%20%5Bhelp%20page%5D%28https%3A%2F%2Fsupport.google.com%2Fworkspace-studio%2Fanswer%2F18992393%3Fhl%3Den%29%20says%20the%20agent%20%22remembers%20conversations%20and%20context%20across%20all%20Workspace%20apps%2C%22%20and%20users%20manage%20that%20memory%20in%20Workspace%20Studio.%0A%0AThe%20memory%20still%20sits%20inside%20normal%20permissions.%20Team%20minis%20start%20with%20no%20access%20to%20private%20data%20and%20see%20only%20the%20folders%2C%20threads%20and%20Chat%20spaces%20you%20share%20with%20them.%20Admins%20choose%20which%20models%20run%20%28Claude%20Opus%205.5%20and%20Sonnet%205.5%20can%20be%20switched%20on%20now%2C%20with%20OpenAI%20models%20in%20preview%20the%20following%20week%29%2C%20what%20data%20the%20agent%20can%20reach%2C%20and%20when%20a%20person%20must%20approve%20an%20action.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20facts%20hold%20up.%20Google%20did%20announce%20global%20access%20that%20day%2C%20and%20%22one%20shared%20cloud%20memory%22%20is%20Google%27s%20own%20phrase.%20What%20the%20one-liner%20skips%3A%0A%0A-%20The%20rollout%20is%20phased.%20It%20starts%20with%20new%20self-service%20customers%20on%20Business%20Standard%20and%20Business%20Plus.%20Existing%20Business%20and%20Enterprise%20customers%20get%20it%20%22over%20the%20coming%20weeks%2C%22%20or%20sooner%20through%20the%20Gemini%20Beta%20program.%20Business%20Starter%20gets%20only%20the%20standalone%20agent%2C%20and%20Education%2C%20Enterprise%20Starter%20and%20personal%20accounts%20are%20not%20part%20of%20this%20rollout%2C%20per%20the%20%5BWorkspace%20blog%5D%28https%3A%2F%2Fworkspace.google.com%2Fblog%2Fproduct-announcements%2Fintroducing-the-gemini-agent-and-minis-in-google-workspace%29.%0A-%20Minis%20are%20in%20preview%2C%20rolling%20out%20over%20about%20ten%20days.%0A-%20Some%20features%20are%20narrower%20still.%20The%20AI%20Inbox%20is%20Gmail%20on%20the%20web%2C%20in%20English%2C%20in%20the%20US.%0A-%20Extra%20data%20residency%20and%20compliance%20controls%20for%20regulated%20industries%20arrive%20in%20early%202027.%0A-%20%22Only%20Microsoft%20could%20match%20this%22%20is%20Rowan%27s%20opinion.%20The%20reasoning%20is%20fair%2C%20since%20Google%20and%20Microsoft%20own%20the%20email%2C%20files%20and%20calendars%20where%20work%20context%20lives.%20But%20the%20Gemini%20agent%20also%20reaches%20into%20Microsoft%20365%2C%20Salesforce%2C%20Slack%20and%20others%20through%20connectors.%0A%0A%23%23%20Why%20it%20matters%0A%0AThe%20workplace%20AI%20race%20is%20now%20about%20context%3A%20an%20assistant%20that%20can%20see%20your%20email%2C%20files%2C%20chats%20and%20calendar%20together%20can%20do%20far%20more%20than%20a%20chatbot%20in%20a%20separate%20tab.%20Google%20and%20Microsoft%20own%20those%20suites%2C%20which%20gives%20them%20an%20edge%2C%20and%20the%20trade-off%20is%20how%20much%20of%20your%20work%20you%20let%20one%20agent%20remember.%0A%0A%0AMore%20links%3A%0A-%20Bringing%20the%20Gemini%20agent%20to%20businesses%20everywhere%20%28Sundar%20Pichai%29%3A%20https%3A%2F%2Fblog.google%2Fcompany-news%2Finside-google%2Fmessage-ceo%2Fgemini-agent-expansion%0A-%20Introducing%20the%20Gemini%20agent%20and%20minis%20in%20Google%20Workspace%3A%20https%3A%2F%2Fworkspace.google.com%2Fblog%2Fproduct-announcements%2Fintroducing-the-gemini-agent-and-minis-in-google-workspace%0A-%20Use%20agents%20across%20Google%20Workspace%20%28Google%20help%29%3A%20https%3A%2F%2Fsupport.google.com%2Fworkspace-studio%2Fanswer%2F18992393%3Fhl%3Den%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../claude-duet-out-of-preview/"><span class="k">Previous</span><span class="t">Anthropic takes Claude Duet out of research preview</span></a><a class="next" href="../openai-chatgpt-energy-water/"><span class="k">Next</span><span class="t">OpenAI measures the energy and water behind a ChatGPT query</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

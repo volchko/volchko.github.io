@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on December 10, a year after he appeared on its group &quot;Architects of AI&quot; cover. The cover profile pairs his rise with critics, including former staff who say Anthropic is racing too fast.">
+<meta property="og:title" content="TIME names Anthropic&#x27;s Dario Amodei 2026 Person of the Year">
+<meta property="og:description" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on December 10, a year after he appeared on its group &quot;Architects of AI&quot; cover. The cover profile pairs his rise with critics, including former staff who say Anthropic is racing too fast.">
+<title>TIME names Anthropic&#x27;s Dario Amodei 2026 Person of the Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>1 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>01</b> / 12 · Thu, Dec 10, 2026 · 3 min read</p><h1>TIME names Anthropic&#x27;s Dario Amodei 2026 Person of the Year</h1><p class="lede">TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on December 10, a year after he appeared on its group &quot;Architects of AI&quot; cover. The cover profile pairs his rise with critics, including former staff who say Anthropic is racing too fast.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The pick, the &quot;author of this dizzying moment&quot; quote and last year&#x27;s group cover all check out; the former-employee alarms are real but date from earlier in 2026 and appear in TIME&#x27;s own profile, not as a new reaction to the award.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 10, TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year. In <a href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/">the essay explaining the choice</a>, editor in chief Sam Jacobs wrote: "More than anyone else, Amodei is the author of this dizzying moment." The citation honors him "for pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-defining race."</p>
+<p>A year earlier, TIME gave the title to a group it called the <a href="https://time.com/7339685/person-of-the-year-2025-ai-architects/">Architects of AI</a>, a cover that put Amodei alongside Nvidia's Jensen Huang, OpenAI's Sam Altman, Elon Musk and Mark Zuckerberg. This year he has it alone.</p>
+<h2>How it works</h2>
+<p>Person of the Year goes to whoever TIME judges most shaped the year. The magazine presents it as a measure of influence, not an endorsement, which is why it can praise and question the same person in one issue.</p>
+<p>The case is laid out in <a href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/">Billy Perrigo's cover profile</a>, built on two long interviews. It walks through the year that put Anthropic at the center of the AI story: its IPO on November 19; its decision to hold back a model called Mythos, which found security holes in every widely used browser and operating system, and share it only with a small group of companies that maintain widely used software; and its clash with the Pentagon. In that dispute Amodei kept two limits on how the military could use Claude, no mass surveillance of Americans and no autonomous weapons. Defense officials wanted use "for all lawful purposes" and threatened to label Anthropic a supply-chain risk, and Anthropic challenged the government's move. The profile also reports that Amodei once put the chance of AI going catastrophically wrong at about 25%.</p>
+<h2>Fact vs hype</h2>
+<p>The core claims check out: the pick, the quote, the solo billing and last year's group cover.</p>
+<p>"Former Anthropic employees still sounding the alarm" is also real, but it is not a new reaction to the award. The criticism sits inside TIME's own profile. Jaan Tallinn, who led Anthropic's first funding round, calls the race to superintelligence one that will "likely result in the destruction of humanity." An unnamed former staffer is quoted accusing the company of "gambling with our lives," the same phrase researcher Jacob Coxon used when he quit in September, <a href="https://fortune.com/2026/09/10/anthropic-jacob-coxon-gambling-with-lives-destroy-humanity/">as Fortune reported</a>. In February, safeguards research lead Mrinank Sharma left with a letter saying <a href="https://gizmodo.com/anthropic-ai-safety-researcher-mrinank-sharm-resigns-2000719865">"the world is in peril"</a>. The profile also says some of Anthropic's own alignment researchers are more worried about progress than Amodei is. Anthropic disputed parts of the profile's account of his years at OpenAI.</p>
+<p>So the honest reading is that TIME chose the person it sees as most responsible for where AI stands, and printed the case against him in the same issue.</p>
+<h2>Why it matters</h2>
+<p>TIME's pick signals that AI, and one lab's choices about it, defined 2026 in the mainstream view. The same issue carries the strongest case against him, so it is a good single read on both the promise and the worry.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/" target="_blank" rel="noopener"><span>TIME cover profile by Billy Perrigo</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://time.com/7339685/person-of-the-year-2025-ai-architects/" target="_blank" rel="noopener"><span>TIME 2025 Person of the Year: The Architects of AI</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://fortune.com/2026/09/10/anthropic-jacob-coxon-gambling-with-lives-destroy-humanity/" target="_blank" rel="noopener"><span>Fortune: former Anthropic researcher quits, says AI firms are &quot;gambling with our lives&quot;</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0ATIME%20names%20Anthropic%27s%20Dario%20Amodei%202026%20Person%20of%20the%20Year%20%282026-12-10%29%0A%0ATIME%20named%20Anthropic%20CEO%20Dario%20Amodei%20its%202026%20Person%20of%20the%20Year%20on%20December%2010%2C%20a%20year%20after%20he%20appeared%20on%20its%20group%20%22Architects%20of%20AI%22%20cover.%20The%20cover%20profile%20pairs%20his%20rise%20with%20critics%2C%20including%20former%20staff%20who%20say%20Anthropic%20is%20racing%20too%20fast.%0A%0APrimary%20source%3A%20https%3A%2F%2Ftime.com%2Farticle%2F2026%2F12%2F10%2Fperson-of-the-year-2026-dario-amodei-choice%2F%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2010%2C%20TIME%20named%20Anthropic%20CEO%20Dario%20Amodei%20its%202026%20Person%20of%20the%20Year.%20In%20%5Bthe%20essay%20explaining%20the%20choice%5D%28https%3A%2F%2Ftime.com%2Farticle%2F2026%2F12%2F10%2Fperson-of-the-year-2026-dario-amodei-choice%2F%29%2C%20editor%20in%20chief%20Sam%20Jacobs%20wrote%3A%20%22More%20than%20anyone%20else%2C%20Amodei%20is%20the%20author%20of%20this%20dizzying%20moment.%22%20The%20citation%20honors%20him%20%22for%20pioneering%20a%20new%20form%20of%20intelligence%2C%20for%20giving%20voice%20to%20the%20promise%20and%20the%20risks%20of%20this%20new%20age%2C%20and%20for%20leading%20an%20epoch-defining%20race.%22%0A%0AA%20year%20earlier%2C%20TIME%20gave%20the%20title%20to%20a%20group%20it%20called%20the%20%5BArchitects%20of%20AI%5D%28https%3A%2F%2Ftime.com%2F7339685%2Fperson-of-the-year-2025-ai-architects%2F%29%2C%20a%20cover%20that%20put%20Amodei%20alongside%20Nvidia%27s%20Jensen%20Huang%2C%20OpenAI%27s%20Sam%20Altman%2C%20Elon%20Musk%20and%20Mark%20Zuckerberg.%20This%20year%20he%20has%20it%20alone.%0A%0A%23%23%20How%20it%20works%0A%0APerson%20of%20the%20Year%20goes%20to%20whoever%20TIME%20judges%20most%20shaped%20the%20year.%20The%20magazine%20presents%20it%20as%20a%20measure%20of%20influence%2C%20not%20an%20endorsement%2C%20which%20is%20why%20it%20can%20praise%20and%20question%20the%20same%20person%20in%20one%20issue.%0A%0AThe%20case%20is%20laid%20out%20in%20%5BBilly%20Perrigo%27s%20cover%20profile%5D%28https%3A%2F%2Ftime.com%2Farticle%2F2026%2F12%2F10%2Fperson-of-the-year-2026-dario-amodei%2F%29%2C%20built%20on%20two%20long%20interviews.%20It%20walks%20through%20the%20year%20that%20put%20Anthropic%20at%20the%20center%20of%20the%20AI%20story%3A%20its%20IPO%20on%20November%2019%3B%20its%20decision%20to%20hold%20back%20a%20model%20called%20Mythos%2C%20which%20found%20security%20holes%20in%20every%20widely%20used%20browser%20and%20operating%20system%2C%20and%20share%20it%20only%20with%20a%20small%20group%20of%20companies%20that%20maintain%20widely%20used%20software%3B%20and%20its%20clash%20with%20the%20Pentagon.%20In%20that%20dispute%20Amodei%20kept%20two%20limits%20on%20how%20the%20military%20could%20use%20Claude%2C%20no%20mass%20surveillance%20of%20Americans%20and%20no%20autonomous%20weapons.%20Defense%20officials%20wanted%20use%20%22for%20all%20lawful%20purposes%22%20and%20threatened%20to%20label%20Anthropic%20a%20supply-chain%20risk%2C%20and%20Anthropic%20challenged%20the%20government%27s%20move.%20The%20profile%20also%20reports%20that%20Amodei%20once%20put%20the%20chance%20of%20AI%20going%20catastrophically%20wrong%20at%20about%2025%25.%0A%0A%23%23%20Fact%20vs%20hype%0A%0AThe%20core%20claims%20check%20out%3A%20the%20pick%2C%20the%20quote%2C%20the%20solo%20billing%20and%20last%20year%27s%20group%20cover.%0A%0A%22Former%20Anthropic%20employees%20still%20sounding%20the%20alarm%22%20is%20also%20real%2C%20but%20it%20is%20not%20a%20new%20reaction%20to%20the%20award.%20The%20criticism%20sits%20inside%20TIME%27s%20own%20profile.%20Jaan%20Tallinn%2C%20who%20led%20Anthropic%27s%20first%20funding%20round%2C%20calls%20the%20race%20to%20superintelligence%20one%20that%20will%20%22likely%20result%20in%20the%20destruction%20of%20humanity.%22%20An%20unnamed%20former%20staffer%20is%20quoted%20accusing%20the%20company%20of%20%22gambling%20with%20our%20lives%2C%22%20the%20same%20phrase%20researcher%20Jacob%20Coxon%20used%20when%20he%20quit%20in%20September%2C%20%5Bas%20Fortune%20reported%5D%28https%3A%2F%2Ffortune.com%2F2026%2F09%2F10%2Fanthropic-jacob-coxon-gambling-with-lives-destroy-humanity%2F%29.%20In%20February%2C%20safeguards%20research%20lead%20Mrinank%20Sharma%20left%20with%20a%20letter%20saying%20%5B%22the%20world%20is%20in%20peril%22%5D%28https%3A%2F%2Fgizmodo.com%2Fanthropic-ai-safety-researcher-mrinank-sharm-resigns-2000719865%29.%20The%20profile%20also%20says%20some%20of%20Anthropic%27s%20own%20alignment%20researchers%20are%20more%20worried%20about%20progress%20than%20Amodei%20is.%20Anthropic%20disputed%20parts%20of%20the%20profile%27s%20account%20of%20his%20years%20at%20OpenAI.%0A%0ASo%20the%20honest%20reading%20is%20that%20TIME%20chose%20the%20person%20it%20sees%20as%20most%20responsible%20for%20where%20AI%20stands%2C%20and%20printed%20the%20case%20against%20him%20in%20the%20same%20issue.%0A%0A%23%23%20Why%20it%20matters%0A%0ATIME%27s%20pick%20signals%20that%20AI%2C%20and%20one%20lab%27s%20choices%20about%20it%2C%20defined%202026%20in%20the%20mainstream%20view.%20The%20same%20issue%20carries%20the%20strongest%20case%20against%20him%2C%20so%20it%20is%20a%20good%20single%20read%20on%20both%20the%20promise%20and%20the%20worry.%0A%0A%0AMore%20links%3A%0A-%20TIME%20cover%20profile%20by%20Billy%20Perrigo%3A%20https%3A%2F%2Ftime.com%2Farticle%2F2026%2F12%2F10%2Fperson-of-the-year-2026-dario-amodei%2F%0A-%20TIME%202025%20Person%20of%20the%20Year%3A%20The%20Architects%20of%20AI%3A%20https%3A%2F%2Ftime.com%2F7339685%2Fperson-of-the-year-2025-ai-architects%2F%0A-%20Fortune%3A%20former%20Anthropic%20researcher%20quits%2C%20says%20AI%20firms%20are%20%22gambling%20with%20our%20lives%22%3A%20https%3A%2F%2Ffortune.com%2F2026%2F09%2F10%2Fanthropic-jacob-coxon-gambling-with-lives-destroy-humanity%2F%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="next" href="../unemployment-systems-attacks/"><span class="k">Next</span><span class="t">AI-linked attacks hit unemployment systems in 17+ states</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

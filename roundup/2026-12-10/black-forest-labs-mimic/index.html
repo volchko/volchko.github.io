@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Black Forest Labs, the German company behind the FLUX image and video models, acquired mimic robotics, a Zurich startup that builds robot hands and the AI that controls them, on December 10. mimic&#x27;s 60-plus staff form a new Black Forest Labs Robotics division, and the price was disclosed only as &#x27;nine figures.&#x27;">
+<meta property="og:title" content="Black Forest Labs, maker of FLUX, buys Zurich robot startup mimic">
+<meta property="og:description" content="Black Forest Labs, the German company behind the FLUX image and video models, acquired mimic robotics, a Zurich startup that builds robot hands and the AI that controls them, on December 10. mimic&#x27;s 60-plus staff form a new Black Forest Labs Robotics division, and the price was disclosed only as &#x27;nine figures.&#x27;">
+<title>Black Forest Labs, maker of FLUX, buys Zurich robot startup mimic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>9 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>09</b> / 12 · Thu, Dec 10, 2026 · 3 min read</p><h1>Black Forest Labs, maker of FLUX, buys Zurich robot startup mimic</h1><p class="lede">Black Forest Labs, the German company behind the FLUX image and video models, acquired mimic robotics, a Zurich startup that builds robot hands and the AI that controls them, on December 10. mimic&#x27;s 60-plus staff form a new Black Forest Labs Robotics division, and the price was disclosed only as &#x27;nine figures.&#x27;</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Both companies confirm the deal, but it is less of a surprise than Rowan suggests since the two have built a robot model together since July, and the Swiss-hub line is his opinion, backed by strong spinout numbers but modest funding totals.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 10, <a href="https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics">Black Forest Labs announced</a> it had acquired mimic robotics of Zurich. Black Forest Labs, based in Freiburg, Germany, makes the FLUX image and video models. All of mimic's 60-plus staff join a new division, Black Forest Labs Robotics. Zurich becomes the company's third hub after Freiburg and San Francisco, taking headcount past 175.</p>
+<p>The <a href="https://www.generation-nt.com/communiques-presse/black-forest-labs-acquires-mimic-robotics-to-unite-frontier-ai-2085871">press release</a> calls it a "nine-figure" deal, meaning at least $100 million, and the largest acquisition of a robotics startup in Europe. The exact price and terms were not disclosed.</p>
+<h2>How it works</h2>
+<p>mimic spun out of ETH Zurich in 2024. It builds dexterous robot hands, a wearable device that records how people do tasks, and robot stations for assembly, packaging and sorting. Before the deal it had raised about $20 million, including a $16 million seed round led by Elaia and Speedinvest, according to <a href="https://tech.eu/2026/12/10/black-forest-labs-buys-mimic-robotics-in-a-nine-figure-deal/">Tech.eu</a>.</p>
+<p>Its software is a "video-action model." Instead of teaching a robot from scratch, it starts from a model trained to predict video. To make realistic video, that model has had to learn how objects move, fall and respond to touch. A small add-on reads the model's internal picture of the world and turns it into motor commands. Black Forest Labs argues that a model good at video already understands physics, so robot control is just "one more view of the reality it already models." The new division plans to sell complete robot systems to manufacturers and to offer its models to other robot builders through open weights, an API and closed enterprise versions.</p>
+<h2>Fact vs hype</h2>
+<p>The deal is confirmed by both companies. Rowan's surprise at an image company moving into robots is a fair first reaction, but Black Forest Labs had signaled it for months. In July the two companies <a href="https://bfl.ai/blog/flux-3-mimic">announced FLUX-mimic</a>, a robot model built on FLUX 3 that has been tested at Audi. In September Black Forest Labs released <a href="https://bfl.ai/blog/flux-3-action">FLUX 3 Action</a>, an open-weight robot control model. The acquisition makes an existing partnership permanent.</p>
+<p>The performance claims are the companies' own: first place among real-time models on NVIDIA's RoboLab benchmark, and over 99% success on factory tasks in a study with BMW. No independent tests were cited.</p>
+<p>Switzerland as a hub is Rowan's opinion, with some data behind it. Dealroom ranks ETH Zurich first in Europe for robotics spinouts, and <a href="https://www.swissinfo.ch/eng/research-frontiers/a-new-generation-of-robots-is-taking-shape-in-switzerland/91958634">swissinfo</a> reports SoftBank put $200 million into Zurich's Gravis Robotics and Amazon bought Swiss robot maker Rivr this year. The same article notes Swiss robotics raised only about $1.1 billion since 2020, and later-stage money is scarce.</p>
+<h2>Why it matters</h2>
+<p>Companies that make AI video generators increasingly argue their models have learned how the physical world behaves, and they are betting that knowledge can drive robots. This is one of the clearest moves yet by an image AI company into physical robotics, and by the company's own count Europe's largest robotics startup acquisition.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://tech.eu/2026/12/10/black-forest-labs-buys-mimic-robotics-in-a-nine-figure-deal/" target="_blank" rel="noopener"><span>Black Forest Labs buys Mimic Robotics in a nine-figure deal (Tech.eu)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://bfl.ai/blog/flux-3-mimic" target="_blank" rel="noopener"><span>FLUX 3 x mimic: the next generation of video-action models (Black Forest Labs, July)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.swissinfo.ch/eng/research-frontiers/a-new-generation-of-robots-is-taking-shape-in-switzerland/91958634" target="_blank" rel="noopener"><span>A new generation of robots is taking shape in Switzerland (swissinfo)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn" href="https://www.youtube.com/watch?v=ITId4O9_LZE" target="_blank" rel="noopener">▶ Black Forest Labs acquires mimic robotics (Black Forest Labs)</a><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0ABlack%20Forest%20Labs%2C%20maker%20of%20FLUX%2C%20buys%20Zurich%20robot%20startup%20mimic%20%282026-12-10%29%0A%0ABlack%20Forest%20Labs%2C%20the%20German%20company%20behind%20the%20FLUX%20image%20and%20video%20models%2C%20acquired%20mimic%20robotics%2C%20a%20Zurich%20startup%20that%20builds%20robot%20hands%20and%20the%20AI%20that%20controls%20them%2C%20on%20December%2010.%20mimic%27s%2060-plus%20staff%20form%20a%20new%20Black%20Forest%20Labs%20Robotics%20division%2C%20and%20the%20price%20was%20disclosed%20only%20as%20%27nine%20figures.%27%0A%0APrimary%20source%3A%20https%3A%2F%2Fbfl.ai%2Fblog%2Fblack-forest-labs-acquires-mimic-robotics%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2010%2C%20%5BBlack%20Forest%20Labs%20announced%5D%28https%3A%2F%2Fbfl.ai%2Fblog%2Fblack-forest-labs-acquires-mimic-robotics%29%20it%20had%20acquired%20mimic%20robotics%20of%20Zurich.%20Black%20Forest%20Labs%2C%20based%20in%20Freiburg%2C%20Germany%2C%20makes%20the%20FLUX%20image%20and%20video%20models.%20All%20of%20mimic%27s%2060-plus%20staff%20join%20a%20new%20division%2C%20Black%20Forest%20Labs%20Robotics.%20Zurich%20becomes%20the%20company%27s%20third%20hub%20after%20Freiburg%20and%20San%20Francisco%2C%20taking%20headcount%20past%20175.%0A%0AThe%20%5Bpress%20release%5D%28https%3A%2F%2Fwww.generation-nt.com%2Fcommuniques-presse%2Fblack-forest-labs-acquires-mimic-robotics-to-unite-frontier-ai-2085871%29%20calls%20it%20a%20%22nine-figure%22%20deal%2C%20meaning%20at%20least%20%24100%20million%2C%20and%20the%20largest%20acquisition%20of%20a%20robotics%20startup%20in%20Europe.%20The%20exact%20price%20and%20terms%20were%20not%20disclosed.%0A%0A%23%23%20How%20it%20works%0A%0Amimic%20spun%20out%20of%20ETH%20Zurich%20in%202024.%20It%20builds%20dexterous%20robot%20hands%2C%20a%20wearable%20device%20that%20records%20how%20people%20do%20tasks%2C%20and%20robot%20stations%20for%20assembly%2C%20packaging%20and%20sorting.%20Before%20the%20deal%20it%20had%20raised%20about%20%2420%20million%2C%20including%20a%20%2416%20million%20seed%20round%20led%20by%20Elaia%20and%20Speedinvest%2C%20according%20to%20%5BTech.eu%5D%28https%3A%2F%2Ftech.eu%2F2026%2F12%2F10%2Fblack-forest-labs-buys-mimic-robotics-in-a-nine-figure-deal%2F%29.%0A%0AIts%20software%20is%20a%20%22video-action%20model.%22%20Instead%20of%20teaching%20a%20robot%20from%20scratch%2C%20it%20starts%20from%20a%20model%20trained%20to%20predict%20video.%20To%20make%20realistic%20video%2C%20that%20model%20has%20had%20to%20learn%20how%20objects%20move%2C%20fall%20and%20respond%20to%20touch.%20A%20small%20add-on%20reads%20the%20model%27s%20internal%20picture%20of%20the%20world%20and%20turns%20it%20into%20motor%20commands.%20Black%20Forest%20Labs%20argues%20that%20a%20model%20good%20at%20video%20already%20understands%20physics%2C%20so%20robot%20control%20is%20just%20%22one%20more%20view%20of%20the%20reality%20it%20already%20models.%22%20The%20new%20division%20plans%20to%20sell%20complete%20robot%20systems%20to%20manufacturers%20and%20to%20offer%20its%20models%20to%20other%20robot%20builders%20through%20open%20weights%2C%20an%20API%20and%20closed%20enterprise%20versions.%0A%0A%23%23%20Fact%20vs%20hype%0A%0AThe%20deal%20is%20confirmed%20by%20both%20companies.%20Rowan%27s%20surprise%20at%20an%20image%20company%20moving%20into%20robots%20is%20a%20fair%20first%20reaction%2C%20but%20Black%20Forest%20Labs%20had%20signaled%20it%20for%20months.%20In%20July%20the%20two%20companies%20%5Bannounced%20FLUX-mimic%5D%28https%3A%2F%2Fbfl.ai%2Fblog%2Fflux-3-mimic%29%2C%20a%20robot%20model%20built%20on%20FLUX%203%20that%20has%20been%20tested%20at%20Audi.%20In%20September%20Black%20Forest%20Labs%20released%20%5BFLUX%203%20Action%5D%28https%3A%2F%2Fbfl.ai%2Fblog%2Fflux-3-action%29%2C%20an%20open-weight%20robot%20control%20model.%20The%20acquisition%20makes%20an%20existing%20partnership%20permanent.%0A%0AThe%20performance%20claims%20are%20the%20companies%27%20own%3A%20first%20place%20among%20real-time%20models%20on%20NVIDIA%27s%20RoboLab%20benchmark%2C%20and%20over%2099%25%20success%20on%20factory%20tasks%20in%20a%20study%20with%20BMW.%20No%20independent%20tests%20were%20cited.%0A%0ASwitzerland%20as%20a%20hub%20is%20Rowan%27s%20opinion%2C%20with%20some%20data%20behind%20it.%20Dealroom%20ranks%20ETH%20Zurich%20first%20in%20Europe%20for%20robotics%20spinouts%2C%20and%20%5Bswissinfo%5D%28https%3A%2F%2Fwww.swissinfo.ch%2Feng%2Fresearch-frontiers%2Fa-new-generation-of-robots-is-taking-shape-in-switzerland%2F91958634%29%20reports%20SoftBank%20put%20%24200%20million%20into%20Zurich%27s%20Gravis%20Robotics%20and%20Amazon%20bought%20Swiss%20robot%20maker%20Rivr%20this%20year.%20The%20same%20article%20notes%20Swiss%20robotics%20raised%20only%20about%20%241.1%20billion%20since%202020%2C%20and%20later-stage%20money%20is%20scarce.%0A%0A%23%23%20Why%20it%20matters%0A%0ACompanies%20that%20make%20AI%20video%20generators%20increasingly%20argue%20their%20models%20have%20learned%20how%20the%20physical%20world%20behaves%2C%20and%20they%20are%20betting%20that%20knowledge%20can%20drive%20robots.%20This%20is%20one%20of%20the%20clearest%20moves%20yet%20by%20an%20image%20AI%20company%20into%20physical%20robotics%2C%20and%20by%20the%20company%27s%20own%20count%20Europe%27s%20largest%20robotics%20startup%20acquisition.%0A%0A%0AMore%20links%3A%0A-%20Black%20Forest%20Labs%20buys%20Mimic%20Robotics%20in%20a%20nine-figure%20deal%20%28Tech.eu%29%3A%20https%3A%2F%2Ftech.eu%2F2026%2F12%2F10%2Fblack-forest-labs-buys-mimic-robotics-in-a-nine-figure-deal%2F%0A-%20FLUX%203%20x%20mimic%3A%20the%20next%20generation%20of%20video-action%20models%20%28Black%20Forest%20Labs%2C%20July%29%3A%20https%3A%2F%2Fbfl.ai%2Fblog%2Fflux-3-mimic%0A-%20A%20new%20generation%20of%20robots%20is%20taking%20shape%20in%20Switzerland%20%28swissinfo%29%3A%20https%3A%2F%2Fwww.swissinfo.ch%2Feng%2Fresearch-frontiers%2Fa-new-generation-of-robots-is-taking-shape-in-switzerland%2F91958634%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../hawley-data-center-moratorium/"><span class="k">Previous</span><span class="t">Hawley bill would pause large AI data center builds for a year</span></a><a class="next" href="../qwen-svg/"><span class="k">Next</span><span class="t">Qwen-SVG writes picture, motion, text and sound as one SVG file</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

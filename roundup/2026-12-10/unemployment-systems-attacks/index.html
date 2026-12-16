@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="An unnamed official told the AP that AI-driven attacks hit unemployment systems in at least 17 states starting December 4, and at least seven states took their portals offline. States including Maryland, Wisconsin and Missouri confirmed security incidents, and the Labor Department has an open criminal investigation.">
+<meta property="og:title" content="AI-linked attacks hit unemployment systems in 17+ states">
+<meta property="og:description" content="An unnamed official told the AP that AI-driven attacks hit unemployment systems in at least 17 states starting December 4, and at least seven states took their portals offline. States including Maryland, Wisconsin and Missouri confirmed security incidents, and the Labor Department has an open criminal investigation.">
+<title>AI-linked attacks hit unemployment systems in 17+ states</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>2 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>02</b> / 12 · Wed, Dec 9, 2026 · 3 min read</p><h1>AI-linked attacks hit unemployment systems in 17+ states</h1><p class="lede">An unnamed official told the AP that AI-driven attacks hit unemployment systems in at least 17 states starting December 4, and at least seven states took their portals offline. States including Maryland, Wisconsin and Missouri confirmed security incidents, and the Labor Department has an open criminal investigation.</p><div class="verdict" style="--vc:var(--claim)"><span class="v claim">Claim</span><p>Rowan reports the AP accurately, but the 17-state count and the AI role both come from one unnamed official, and &quot;2nd attack in a week&quot; skips the other AI-linked attacks the AP itself lists.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://www.wcax.com/2026/12/10/ai-attacks-hit-least-17-states-unemployment-systems-source-says/?outputType=amp" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>The Associated Press <a href="https://www.wcax.com/2026/12/10/ai-attacks-hit-least-17-states-unemployment-systems-source-says/?outputType=amp">reported on December 9</a> that attacks using AI had hit unemployment insurance systems in at least 17 states since Friday, December 4, and that at least seven states had taken their portals offline. (apnews.com blocks automated reads, so this links the AP story as republished by WCAX.) Those figures come from one unnamed official in an affected state, who said the U.S. Labor Department was briefed at a meeting with states that Wednesday.</p>
+<p>AP checked the sites itself and found portals down that evening in nine states: Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin. It noted that not every outage was clearly tied to an attack.</p>
+<p>States described their own outages. <a href="https://www.route-fifty.com/cybersecurity/2026/12/state-unemployment-websites-hit-ai-driven-cyberattacks/417698/">Maryland said</a> its BEACON portal was "temporarily offline in response to a cybersecurity incident." Wisconsin took its portal down "to protect claimants' information." Missouri <a href="https://www.claimsjournal.com/news/national/2026/12/11/341772.htm">told Bloomberg</a> it restricted access after monitoring tools spotted "suspicious activity and attempted unauthorized access." The Labor Department's inspector general said his office "is aware of cybersecurity incidents affecting state workforce agencies," and a department spokesman confirmed an open criminal investigation.</p>
+<h2>How it works</h2>
+<p>The official described two warning signs: spikes in claims filed in the names of people who have died, and unusual numbers of changes to claimants' email and banking details. Those are the two classic benefit-fraud moves. File fake claims with stolen identities, or take over real claimants' accounts and send their payments somewhere else.</p>
+<p>What AI adds is speed and scale. On December 5 the <a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI warned</a> that attackers are using "agentic" AI tools, such as an open-source penetration testing framework called ARTEX, to run intrusions "from reconnaissance through data exfiltration" much faster than people can. That warning covered government and other targets since October. It did not mention unemployment systems.</p>
+<h2>Fact vs hype</h2>
+<p>The outages are real, and several states confirmed cybersecurity incidents. But the 17-state count and the AI label both rest on one unnamed source, and no named official has said how AI was used or who is behind it. Some states never described an attack at all: <a href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident">Utah cited</a> a "system issue" and Texas "emergency maintenance."</p>
+<p>Rowan calls it the "2nd major AI-powered attack in about a week (after DoorDash)." DoorDash did <a href="https://www.wcax.com/2026/12/04/doordash-customers-personal-information-exposed-ai-cyberattack-company-says/?outputType=amp">disclose on December 3</a> that attackers used AI tools to reach customer names, emails, phone numbers and delivery addresses. But the AP story itself places the outages after several other attacks that appeared to involve AI, including ones on the Canadian government, Britain's pensions department and an unclassified CIA system. This is part of a wave, not the second of two.</p>
+<h2>Why it matters</h2>
+<p>Benefit systems are a favorite fraud target, and AI tools let attackers try stolen identities and account takeovers at machine speed. If the AI link holds, public agencies with old portals are the soft spot, and people who rely on benefits feel it first.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://www.ic3.gov/PSA/2026/PSA261205" target="_blank" rel="noopener"><span>FBI PSA: Cyber actors use AI to automate attacks (Dec 5)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident" target="_blank" rel="noopener"><span>The Record: Labor Department coordinating with states</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.wcax.com/2026/12/04/doordash-customers-personal-information-exposed-ai-cyberattack-company-says/?outputType=amp" target="_blank" rel="noopener"><span>DoorDash says AI was used in customer data breach (Gray News)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AAI-linked%20attacks%20hit%20unemployment%20systems%20in%2017%2B%20states%20%282026-12-09%29%0A%0AAn%20unnamed%20official%20told%20the%20AP%20that%20AI-driven%20attacks%20hit%20unemployment%20systems%20in%20at%20least%2017%20states%20starting%20December%204%2C%20and%20at%20least%20seven%20states%20took%20their%20portals%20offline.%20States%20including%20Maryland%2C%20Wisconsin%20and%20Missouri%20confirmed%20security%20incidents%2C%20and%20the%20Labor%20Department%20has%20an%20open%20criminal%20investigation.%0A%0APrimary%20source%3A%20https%3A%2F%2Fwww.wcax.com%2F2026%2F12%2F10%2Fai-attacks-hit-least-17-states-unemployment-systems-source-says%2F%3FoutputType%3Damp%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AThe%20Associated%20Press%20%5Breported%20on%20December%209%5D%28https%3A%2F%2Fwww.wcax.com%2F2026%2F12%2F10%2Fai-attacks-hit-least-17-states-unemployment-systems-source-says%2F%3FoutputType%3Damp%29%20that%20attacks%20using%20AI%20had%20hit%20unemployment%20insurance%20systems%20in%20at%20least%2017%20states%20since%20Friday%2C%20December%204%2C%20and%20that%20at%20least%20seven%20states%20had%20taken%20their%20portals%20offline.%20%28apnews.com%20blocks%20automated%20reads%2C%20so%20this%20links%20the%20AP%20story%20as%20republished%20by%20WCAX.%29%20Those%20figures%20come%20from%20one%20unnamed%20official%20in%20an%20affected%20state%2C%20who%20said%20the%20U.S.%20Labor%20Department%20was%20briefed%20at%20a%20meeting%20with%20states%20that%20Wednesday.%0A%0AAP%20checked%20the%20sites%20itself%20and%20found%20portals%20down%20that%20evening%20in%20nine%20states%3A%20Kansas%2C%20Maryland%2C%20Missouri%2C%20New%20Jersey%2C%20Pennsylvania%2C%20South%20Carolina%2C%20South%20Dakota%2C%20Texas%20and%20Wisconsin.%20It%20noted%20that%20not%20every%20outage%20was%20clearly%20tied%20to%20an%20attack.%0A%0AStates%20described%20their%20own%20outages.%20%5BMaryland%20said%5D%28https%3A%2F%2Fwww.route-fifty.com%2Fcybersecurity%2F2026%2F12%2Fstate-unemployment-websites-hit-ai-driven-cyberattacks%2F417698%2F%29%20its%20BEACON%20portal%20was%20%22temporarily%20offline%20in%20response%20to%20a%20cybersecurity%20incident.%22%20Wisconsin%20took%20its%20portal%20down%20%22to%20protect%20claimants%27%20information.%22%20Missouri%20%5Btold%20Bloomberg%5D%28https%3A%2F%2Fwww.claimsjournal.com%2Fnews%2Fnational%2F2026%2F12%2F11%2F341772.htm%29%20it%20restricted%20access%20after%20monitoring%20tools%20spotted%20%22suspicious%20activity%20and%20attempted%20unauthorized%20access.%22%20The%20Labor%20Department%27s%20inspector%20general%20said%20his%20office%20%22is%20aware%20of%20cybersecurity%20incidents%20affecting%20state%20workforce%20agencies%2C%22%20and%20a%20department%20spokesman%20confirmed%20an%20open%20criminal%20investigation.%0A%0A%23%23%20How%20it%20works%0A%0AThe%20official%20described%20two%20warning%20signs%3A%20spikes%20in%20claims%20filed%20in%20the%20names%20of%20people%20who%20have%20died%2C%20and%20unusual%20numbers%20of%20changes%20to%20claimants%27%20email%20and%20banking%20details.%20Those%20are%20the%20two%20classic%20benefit-fraud%20moves.%20File%20fake%20claims%20with%20stolen%20identities%2C%20or%20take%20over%20real%20claimants%27%20accounts%20and%20send%20their%20payments%20somewhere%20else.%0A%0AWhat%20AI%20adds%20is%20speed%20and%20scale.%20On%20December%205%20the%20%5BFBI%20warned%5D%28https%3A%2F%2Fwww.ic3.gov%2FPSA%2F2026%2FPSA261205%29%20that%20attackers%20are%20using%20%22agentic%22%20AI%20tools%2C%20such%20as%20an%20open-source%20penetration%20testing%20framework%20called%20ARTEX%2C%20to%20run%20intrusions%20%22from%20reconnaissance%20through%20data%20exfiltration%22%20much%20faster%20than%20people%20can.%20That%20warning%20covered%20government%20and%20other%20targets%20since%20October.%20It%20did%20not%20mention%20unemployment%20systems.%0A%0A%23%23%20Fact%20vs%20hype%0A%0AThe%20outages%20are%20real%2C%20and%20several%20states%20confirmed%20cybersecurity%20incidents.%20But%20the%2017-state%20count%20and%20the%20AI%20label%20both%20rest%20on%20one%20unnamed%20source%2C%20and%20no%20named%20official%20has%20said%20how%20AI%20was%20used%20or%20who%20is%20behind%20it.%20Some%20states%20never%20described%20an%20attack%20at%20all%3A%20%5BUtah%20cited%5D%28https%3A%2F%2Ftherecord.media%2Fdept-of-labor-coordinating-with-states-unemployment-incident%29%20a%20%22system%20issue%22%20and%20Texas%20%22emergency%20maintenance.%22%0A%0ARowan%20calls%20it%20the%20%222nd%20major%20AI-powered%20attack%20in%20about%20a%20week%20%28after%20DoorDash%29.%22%20DoorDash%20did%20%5Bdisclose%20on%20December%203%5D%28https%3A%2F%2Fwww.wcax.com%2F2026%2F12%2F04%2Fdoordash-customers-personal-information-exposed-ai-cyberattack-company-says%2F%3FoutputType%3Damp%29%20that%20attackers%20used%20AI%20tools%20to%20reach%20customer%20names%2C%20emails%2C%20phone%20numbers%20and%20delivery%20addresses.%20But%20the%20AP%20story%20itself%20places%20the%20outages%20after%20several%20other%20attacks%20that%20appeared%20to%20involve%20AI%2C%20including%20ones%20on%20the%20Canadian%20government%2C%20Britain%27s%20pensions%20department%20and%20an%20unclassified%20CIA%20system.%20This%20is%20part%20of%20a%20wave%2C%20not%20the%20second%20of%20two.%0A%0A%23%23%20Why%20it%20matters%0A%0ABenefit%20systems%20are%20a%20favorite%20fraud%20target%2C%20and%20AI%20tools%20let%20attackers%20try%20stolen%20identities%20and%20account%20takeovers%20at%20machine%20speed.%20If%20the%20AI%20link%20holds%2C%20public%20agencies%20with%20old%20portals%20are%20the%20soft%20spot%2C%20and%20people%20who%20rely%20on%20benefits%20feel%20it%20first.%0A%0A%0AMore%20links%3A%0A-%20FBI%20PSA%3A%20Cyber%20actors%20use%20AI%20to%20automate%20attacks%20%28Dec%205%29%3A%20https%3A%2F%2Fwww.ic3.gov%2FPSA%2F2026%2FPSA261205%0A-%20The%20Record%3A%20Labor%20Department%20coordinating%20with%20states%3A%20https%3A%2F%2Ftherecord.media%2Fdept-of-labor-coordinating-with-states-unemployment-incident%0A-%20DoorDash%20says%20AI%20was%20used%20in%20customer%20data%20breach%20%28Gray%20News%29%3A%20https%3A%2F%2Fwww.wcax.com%2F2026%2F12%2F04%2Fdoordash-customers-personal-information-exposed-ai-cyberattack-company-says%2F%3FoutputType%3Damp%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../time-person-of-year-amodei/"><span class="k">Previous</span><span class="t">TIME names Anthropic&#x27;s Dario Amodei 2026 Person of the Year</span></a><a class="next" href="../claude-duet-out-of-preview/"><span class="k">Next</span><span class="t">Anthropic takes Claude Duet out of research preview</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>

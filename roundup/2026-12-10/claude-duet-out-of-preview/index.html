@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Anthropic dropped the waitlist for Claude Duet, its proactive work agent, and opened it to Pro, Max, Ultra and Team plans in 150+ countries on iOS, Android, Mac and the web. Duet checks connected apps like email, calendar and Slack, sends a morning brief and starts tasks on its own, asking first before important actions.">
+<meta property="og:title" content="Anthropic takes Claude Duet out of research preview">
+<meta property="og:description" content="Anthropic dropped the waitlist for Claude Duet, its proactive work agent, and opened it to Pro, Max, Ultra and Team plans in 150+ countries on iOS, Android, Mac and the web. Duet checks connected apps like email, calendar and Slack, sends a morning brief and starts tasks on its own, asking first before important actions.">
+<title>Anthropic takes Claude Duet out of research preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.list .s { grid-column: 2; }
+.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
+.btns { display: grid; gap: 10px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  font: 500 16px/1.2 var(--font); text-decoration: none; text-align: center; border: 1px solid var(--line-strong); color: var(--ink);
+  background: #ffffff; transition: transform var(--m-out) ease-out, background var(--m-out), border-color var(--m-out); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+
+/* Item page */
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+.dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
+.dig .t { font: 400 22px/1.25 var(--serif); }
+.dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pager { display: grid; gap: 10px; margin-top: 26px; }
+.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
+.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
+.pager .next { text-align: right; }
+.back { margin-top: 10px; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { padding-left: 28px; padding-right: 28px; }
+  .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
+  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><a href="../">Rowan Cheung · Dec 10</a><span aria-hidden="true">/</span><span>3 of 12</span></nav>
+<main id="main">
+<p class="meta"><b>03</b> / 12 · Thu, Dec 10, 2026 · 3 min read</p><h1>Anthropic takes Claude Duet out of research preview</h1><p class="lede">Anthropic dropped the waitlist for Claude Duet, its proactive work agent, and opened it to Pro, Max, Ultra and Team plans in 150+ countries on iOS, Android, Mac and the web. Duet checks connected apps like email, calendar and Slack, sends a morning brief and starts tasks on its own, asking first before important actions.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Anthropic&#x27;s own post confirms the launch; &quot;watches your inbox&quot; is a little loose, since Duet checks apps every few hours, and &quot;clunky&quot; is Rowan&#x27;s opinion.</p></div><div class="sources"><a class="ulink" href="../">Roundup</a><a class="ulink" href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/rowancheung/status/2131187896363499563" target="_blank" rel="noopener">Original post</a></div><div class="prose"><h2>What happened</h2>
+<p>On December 10, Anthropic <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">took Claude Duet out of research preview</a> and dropped the waitlist. Anthropic describes Duet as "a proactive agent for work, available as a standalone app." It first appeared on October 21 as a US-only preview for Pro and Max subscribers, behind a waitlist.</p>
+<p>It is now included at no extra cost on Pro, Max, Ultra and Team plans, in more than 150 countries, on iOS, Android, Mac and the web at claude.ai/duet. It is not yet available for plans billed in the EEA, the UK or Switzerland. Per the <a href="https://claude.com/changelog/claude-duet-out-of-research-preview">changelog</a>, on Team plans it turns on December 17, and owners can turn it on sooner or keep it off. Enterprise customers can ask for a private beta.</p>
+<h2>How it works</h2>
+<p>Duet is one ongoing message thread with Claude, plus a Tasks tab. The <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">help center</a> says it checks your connected apps, such as Gmail, Google Calendar, Google Drive and Slack, about every few hours. It sends a morning brief, tracks commitments you made, follows up on stalled threads and starts first steps, like drafting replies, before you ask. Where no connector exists, it uses its own cloud browser, which you can now watch and take over. It runs on Claude Opus 5.5 by default and can start and message Claude Code sessions and projects.</p>
+<p>The controls matter as much as the features. Duet asks before important actions like sending an email or making a payment. You can approve once or set standing rules, such as letting it post to one Slack channel without asking. It always asks before paying, each purchase uses a one-time card capped at the amount you approved, and some actions, like trading securities or moving money between accounts, are off-limits even with approval. This release asks about a third less often before email, calendar and document work, and includes a recommendation when it does ask.</p>
+<h2>Fact vs hype</h2>
+<p>Rowan's description holds up. Two details are worth adding. First, "watches your inbox" is looser than how it works: Duet checks on a schedule, and the help center warns it "might not see something urgent right away." Second, "no extra cost" does not mean free. Duet draws on the same five-hour and weekly limits as Claude and Claude Code, and background work like the morning brief counts toward the weekly limit.</p>
+<p>"Clunky" is Rowan's own opinion. <a href="https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/">SiliconANGLE notes</a> preview problems Anthropic says this release addresses: flagging things that did not need attention, asking for approval too often, and sign-ins stalling because users could not see its browser.</p>
+<h2>Why it matters</h2>
+<p>Duet is one of the first mainstream assistants built to act before you ask, not just answer. How well its approval rules hold up will shape how much people trust agents with their email, calendar and money.</p></div><h2 class="label">Go further</h2><ul class="further"><li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener"><span>Claude Help Center: Get started with Claude Duet</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://claude.com/changelog/claude-duet-out-of-research-preview" target="_blank" rel="noopener"><span>Claude changelog: Duet out of research preview</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener"><span>Claude Duet product page</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul><section class="dig" aria-label="Dig in"><div class="t">Dig in</div><div class="s">Watch it, or ask Claude your own questions.</div><div class="btns"><a class="btn primary" href="https://claude.ai/new?q=Help%20me%20dig%20into%20this%20AI%20news%20item%20from%20Rowan%20Cheung%27s%20roundup.%0A%0AAnthropic%20takes%20Claude%20Duet%20out%20of%20research%20preview%20%282026-12-10%29%0A%0AAnthropic%20dropped%20the%20waitlist%20for%20Claude%20Duet%2C%20its%20proactive%20work%20agent%2C%20and%20opened%20it%20to%20Pro%2C%20Max%2C%20Ultra%20and%20Team%20plans%20in%20150%2B%20countries%20on%20iOS%2C%20Android%2C%20Mac%20and%20the%20web.%20Duet%20checks%20connected%20apps%20like%20email%2C%20calendar%20and%20Slack%2C%20sends%20a%20morning%20brief%20and%20starts%20tasks%20on%20its%20own%2C%20asking%20first%20before%20important%20actions.%0A%0APrimary%20source%3A%20https%3A%2F%2Fclaude.com%2Fresources%2Farticles%2Fclaude-duet-waitlist-lifted%0A%0AWhere%20I%20saw%20it%3A%20https%3A%2F%2Fx.com%2Frowancheung%2Fstatus%2F2131187896363499563%0A%0AWhat%20I%27ve%20read%20so%20far%3A%0A%0A%23%23%20What%20happened%0A%0AOn%20December%2010%2C%20Anthropic%20%5Btook%20Claude%20Duet%20out%20of%20research%20preview%5D%28https%3A%2F%2Fclaude.com%2Fresources%2Farticles%2Fclaude-duet-waitlist-lifted%29%20and%20dropped%20the%20waitlist.%20Anthropic%20describes%20Duet%20as%20%22a%20proactive%20agent%20for%20work%2C%20available%20as%20a%20standalone%20app.%22%20It%20first%20appeared%20on%20October%2021%20as%20a%20US-only%20preview%20for%20Pro%20and%20Max%20subscribers%2C%20behind%20a%20waitlist.%0A%0AIt%20is%20now%20included%20at%20no%20extra%20cost%20on%20Pro%2C%20Max%2C%20Ultra%20and%20Team%20plans%2C%20in%20more%20than%20150%20countries%2C%20on%20iOS%2C%20Android%2C%20Mac%20and%20the%20web%20at%20claude.ai%2Fduet.%20It%20is%20not%20yet%20available%20for%20plans%20billed%20in%20the%20EEA%2C%20the%20UK%20or%20Switzerland.%20Per%20the%20%5Bchangelog%5D%28https%3A%2F%2Fclaude.com%2Fchangelog%2Fclaude-duet-out-of-research-preview%29%2C%20on%20Team%20plans%20it%20turns%20on%20December%2017%2C%20and%20owners%20can%20turn%20it%20on%20sooner%20or%20keep%20it%20off.%20Enterprise%20customers%20can%20ask%20for%20a%20private%20beta.%0A%0A%23%23%20How%20it%20works%0A%0ADuet%20is%20one%20ongoing%20message%20thread%20with%20Claude%2C%20plus%20a%20Tasks%20tab.%20The%20%5Bhelp%20center%5D%28https%3A%2F%2Fsupport.claude.com%2Fen%2Farticles%2F17631495-get-started-with-claude-duet%29%20says%20it%20checks%20your%20connected%20apps%2C%20such%20as%20Gmail%2C%20Google%20Calendar%2C%20Google%20Drive%20and%20Slack%2C%20about%20every%20few%20hours.%20It%20sends%20a%20morning%20brief%2C%20tracks%20commitments%20you%20made%2C%20follows%20up%20on%20stalled%20threads%20and%20starts%20first%20steps%2C%20like%20drafting%20replies%2C%20before%20you%20ask.%20Where%20no%20connector%20exists%2C%20it%20uses%20its%20own%20cloud%20browser%2C%20which%20you%20can%20now%20watch%20and%20take%20over.%20It%20runs%20on%20Claude%20Opus%205.5%20by%20default%20and%20can%20start%20and%20message%20Claude%20Code%20sessions%20and%20projects.%0A%0AThe%20controls%20matter%20as%20much%20as%20the%20features.%20Duet%20asks%20before%20important%20actions%20like%20sending%20an%20email%20or%20making%20a%20payment.%20You%20can%20approve%20once%20or%20set%20standing%20rules%2C%20such%20as%20letting%20it%20post%20to%20one%20Slack%20channel%20without%20asking.%20It%20always%20asks%20before%20paying%2C%20each%20purchase%20uses%20a%20one-time%20card%20capped%20at%20the%20amount%20you%20approved%2C%20and%20some%20actions%2C%20like%20trading%20securities%20or%20moving%20money%20between%20accounts%2C%20are%20off-limits%20even%20with%20approval.%20This%20release%20asks%20about%20a%20third%20less%20often%20before%20email%2C%20calendar%20and%20document%20work%2C%20and%20includes%20a%20recommendation%20when%20it%20does%20ask.%0A%0A%23%23%20Fact%20vs%20hype%0A%0ARowan%27s%20description%20holds%20up.%20Two%20details%20are%20worth%20adding.%20First%2C%20%22watches%20your%20inbox%22%20is%20looser%20than%20how%20it%20works%3A%20Duet%20checks%20on%20a%20schedule%2C%20and%20the%20help%20center%20warns%20it%20%22might%20not%20see%20something%20urgent%20right%20away.%22%20Second%2C%20%22no%20extra%20cost%22%20does%20not%20mean%20free.%20Duet%20draws%20on%20the%20same%20five-hour%20and%20weekly%20limits%20as%20Claude%20and%20Claude%20Code%2C%20and%20background%20work%20like%20the%20morning%20brief%20counts%20toward%20the%20weekly%20limit.%0A%0A%22Clunky%22%20is%20Rowan%27s%20own%20opinion.%20%5BSiliconANGLE%20notes%5D%28https%3A%2F%2Fsiliconangle.com%2F2026%2F12%2F10%2Fanthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist%2F%29%20preview%20problems%20Anthropic%20says%20this%20release%20addresses%3A%20flagging%20things%20that%20did%20not%20need%20attention%2C%20asking%20for%20approval%20too%20often%2C%20and%20sign-ins%20stalling%20because%20users%20could%20not%20see%20its%20browser.%0A%0A%23%23%20Why%20it%20matters%0A%0ADuet%20is%20one%20of%20the%20first%20mainstream%20assistants%20built%20to%20act%20before%20you%20ask%2C%20not%20just%20answer.%20How%20well%20its%20approval%20rules%20hold%20up%20will%20shape%20how%20much%20people%20trust%20agents%20with%20their%20email%2C%20calendar%20and%20money.%0A%0A%0AMore%20links%3A%0A-%20Claude%20Help%20Center%3A%20Get%20started%20with%20Claude%20Duet%3A%20https%3A%2F%2Fsupport.claude.com%2Fen%2Farticles%2F17631495-get-started-with-claude-duet%0A-%20Claude%20changelog%3A%20Duet%20out%20of%20research%20preview%3A%20https%3A%2F%2Fclaude.com%2Fchangelog%2Fclaude-duet-out-of-research-preview%0A-%20Claude%20Duet%20product%20page%3A%20https%3A%2F%2Fclaude.com%2Fproduct%2Fclaude-duet%0A%0ACheck%20the%20primary%20source%2C%20tell%20me%20briefly%20what%27s%20real%20and%20what%27s%20hype%2C%20then%20answer%20my%20questions." target="_blank" rel="noopener">Ask Claude about this</a></div></section><nav class="pager" aria-label="Items"><a class="prev" href="../unemployment-systems-attacks/"><span class="k">Previous</span><span class="t">AI-linked attacks hit unemployment systems in 17+ states</span></a><a class="next" href="../google-gemini-agent-global/"><span class="k">Next</span><span class="t">Google opens its Gemini work agent to businesses worldwide</span></a></nav><div class="btns back"><a class="btn" href="../">Back to the roundup</a></div>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+</body>
+</html>
