@@ -24,9 +24,9 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
-body { margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
-  padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { --pad: 20px; margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 40px); }
 .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
   border-radius: 10px; font-weight: 500; z-index: 9; }
 .skip:focus { top: 12px; }
@@ -71,14 +71,29 @@ a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(
 .card + .card { margin-top: 12px; }
 .card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.list a { display: grid; grid-template-columns: 34px 1fr 14px; gap: 6px 10px; padding: 16px 4px; color: inherit; text-decoration: none;
+.list a { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 4px; color: inherit; text-decoration: none;
   border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
 .list a:active { background: var(--surface); }
 .list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
 .list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
-.list .q { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
-.list .s { grid-column: 2; }
-.list .go { grid-row: 1 / span 2; grid-column: 3; align-self: center; color: var(--muted); transition: transform var(--m-out); }
+/* One line of the roundup's own words, fading to gray */
+.list .q { grid-column: 2; font-size: 15px; line-height: 1.5; white-space: nowrap; overflow: hidden; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+.list .s { grid-column: 2; margin-top: 2px; }
+#contents { scroll-margin-top: 12px; }
+
+/* Each item in full; its running head stays pinned while it is read */
+.item { margin-top: 56px; scroll-margin-top: 0; }
+.run { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 48px;
+  margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); font-size: 14px; border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 97%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.run .n { font-weight: 600; white-space: nowrap; }
+.run .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 16px/1.3 var(--serif); }
+.run a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.item > .meta { margin-top: 18px; }
+h2.title { font: 400 clamp(28px, 7.4vw, 38px)/1.12 var(--serif); letter-spacing: -0.022em; margin: 0 0 12px; text-wrap: balance; }
+h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 32px 0 12px; }
 .arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Buttons: step 1px on hover, press 1px with a 1.5% shrink */
@@ -90,13 +105,20 @@ a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(
 .btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
 
 /* Item page */
+.plain { margin: 18px 0 4px; border-radius: var(--r); background: #ffffff; border: 1px solid var(--line); }
+.plain summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px;
+  font: 500 17px/1.3 var(--font); cursor: pointer; list-style: none; }
+.plain summary::-webkit-details-marker { display: none; }
+.plain summary::after { content: "+"; font: 400 24px/1 var(--font); color: var(--accent); transition: transform var(--m-out); }
+.plain[open] summary::after { transform: rotate(45deg); }
+.plain p { margin: 0; padding: 0 18px 18px; font-size: 19px; line-height: 1.6; }
 .verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
   border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
 .verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
 .sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
 .sources a { display: inline-flex; align-items: center; min-height: 44px; }
 .prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
-.prose h2 { font: 400 28px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose h3 { font: 400 26px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
 .prose p { margin: 0 0 18px; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
@@ -108,14 +130,6 @@ a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(
 .dig { margin-top: 30px; padding: 18px; border-radius: var(--r); background: var(--surface); }
 .dig .t { font: 400 22px/1.25 var(--serif); }
 .dig .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
-.pager { display: grid; gap: 10px; margin-top: 26px; }
-.pager a { display: block; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #ffffff;
-  color: var(--ink); text-decoration: none; min-height: 64px; transition: transform var(--m-out) ease-out, border-color var(--m-out); }
-.pager a:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
-.pager .k { display: block; font: 600 11px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.pager .t { display: block; font: 400 18px/1.3 var(--serif); }
-.pager .next { text-align: right; }
-.back { margin-top: 10px; }
 
 /* Legend and footer */
 dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
@@ -123,22 +137,22 @@ dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
 footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
 
 @media (min-width: 620px) {
-  body { padding-left: 28px; padding-right: 28px; }
+  body { --pad: 28px; }
   .btns { grid-template-columns: 1fr 1fr; } .btns > :only-child { grid-column: 1 / -1; }
-  .pager { grid-template-columns: 1fr 1fr; } .pager .next:only-child { grid-column: 2; }
 }
 @media (hover: hover) and (pointer: fine) {
-  a.card:hover, .pager a:hover { transform: translateY(-2px); border-color: var(--line-strong);
+  a.card:hover { transform: translateY(-2px); border-color: var(--line-strong);
     box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
   .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
-  .list a:hover .go, .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
   .btn:hover { transform: translateY(-1px); border-color: var(--ink); transition-duration: var(--m-in); }
   .btn.primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); border-color: transparent; }
   .crumbs a:hover, .further a:hover { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
-  a.card:hover, .pager a:hover, .btn:hover, .list a:hover .go, .further a:hover .arr { transform: none !important; }
+  a.card:hover, .btn:hover, .further a:hover .arr { transform: none !important; }
+  html { scroll-behavior: auto; }
 }
 </style>
 </head>
