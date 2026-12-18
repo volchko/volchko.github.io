@@ -227,7 +227,7 @@ document.addEventListener("click", async (e) => {
 <footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/roundup/sw.js?v=37258f152a").catch(() => {});
+  navigator.serviceWorker.register("/roundup/sw.js?v=253fe69966").catch(() => {});
   const go = (url) => { if (url && url !== location.href) location.href = url; };
   navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open));
   const tapped = async () => {

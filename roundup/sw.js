@@ -1,6 +1,13 @@
 // Roundup alerts: shows each push and opens its roundup when it is tapped.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+// Pages come from the network, checked against the server: Cloudflare tells browsers to keep them for hours.
+self.addEventListener("fetch", (e) => {
+  const path = new URL(e.request.url).pathname;
+  if (e.request.mode !== "navigate" || !path.startsWith("/roundup/") || !path.endsWith("/")) return;
+  e.respondWith(fetch(e.request.url, { cache: "no-cache" })
+    .then((r) => (r.redirected ? fetch(e.request) : r)).catch(() => fetch(e.request)));
+});
 self.addEventListener("push", (e) => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (_) { data = { body: e.data.text() }; }
