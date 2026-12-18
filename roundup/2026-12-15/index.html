@@ -35,6 +35,8 @@ body { --pad: 20px; margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font)
   border-radius: 10px; font-weight: 500; z-index: 9; }
 .skip:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* a story reached from the contents takes focus for screen readers, without the outline */
+[tabindex="-1"]:focus-visible { outline: none; }
 
 /* Masthead */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
