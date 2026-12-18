@@ -182,16 +182,22 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
   if (Notification.permission === "denied") return;
   try {
     const reg = await navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b");
+    const key = await fetch("https://learn.volchko.org/api/push/key").then((r) => r.json()).then((j) => j.key).catch(() => null);
     const existing = await reg.pushManager.getSubscription();
-    if (existing) {  // keeps learn's copy current, and hands over the record of recent alert taps
+    const madeWith = existing && existing.options && existing.options.applicationServerKey;
+    if (existing && (!key || !madeWith || new Uint8Array(madeWith).join() === bytes(key).join())) {
+      // keeps learn's copy current, and hands over the record of recent alert taps
       const cache = await caches.open("roundup-alert"), log = await cache.match("/roundup/alert-log");
       const trail = log ? (await log.text()).slice(-1900) : "";
       if ((await save(existing.toJSON(), trail)).ok && trail) await cache.delete("/roundup/alert-log");
       return;
     }
-    const { key } = await (await fetch("https://learn.volchko.org/api/push/key")).json();
+    if (existing) {  // made with keys learn no longer has: drop it, so alerts can be turned on again
+      fetch("https://learn.volchko.org/api/push/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: existing.endpoint }) }).catch(() => {});
+      await existing.unsubscribe();
+    }
     if (!key) return;
-    show("Get an alert when a new roundup is up.", "Turn on alerts", async () => {
+    const turnOn = async () => {
       btn.disabled = true;
       try {
         // iOS asks only from a tap, so the permission request comes first.
@@ -200,9 +206,10 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
         const res = await save(sub.toJSON());
         if (!res.ok) throw new Error("the alert service said " + res.status);
         show("Alerts are on. Each new roundup will show up as a notification.", "");
-      } catch (e) { show("That didn't work (" + e.message + "). Try again later.", "Turn on alerts"); }
+      } catch (e) { show("That didn't work (" + e.message + "). Try again later.", "Turn on alerts", turnOn); }
       finally { btn.disabled = false; }
-    });
+    };
+    show("Get an alert when a new roundup is up.", "Turn on alerts", turnOn);
   } catch (_) { /* alerts are optional */ }
 })();
 </script><h2 class="label">Roundups</h2><a class="card" href="2026-12-18/"><div class="meta">Picks · Fri, Dec 18, 2026</div><div class="t">Claude&#x27;s quick write, and Anthropic&#x27;s Model 7 risk warning</div><div class="tally"><span class="v confirmed">10 confirmed</span><span class="v claim">3 claim</span><span class="v overstated">1 overstated</span></div></a><a class="card" href="2026-12-17/"><div class="meta">Picks · Thu, Dec 17, 2026</div><div class="t">Hermes Agent comes to your phone, and Anthropic hires fewer juniors</div><div class="tally"><span class="v confirmed">3 confirmed</span><span class="v claim">1 claim</span></div></a><a class="card" href="2026-12-16-2/"><div class="meta">Picks · Wed, Dec 16, 2026</div><div class="t">Google&#x27;s Gemini Live Duplex and the self-improving AI debate</div><div class="tally"><span class="v confirmed">2 confirmed</span><span class="v claim">4 claim</span><span class="v overstated">3 overstated</span></div></a><a class="card" href="2026-12-16/"><div class="meta">Fireship · Wed, Dec 16, 2026</div><div class="t">Jensen&#x27;s worst month just got even worse</div><div class="tally"><span class="v overstated">1 overstated</span></div></a><a class="card" href="2026-12-15/"><div class="meta">Rowan Cheung · Tue, Dec 15, 2026</div><div class="t">10 biggest AI announcements of the past 48 hours</div><div class="tally"><span class="v confirmed">9 confirmed</span><span class="v claim">1 claim</span></div></a><a class="card" href="2026-12-10/"><div class="meta">Rowan Cheung · Thu, Dec 10, 2026</div><div class="t">12 things going on in AI right now</div><div class="tally"><span class="v confirmed">11 confirmed</span><span class="v claim">1 claim</span></div></a><h2 class="label">Reading the verdicts</h2><dl class="legend"><dt><span class="v confirmed">Confirmed</span></dt><dd>The primary source backs what the roundup says.</dd><dt><span class="v claim">Claim</span></dt><dd>An opinion, forecast or statement someone made, reported accurately.</dd><dt><span class="v overstated">Overstated</span></dt><dd>The roundup goes further than the source does.</dd><dt><span class="v unconfirmed">Unconfirmed</span></dt><dd>No primary source could be found.</dd></dl>
