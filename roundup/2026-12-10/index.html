@@ -404,9 +404,16 @@ document.addEventListener("click", async (e) => {
 <footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/roundup/sw.js?v=253fe69966").catch(() => {});
-  const go = (url) => { if (url && url !== location.href) location.href = url; };
-  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open));
+  navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b").catch(() => {});
+  const note = async (line) => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const old = await cache.match("/roundup/alert-log");
+    const text = ((old ? await old.text() : "") + new Date().toISOString().slice(11, 19) + " page " + line + "\n").slice(-1500);
+    await cache.put("/roundup/alert-log", new Response(text));
+  };
+  const go = (url, how) => { if (url && url !== location.href) note(how + " to " + new URL(url).pathname).finally(() => { location.href = url; }); };
+  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open, "message"));
   const tapped = async () => {
     if (!("caches" in window)) return;
     const cache = await caches.open("roundup-alert");
@@ -414,10 +421,12 @@ if ("serviceWorker" in navigator) {
     if (!hit) return;
     await cache.delete("/roundup/alert-open");
     const { url, at } = await hit.json();
-    if (Date.now() - at < 120000) go(url);
+    if (Date.now() - at < 120000) go(url, "cache");
   };
-  tapped();
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tapped(); });
+  // The tap can reach the service worker a moment after the app is back, so look a few times.
+  const watch = () => [0, 400, 1000, 2000, 4000].forEach((ms) => setTimeout(tapped, ms));
+  watch();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watch(); });
 }
 </script>
 </body>

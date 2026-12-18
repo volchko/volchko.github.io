@@ -169,7 +169,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
 (async () => {
   const box = document.getElementById("alerts"), text = document.getElementById("alerts-text"), btn = document.getElementById("alerts-btn");
   const show = (words, label, act, quiet) => { text.textContent = words; btn.textContent = label; btn.hidden = !label; btn.onclick = act; btn.className = quiet ? "quiet" : ""; box.hidden = false; };
-  const save = (sub) => fetch("https://learn.volchko.org/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub) });
+  const save = (sub, trail) => fetch("https://learn.volchko.org/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...sub, note: trail || "" }) });
   const bytes = (b64) => { const s = b64.replace(/-/g, "+").replace(/_/g, "/"); return Uint8Array.from(atob(s + "=".repeat((4 - s.length % 4) % 4)), (c) => c.charCodeAt(0)); };
   const iphone = /iPhone|iPad/.test(navigator.userAgent);
   const homeScreen = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
@@ -181,9 +181,14 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
   }
   if (Notification.permission === "denied") return;
   try {
-    const reg = await navigator.serviceWorker.register("/roundup/sw.js?v=253fe69966");
+    const reg = await navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b");
     const existing = await reg.pushManager.getSubscription();
-    if (existing) { save(existing.toJSON()); return; }  // keeps learn's copy current
+    if (existing) {  // keeps learn's copy current, and hands over the record of recent alert taps
+      const cache = await caches.open("roundup-alert"), log = await cache.match("/roundup/alert-log");
+      const trail = log ? (await log.text()).slice(-1900) : "";
+      if ((await save(existing.toJSON(), trail)).ok && trail) await cache.delete("/roundup/alert-log");
+      return;
+    }
     const { key } = await (await fetch("https://learn.volchko.org/api/push/key")).json();
     if (!key) return;
     show("Get an alert when a new roundup is up.", "Turn on alerts", async () => {
@@ -205,9 +210,16 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
 <footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/roundup/sw.js?v=253fe69966").catch(() => {});
-  const go = (url) => { if (url && url !== location.href) location.href = url; };
-  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open));
+  navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b").catch(() => {});
+  const note = async (line) => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const old = await cache.match("/roundup/alert-log");
+    const text = ((old ? await old.text() : "") + new Date().toISOString().slice(11, 19) + " page " + line + "\n").slice(-1500);
+    await cache.put("/roundup/alert-log", new Response(text));
+  };
+  const go = (url, how) => { if (url && url !== location.href) note(how + " to " + new URL(url).pathname).finally(() => { location.href = url; }); };
+  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open, "message"));
   const tapped = async () => {
     if (!("caches" in window)) return;
     const cache = await caches.open("roundup-alert");
@@ -215,10 +227,12 @@ if ("serviceWorker" in navigator) {
     if (!hit) return;
     await cache.delete("/roundup/alert-open");
     const { url, at } = await hit.json();
-    if (Date.now() - at < 120000) go(url);
+    if (Date.now() - at < 120000) go(url, "cache");
   };
-  tapped();
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tapped(); });
+  // The tap can reach the service worker a moment after the app is back, so look a few times.
+  const watch = () => [0, 400, 1000, 2000, 4000].forEach((ms) => setTimeout(tapped, ms));
+  watch();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watch(); });
 }
 </script>
 </body>
