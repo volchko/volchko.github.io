@@ -1,0 +1,16 @@
+{
+ "name": "AI roundups",
+ "short_name": "AI roundups",
+ "start_url": "/roundup/",
+ "scope": "/roundup/",
+ "display": "standalone",
+ "background_color": "#f7f7f5",
+ "theme_color": "#f7f7f5",
+ "icons": [
+  {
+   "src": "/roundup/icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

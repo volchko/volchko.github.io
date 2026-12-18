@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f7f5">
 <meta name="description" content="AI news roundups, each item checked against its primary source.">
+<link rel="manifest" href="/roundup/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="AI roundups">
 <meta property="og:title" content="AI roundups">
 <meta property="og:description" content="AI news roundups, each item checked against its primary source.">
 <link rel="apple-touch-icon" href="/roundup/icon.png"><link rel="icon" href="/roundup/icon.png">
@@ -122,6 +124,17 @@ h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: 
   color: var(--ink); text-decoration: none; }
 .further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
 
+/* Alerts box on the list */
+.alerts { display: flex; align-items: center; gap: 14px; margin: 0 0 8px; padding: 14px 16px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); }
+.alerts[hidden] { display: none; }
+.alerts p { flex: 1; margin: 0; font-size: 16px; line-height: 1.45; color: var(--soft); }
+.alerts button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent);
+  color: var(--accent-ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.alerts button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); }
+.alerts button[hidden] { display: none; }
+.alerts button:disabled { opacity: .6; }
+
 /* Legend and footer */
 dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
 dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
@@ -149,8 +162,45 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
 <header class="top"><a class="mark" href="./"><i aria-hidden="true"></i>AI roundups</a></header>
 
 <main id="main">
-<h1>AI news, checked against the source</h1><p class="lede">Each roundup taken item by item: what happened, how it works, what is fact and what is hype, and why it matters.</p><h2 class="label">Roundups</h2><a class="card" href="2026-12-17/"><div class="meta">Picks · Thu, Dec 17, 2026</div><div class="t">Hermes Agent comes to your phone, and Anthropic hires fewer juniors</div><div class="tally"><span class="v confirmed">3 confirmed</span><span class="v claim">1 claim</span></div></a><a class="card" href="2026-12-16-2/"><div class="meta">Picks · Wed, Dec 16, 2026</div><div class="t">Google&#x27;s Gemini Live Duplex and the self-improving AI debate</div><div class="tally"><span class="v confirmed">2 confirmed</span><span class="v claim">4 claim</span><span class="v overstated">3 overstated</span></div></a><a class="card" href="2026-12-16/"><div class="meta">Fireship · Wed, Dec 16, 2026</div><div class="t">Jensen&#x27;s worst month just got even worse</div><div class="tally"><span class="v overstated">1 overstated</span></div></a><a class="card" href="2026-12-15/"><div class="meta">Rowan Cheung · Tue, Dec 15, 2026</div><div class="t">10 biggest AI announcements of the past 48 hours</div><div class="tally"><span class="v confirmed">9 confirmed</span><span class="v claim">1 claim</span></div></a><a class="card" href="2026-12-10/"><div class="meta">Rowan Cheung · Thu, Dec 10, 2026</div><div class="t">12 things going on in AI right now</div><div class="tally"><span class="v confirmed">11 confirmed</span><span class="v claim">1 claim</span></div></a><h2 class="label">Reading the verdicts</h2><dl class="legend"><dt><span class="v confirmed">Confirmed</span></dt><dd>The primary source backs what the roundup says.</dd><dt><span class="v claim">Claim</span></dt><dd>An opinion, forecast or statement someone made, reported accurately.</dd><dt><span class="v overstated">Overstated</span></dt><dd>The roundup goes further than the source does.</dd><dt><span class="v unconfirmed">Unconfirmed</span></dt><dd>No primary source could be found.</dd></dl>
+<h1>AI news, checked against the source</h1><p class="lede">Each roundup taken item by item: what happened, how it works, what is fact and what is hype, and why it matters.</p><div class="alerts" id="alerts" hidden><p id="alerts-text"></p><button type="button" id="alerts-btn"></button></div>
+<script>
+(async () => {
+  const box = document.getElementById("alerts"), text = document.getElementById("alerts-text"), btn = document.getElementById("alerts-btn");
+  const show = (words, label, act, quiet) => { text.textContent = words; btn.textContent = label; btn.hidden = !label; btn.onclick = act; btn.className = quiet ? "quiet" : ""; box.hidden = false; };
+  const save = (sub) => fetch("https://learn.volchko.org/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub) });
+  const bytes = (b64) => { const s = b64.replace(/-/g, "+").replace(/_/g, "/"); return Uint8Array.from(atob(s + "=".repeat((4 - s.length % 4) % 4)), (c) => c.charCodeAt(0)); };
+  const iphone = /iPhone|iPad/.test(navigator.userAgent);
+  const homeScreen = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    if (iphone && !homeScreen && !localStorage.getItem("alerts-hint-hidden"))
+      show("Get an alert for each new roundup: tap Share, then Add to Home Screen, and open it from there.", "Hide",
+        () => { localStorage.setItem("alerts-hint-hidden", "1"); box.hidden = true; }, true);
+    return;
+  }
+  if (Notification.permission === "denied") return;
+  try {
+    const reg = await navigator.serviceWorker.register("/roundup/sw.js");
+    const existing = await reg.pushManager.getSubscription();
+    if (existing) { save(existing.toJSON()); return; }  // keeps learn's copy current
+    const { key } = await (await fetch("https://learn.volchko.org/api/push/key")).json();
+    if (!key) return;
+    show("Get an alert when a new roundup is up.", "Turn on alerts", async () => {
+      btn.disabled = true;
+      try {
+        // iOS asks only from a tap, so the permission request comes first.
+        if (await Notification.requestPermission() !== "granted") { show("Alerts are off. Settings, Notifications turns them on.", ""); return; }
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+        const res = await save(sub.toJSON());
+        if (!res.ok) throw new Error("the alert service said " + res.status);
+        show("Alerts are on. Each new roundup will show up as a notification.", "");
+      } catch (e) { show("That didn't work (" + e.message + "). Try again later.", "Turn on alerts"); }
+      finally { btn.disabled = false; }
+    });
+  } catch (_) { /* alerts are optional */ }
+})();
+</script><h2 class="label">Roundups</h2><a class="card" href="2026-12-18-2/"><div class="meta">Picks · Fri, Dec 18, 2026</div><div class="t">Physical Intelligence&#x27;s π1 robot model, and ChatGPT voice gets live video</div><div class="tally"><span class="v confirmed">4 confirmed</span><span class="v claim">1 claim</span><span class="v overstated">1 overstated</span></div></a><a class="card" href="2026-12-18/"><div class="meta">Rowan Cheung · Fri, Dec 18, 2026</div><div class="t">Another massive 48 hours in AI</div><div class="tally"><span class="v confirmed">6 confirmed</span><span class="v claim">2 claim</span></div></a><a class="card" href="2026-12-17/"><div class="meta">Picks · Thu, Dec 17, 2026</div><div class="t">Hermes Agent comes to your phone, and Anthropic hires fewer juniors</div><div class="tally"><span class="v confirmed">3 confirmed</span><span class="v claim">1 claim</span></div></a><a class="card" href="2026-12-16-2/"><div class="meta">Picks · Wed, Dec 16, 2026</div><div class="t">Google&#x27;s Gemini Live Duplex and the self-improving AI debate</div><div class="tally"><span class="v confirmed">2 confirmed</span><span class="v claim">4 claim</span><span class="v overstated">3 overstated</span></div></a><a class="card" href="2026-12-16/"><div class="meta">Fireship · Wed, Dec 16, 2026</div><div class="t">Jensen&#x27;s worst month just got even worse</div><div class="tally"><span class="v overstated">1 overstated</span></div></a><a class="card" href="2026-12-15/"><div class="meta">Rowan Cheung · Tue, Dec 15, 2026</div><div class="t">10 biggest AI announcements of the past 48 hours</div><div class="tally"><span class="v confirmed">9 confirmed</span><span class="v claim">1 claim</span></div></a><a class="card" href="2026-12-10/"><div class="meta">Rowan Cheung · Thu, Dec 10, 2026</div><div class="t">12 things going on in AI right now</div><div class="tally"><span class="v confirmed">11 confirmed</span><span class="v claim">1 claim</span></div></a><h2 class="label">Reading the verdicts</h2><dl class="legend"><dt><span class="v confirmed">Confirmed</span></dt><dd>The primary source backs what the roundup says.</dd><dt><span class="v claim">Claim</span></dt><dd>An opinion, forecast or statement someone made, reported accurately.</dd><dt><span class="v overstated">Overstated</span></dt><dd>The roundup goes further than the source does.</dd><dt><span class="v unconfirmed">Unconfirmed</span></dt><dd>No primary source could be found.</dd></dl>
 </main>
 <footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/roundup/sw.js").catch(() => {});</script>
 </body>
 </html>
