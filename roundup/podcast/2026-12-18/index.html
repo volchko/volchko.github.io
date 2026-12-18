@@ -235,7 +235,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
     starts.forEach((s, k) => { if (t >= s - 0.5) i = k; });
     if (i !== cur) {
       cur = i;
-      rows.forEach((r, k) => r.classList.toggle("now", k === i));
+      rows.forEach((r, k) => r.classList.toggle("now", i >= 0 && starts[k] === starts[i]));  // stories covered together share a start
       nowN.textContent = i < 0 ? "Intro" : `${pad(i + 1)} / ${pad(rows.length)}`;
       nowT.textContent = i < 0 ? "Before the first story" : rows[i].dataset.title;
       if ("mediaSession" in navigator)

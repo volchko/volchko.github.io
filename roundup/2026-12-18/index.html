@@ -493,7 +493,7 @@ document.addEventListener("click", async (e) => {
     const seek = () => { if (fresh || player.currentTime < s || player.currentTime >= e) player.currentTime = s; };
     if (player.readyState >= 1) seek(); else player.addEventListener("loadedmetadata", seek, {once: true});
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: b.dataset.title, artist: "the ai frontier"});
-    player.play();
+    player.play().then(() => mark(b, true), () => {});  // already playing fires no play event when another story is tapped
   });
 })();
 </script>
