@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="the ai frontier, Fri, Dec 18, 2026: 10 AI stories.">
+<link rel="manifest" href="/roundup/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="AI roundups">
+<meta property="og:title" content="the ai frontier · fri dec 18">
+<meta property="og:description" content="the ai frontier, Fri, Dec 18, 2026: 10 AI stories.">
+<link rel="apple-touch-icon" href="/roundup/icon.png"><link rel="icon" href="/roundup/icon.png">
+<title>the ai frontier · fri dec 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { --pad: 20px; margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* a story reached from the contents takes focus for screen readers, without the outline */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+/* One line of the roundup's own words, fading to gray */
+.list .q { grid-column: 2; font-size: 15px; line-height: 1.5; white-space: nowrap; overflow: hidden; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+.list .s { grid-column: 2; margin-top: 2px; }
+#contents { scroll-margin-top: 12px; }
+
+/* Each item in full; its running head stays pinned while it is read */
+.item { margin-top: 56px; scroll-margin-top: 0; }
+.run { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 48px;
+  margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); font-size: 14px; border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line); background: var(--bg); }
+.run .n { font-weight: 600; white-space: nowrap; }
+.run .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 16px/1.3 var(--serif); }
+.run a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.item > .meta { margin-top: 18px; }
+h2.title { font: 400 clamp(28px, 7.4vw, 38px)/1.12 var(--serif); letter-spacing: -0.022em; margin: 0 0 12px; text-wrap: balance; }
+h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 32px 0 12px; }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* Item page */
+.plain { margin: 18px 0 4px; border-radius: var(--r); background: #ffffff; border: 1px solid var(--line); }
+.plain summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px;
+  font: 500 17px/1.3 var(--font); cursor: pointer; list-style: none; }
+.plain summary::-webkit-details-marker { display: none; }
+.plain summary::after { content: "+"; font: 400 24px/1 var(--font); color: var(--accent); transition: transform var(--m-out); }
+.plain[open] summary::after { transform: rotate(45deg); }
+.plain p { margin: 0; padding: 0 18px 18px; font-size: 19px; line-height: 1.6; }
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h3 { font: 400 26px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+
+/* Podcast episodes that cover the roundup */
+.listen { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 14px 16px; min-height: 64px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); color: inherit; text-decoration: none;
+  transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+.listen + .listen { margin-top: 10px; }
+.listen:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.listen .play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); }
+.listen .play svg { width: 14px; height: 14px; fill: currentColor; margin-left: 2px; }
+.listen .body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.listen .k { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.listen .t { font: 400 21px/1.25 var(--serif); letter-spacing: -0.01em; }
+.listen .s { font-size: 14px; color: var(--muted); }
+.listen .arr { flex: none; color: var(--muted); }
+
+/* A story's part of the podcast: plays in place and fills as it plays */
+.clip { --p: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 16px; padding: 0 16px 0 6px;
+  border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); font: 500 15px/1 var(--font); cursor: pointer;
+  background: linear-gradient(to right, color-mix(in oklab, var(--accent) 14%, #ffffff) calc(var(--p) * 100%), #ffffff 0);
+  transition: border-color var(--m-out); }
+.clip:active { transform: scale(.98); transition-duration: var(--m-press); }
+.clip .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.clip .ic svg { width: 11px; height: 11px; fill: currentColor; }
+.clip .ic svg:first-child { margin-left: 2px; }
+.clip .ic .pause, .clip.on .ic svg:first-child { display: none; }
+.clip.on .ic .pause { display: block; }
+.clip .len { color: var(--muted); }
+
+/* Listener: the player stays pinned, the stories come in the hosts' order */
+.player { position: sticky; top: 0; z-index: 5; margin: 20px calc(var(--pad) * -1) 0; padding: 12px var(--pad);
+  background: var(--bg); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.player .row { display: flex; align-items: center; gap: 12px; }
+.player .pp { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.player .pp:active { transform: scale(.96); }
+.player .pp svg { width: 16px; height: 16px; fill: currentColor; }
+.player .pp svg:first-child { margin-left: 3px; }
+.player .pp .pause, .player.on .pp svg:first-child { display: none; }
+.player.on .pp .pause { display: block; }
+.player .now { flex: 1; min-width: 0; }
+.player .now .n { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .06em; }
+.player .now .t { font: 400 19px/1.3 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player input { width: 100%; margin: 12px 0 2px; accent-color: var(--accent); }
+.player .clock { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.stories { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.stories li { display: flex; align-items: center; border-bottom: 1px solid var(--line); transition: background var(--m-out); }
+.stories li.now { background: #ffffff; box-shadow: inset 3px 0 0 var(--accent); }
+.stories .jump { flex: 1; display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; min-height: 64px; padding: 14px 4px 14px 8px;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.stories .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.stories .t { font: 400 20px/1.3 var(--serif); letter-spacing: -0.01em; }
+.stories .at { grid-column: 2; font-size: 13px; color: var(--muted); }
+.stories li.now .at { color: var(--accent); font-weight: 600; }
+.stories .read { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px;
+  color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500; }
+
+/* Alerts box on the list */
+.alerts { display: flex; align-items: center; gap: 14px; margin: 0 0 8px; padding: 14px 16px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); }
+.alerts[hidden] { display: none; }
+.alerts p { flex: 1; margin: 0; font-size: 16px; line-height: 1.45; color: var(--soft); }
+.alerts button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent);
+  color: var(--accent-ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.alerts button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); }
+.alerts button[hidden] { display: none; }
+.alerts button:disabled { opacity: .6; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { --pad: 28px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .listen:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .listen:hover, .further a:hover .arr { transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><span>Podcast · Dec 18</span></nav>
+<main id="main">
+<p class="meta"><b>the ai frontier</b> · Fri, Dec 18, 2026 · 10 stories</p><h1>fri dec 18</h1><p class="lede">Two hosts talk through the stories, in an episode NotebookLM made from each story's primary source. Tap a story to jump to it.</p><div class="sources"><a class="ulink" href="https://open.spotify.com/episode/5gUyQpIYm4WabQWiHvzumS" target="_blank" rel="noopener">Spotify</a></div><div class="player"><div class="row"><button type="button" class="pp" aria-label="Play or pause"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></button><div class="now"><div class="n">10 stories</div><div class="t">Play from the start</div></div></div><input type="range" min="0" max="1220.4" step="1" value="0" aria-label="Position in the episode"><div class="clock"><span class="at">0:00</span><span class="total"></span></div></div><audio id="player" preload="metadata" src="https://feed.frontpage.day/ai-frontier/2026-12-18.m4a"></audio><h2 class="label">Stories</h2><ol class="stories"><li data-start="121" data-title="OpenAI&#x27;s GPT-Live-1.2 adds live video, two days after Google"><button type="button" class="jump"><span class="n">01</span><span class="t">OpenAI&#x27;s GPT-Live-1.2 adds live video, two days after Google</span><span class="at">2:01</span></button><a class="read" href="../../2026-12-18/#gpt-live-1-2">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="220.3" data-title="Claude&#x27;s quick write types what you say into almost any app"><button type="button" class="jump"><span class="n">02</span><span class="t">Claude&#x27;s quick write types what you say into almost any app</span><span class="at">3:40</span></button><a class="read" href="../../2026-12-18/#claude-quick-write">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="277.9" data-title="Physical Intelligence&#x27;s π1 robot model takes on much longer tasks"><button type="button" class="jump"><span class="n">03</span><span class="t">Physical Intelligence&#x27;s π1 robot model takes on much longer tasks</span><span class="at">4:37</span></button><a class="read" href="../../2026-12-18/#pi1-robot-model">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="407.9" data-title="Anthropic offers up to $100M to test 270 biology ideas from Claude"><button type="button" class="jump"><span class="n">04</span><span class="t">Anthropic offers up to $100M to test 270 biology ideas from Claude</span><span class="at">6:47</span></button><a class="read" href="../../2026-12-18/#anthropic-biology-discoveries">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="568.2" data-title="Photoshop and Lightroom get a switch to turn off generative AI"><button type="button" class="jump"><span class="n">05</span><span class="t">Photoshop and Lightroom get a switch to turn off generative AI</span><span class="at">9:28</span></button><a class="read" href="../../2026-12-18/#adobe-ai-off-switch">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="624.5" data-title="Meta&#x27;s Muse Video 2 tops two blind-vote video leaderboards"><button type="button" class="jump"><span class="n">06</span><span class="t">Meta&#x27;s Muse Video 2 tops two blind-vote video leaderboards</span><span class="at">10:24</span></button><a class="read" href="../../2026-12-18/#meta-muse-video-2">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="672.1" data-title="Google pays record $1B over turning Gemini on for kids by default"><button type="button" class="jump"><span class="n">07</span><span class="t">Google pays record $1B over turning Gemini on for kids by default</span><span class="at">11:12</span></button><a class="read" href="../../2026-12-18/#google-ftc-gemini-kids">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="812.8" data-title="Four states sue nine AI labs to pause high-risk AI until proven safe"><button type="button" class="jump"><span class="n">08</span><span class="t">Four states sue nine AI labs to pause high-risk AI until proven safe</span><span class="at">13:32</span></button><a class="read" href="../../2026-12-18/#states-sue-ai-labs">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="862.1" data-title="Anthropic says risk has risen because of its internal Model 7"><button type="button" class="jump"><span class="n">09</span><span class="t">Anthropic says risk has risen because of its internal Model 7</span><span class="at">14:22</span></button><a class="read" href="../../2026-12-18/#anthropic-model-7-risk">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li data-start="941.5" data-title="Lutnick plans a rule to make AI chips shut down inside China"><button type="button" class="jump"><span class="n">10</span><span class="t">Lutnick plans a rule to make AI chips shut down inside China</span><span class="at">15:41</span></button><a class="read" href="../../2026-12-18/#nvidia-chip-shutoff-rule">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ol><script>
+(() => {
+  const audio = document.getElementById("player"), box = document.querySelector(".player");
+  const rows = [...document.querySelectorAll(".stories li")], starts = rows.map((r) => +r.dataset.start);
+  const bar = box.querySelector("input"), at = box.querySelector(".at"), total = box.querySelector(".total");
+  const nowN = box.querySelector(".now .n"), nowT = box.querySelector(".now .t");
+  const clock = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const pad = (n) => String(n).padStart(2, "0");
+  let cur = null, dragging = false;
+  const show = () => {
+    const t = audio.currentTime;
+    let i = -1;
+    starts.forEach((s, k) => { if (t >= s - 0.5) i = k; });
+    if (i !== cur) {
+      cur = i;
+      rows.forEach((r, k) => r.classList.toggle("now", k === i));
+      nowN.textContent = i < 0 ? "Intro" : `${pad(i + 1)} / ${pad(rows.length)}`;
+      nowT.textContent = i < 0 ? "Before the first story" : rows[i].dataset.title;
+      if ("mediaSession" in navigator)
+        navigator.mediaSession.metadata = new MediaMetadata({title: i < 0 ? document.querySelector("h1").textContent : rows[i].dataset.title, artist: "the ai frontier"});
+    }
+    if (!dragging) bar.value = t;
+    at.textContent = clock(t);
+  };
+  const jump = (i) => {
+    const go = () => { audio.currentTime = starts[i]; show(); };
+    if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go, {once: true});
+    audio.play();
+  };
+  audio.addEventListener("loadedmetadata", () => { bar.max = audio.duration; total.textContent = clock(audio.duration); });
+  audio.addEventListener("timeupdate", show);
+  audio.addEventListener("play", () => { box.classList.add("on"); show(); });
+  audio.addEventListener("pause", () => box.classList.remove("on"));
+  box.querySelector(".pp").addEventListener("click", () => (audio.paused ? audio.play() : audio.pause()));
+  bar.addEventListener("input", () => { dragging = true; at.textContent = clock(bar.value); });
+  bar.addEventListener("change", () => { audio.currentTime = +bar.value; dragging = false; show(); });
+  rows.forEach((r, i) => r.querySelector(".jump").addEventListener("click", () => jump(i)));
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.setActionHandler("nexttrack", () => cur + 1 < rows.length && jump(cur + 1));
+    navigator.mediaSession.setActionHandler("previoustrack", () => jump(Math.max(0, cur)));
+  }
+})();
+</script>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b").catch(() => {});
+  const note = async (line) => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const old = await cache.match("/roundup/alert-log");
+    const text = ((old ? await old.text() : "") + new Date().toISOString().slice(11, 19) + " page " + line + "\n").slice(-1500);
+    await cache.put("/roundup/alert-log", new Response(text));
+  };
+  const go = (url, how) => { if (url && url !== location.href) note(how + " to " + new URL(url).pathname).finally(() => { location.href = url; }); };
+  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open, "message"));
+  const tapped = async () => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const hit = await cache.match("/roundup/alert-open");
+    if (!hit) return;
+    await cache.delete("/roundup/alert-open");
+    const { url, at } = await hit.json();
+    if (Date.now() - at < 120000) go(url, "cache");
+  };
+  // The tap can reach the service worker a moment after the app is back, so look a few times.
+  const watch = () => [0, 400, 1000, 2000, 4000].forEach((ms) => setTimeout(tapped, ms));
+  watch();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watch(); });
+}
+</script>
+</body>
+</html>
