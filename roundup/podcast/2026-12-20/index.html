@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="the ai frontier, Sun, Dec 20, 2026: 5 AI stories.">
+<link rel="manifest" href="/roundup/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="AI roundups">
+<meta property="og:title" content="the ai frontier · sun dec 20">
+<meta property="og:description" content="the ai frontier, Sun, Dec 20, 2026: 5 AI stories.">
+<link rel="apple-touch-icon" href="/roundup/icon.png"><link rel="icon" href="/roundup/icon.png">
+<title>the ai frontier · sun dec 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { --pad: 20px; margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* a story reached from the contents takes focus for screen readers, without the outline */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+/* One line of the roundup's own words, fading to gray */
+.list .q { grid-column: 2; font-size: 15px; line-height: 1.5; white-space: nowrap; overflow: hidden; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+.list .s { grid-column: 2; margin-top: 2px; }
+#contents { scroll-margin-top: 12px; }
+
+/* Each item in full; its running head stays pinned while it is read */
+.item { margin-top: 56px; scroll-margin-top: 0; }
+.run { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 48px;
+  margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); font-size: 14px; border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line); background: var(--bg); }
+.run .n { font-weight: 600; white-space: nowrap; }
+.run .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 16px/1.3 var(--serif); }
+.run a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.item > .meta { margin-top: 18px; }
+h2.title { font: 400 clamp(28px, 7.4vw, 38px)/1.12 var(--serif); letter-spacing: -0.022em; margin: 0 0 12px; text-wrap: balance; }
+h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 32px 0 12px; }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* Item page */
+.plain { margin: 18px 0 4px; border-radius: var(--r); background: #ffffff; border: 1px solid var(--line); }
+.plain summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px;
+  font: 500 17px/1.3 var(--font); cursor: pointer; list-style: none; }
+.plain summary::-webkit-details-marker { display: none; }
+.plain summary::after { content: "+"; font: 400 24px/1 var(--font); color: var(--accent); transition: transform var(--m-out); }
+.plain[open] summary::after { transform: rotate(45deg); }
+.plain p { margin: 0; padding: 0 18px 18px; font-size: 19px; line-height: 1.6; }
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h3 { font: 400 26px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+
+/* Podcast episodes that cover the roundup */
+.listen { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 14px 16px; min-height: 64px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); color: inherit; text-decoration: none;
+  transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+.listen + .listen { margin-top: 10px; }
+.listen:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.listen .play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); }
+.listen .play svg { width: 14px; height: 14px; fill: currentColor; margin-left: 2px; }
+.listen .body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.listen .k { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.listen .t { font: 400 21px/1.25 var(--serif); letter-spacing: -0.01em; }
+.listen .s { font-size: 14px; color: var(--muted); }
+.listen .arr { flex: none; color: var(--muted); }
+
+/* A story's part of the podcast: plays in place and fills as it plays */
+.clip { --p: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 16px; padding: 0 16px 0 6px;
+  border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); font: 500 15px/1 var(--font); cursor: pointer;
+  background: linear-gradient(to right, color-mix(in oklab, var(--accent) 14%, #ffffff) calc(var(--p) * 100%), #ffffff 0);
+  transition: border-color var(--m-out); }
+.clip:active { transform: scale(.98); transition-duration: var(--m-press); }
+.clip .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.clip .ic svg { width: 11px; height: 11px; fill: currentColor; }
+.clip .ic svg:first-child { margin-left: 2px; }
+.clip .ic .pause, .clip.on .ic svg:first-child { display: none; }
+.clip.on .ic .pause { display: block; }
+.clip .len { color: var(--muted); }
+
+/* Listener: the player stays pinned, the stories come in the hosts' order */
+.player { position: sticky; top: 0; z-index: 5; margin: 20px calc(var(--pad) * -1) 0; padding: 12px var(--pad);
+  background: var(--bg); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.player .row { display: flex; align-items: center; gap: 12px; }
+.player .pp { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.player .pp:active { transform: scale(.96); }
+.player .pp svg { width: 16px; height: 16px; fill: currentColor; }
+.player .pp svg:first-child { margin-left: 3px; }
+.player .pp .pause, .player.on .pp svg:first-child { display: none; }
+.player.on .pp .pause { display: block; }
+.player .now { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.player .now .n { display: block; font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .06em; }
+.player .now[data-go] .n::after { content: " · Go to story"; color: var(--accent); }
+.player .now .t { display: block; font: 400 19px/1.3 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player .seek { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.player input { flex: 1; min-width: 0; margin: 0; accent-color: var(--accent); }
+.player .nudge { flex: none; position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.player .nudge:active { transform: scale(.94); transition-duration: var(--m-press); }
+.player .nudge svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.player .nudge.fwd svg { transform: scaleX(-1); }
+.player .nudge span { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 2px; font: 600 10px/1 var(--font); }
+.player .clock { display: flex; justify-content: space-between; margin: 0 50px; font-size: 12px; color: var(--muted); }
+.stories { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.stories li { display: flex; align-items: center; border-bottom: 1px solid var(--line); transition: background var(--m-out); }
+.stories li.now { background: #ffffff; box-shadow: inset 3px 0 0 var(--accent); }
+.stories .jump { flex: 1; display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; min-height: 64px; padding: 14px 4px 14px 8px;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.stories .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.stories .t { font: 400 20px/1.3 var(--serif); letter-spacing: -0.01em; }
+.stories .at { grid-column: 2; font-size: 13px; color: var(--muted); }
+.stories li.now .at { color: var(--accent); font-weight: 600; }
+.stories .read { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px;
+  color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500; }
+/* Under the player each story is in full: the player names the story, so no running head */
+.player ~ .item { scroll-margin-top: calc(var(--ph, 150px) + 12px); padding-top: 18px; border-top: 1px solid var(--ink); }
+.player ~ .item .run { display: none; }
+.player ~ .item > .meta { margin-top: 0; }
+.from .on, .player.on ~ .item.now .from .go { display: none; }
+.player.on ~ .item.now .from .on { display: inline; }
+.player.on ~ .item.now .from .ic svg:first-child { display: none; }
+.player.on ~ .item.now .from .ic .pause { display: block; }
+.player ~ .item.now .from { border-color: var(--accent); }
+
+/* Alerts box on the list */
+.alerts { display: flex; align-items: center; gap: 14px; margin: 0 0 8px; padding: 14px 16px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); }
+.alerts[hidden] { display: none; }
+.alerts p { flex: 1; margin: 0; font-size: 16px; line-height: 1.45; color: var(--soft); }
+.alerts button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent);
+  color: var(--accent-ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.alerts button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); }
+.alerts button[hidden] { display: none; }
+.alerts button:disabled { opacity: .6; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { --pad: 28px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .listen:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .listen:hover, .further a:hover .arr { transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">AI roundups</a><span aria-hidden="true">/</span><span>Podcast · Dec 20</span></nav>
+<main id="main">
+<p class="meta"><b>the ai frontier</b> · Sun, Dec 20, 2026 · 5 stories</p><h1>sun dec 20</h1><p class="lede">Two hosts talk through the stories, in an episode NotebookLM made from each story's primary source. Play it and read along at your own pace: the stories follow in the order the hosts reach them. Tap a story to jump to it.</p><div class="sources"><a class="ulink" href="https://open.spotify.com/episode/5qHa13HdQbGBzW00JNOa7a" target="_blank" rel="noopener">Spotify</a></div><div class="player"><div class="row"><button type="button" class="pp" aria-label="Play or pause"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></button><button type="button" class="now"><span class="n">5 stories</span><span class="t">Play from the start</span></button></div><div class="seek"><button type="button" class="nudge" data-by="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-6.93 4M14.5 1.5L12 4l2.5 2.5"/></svg><span>15</span></button><input type="range" min="0" max="1231" step="1" value="0" aria-label="Position in the episode"><button type="button" class="nudge fwd" data-by="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-6.93 4M14.5 1.5L12 4l2.5 2.5"/></svg><span>15</span></button></div><div class="clock"><span class="at">0:00</span><span class="total"></span></div></div><audio id="player" preload="metadata" src="https://feed.frontpage.day/ai-frontier/2026-12-20.m4a"></audio><nav id="contents" aria-label="Stories"><h2 class="label">Stories</h2><ol class="stories"><li data-start="102.5" data-title="OpenAI posts an 896-page AI proof of the BSD rank conjecture" data-id="2026-51-openai-bsd-proof"><button type="button" class="jump"><span class="n">01</span><span class="t">OpenAI posts an 896-page AI proof of the BSD rank conjecture</span><span class="at">1:42</span></button><a class="read" href="#2026-51-openai-bsd-proof">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7L6 10.5 9.5 7"/></svg></a></li><li data-start="184.7" data-title="Anthropic will block LLM pretraining research in its next Opus" data-id="2026-51-claude-pretraining-block"><button type="button" class="jump"><span class="n">02</span><span class="t">Anthropic will block LLM pretraining research in its next Opus</span><span class="at">3:04</span></button><a class="read" href="#2026-51-claude-pretraining-block">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7L6 10.5 9.5 7"/></svg></a></li><li data-start="482.9" data-title="Maciej Cegłowski on the code/text divide over AI" data-id="2026-51-ceglowski-ai-split"><button type="button" class="jump"><span class="n">03</span><span class="t">Maciej Cegłowski on the code/text divide over AI</span><span class="at">8:02</span></button><a class="read" href="#2026-51-ceglowski-ai-split">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7L6 10.5 9.5 7"/></svg></a></li><li data-start="787.5" data-title="&#x27;Storm&#x27; director refused AI licenses, then AI copies went viral" data-id="2026-51-storm-video-ai-copies"><button type="button" class="jump"><span class="n">04</span><span class="t">&#x27;Storm&#x27; director refused AI licenses, then AI copies went viral</span><span class="at">13:07</span></button><a class="read" href="#2026-51-storm-video-ai-copies">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7L6 10.5 9.5 7"/></svg></a></li><li data-start="1066" data-title="Schools that bought AI tools for teachers saw test scores rise" data-id="2026-51-teacher-ai-study"><button type="button" class="jump"><span class="n">05</span><span class="t">Schools that bought AI tools for teachers saw test scores rise</span><span class="at">17:46</span></button><a class="read" href="#2026-51-teacher-ai-study">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7L6 10.5 9.5 7"/></svg></a></li></ol></nav><article id="2026-51-openai-bsd-proof" class="item" aria-labelledby="2026-51-openai-bsd-proof-t" data-title="OpenAI posts an 896-page AI proof of the BSD rank conjecture · Dec 19"><div class="run"><span class="n">01 / 05</span><span class="t">OpenAI posts an 896-page AI proof of the BSD rank conjecture</span><a href="#contents">Contents</a></div><p class="meta">Sat, Dec 19, 2026 · 4 min read</p><h2 class="title" id="2026-51-openai-bsd-proof-t">OpenAI posts an 896-page AI proof of the BSD rank conjecture</h2><p class="lede">On December 19, OpenAI added an 896-page paper to its public math repository, credited to an unreleased internal model, that claims the rank part of the Birch and Swinnerton-Dyer conjecture for every elliptic curve over the rational numbers. Sam Altman linked it that evening; by December 20 no outside expert had publicly confirmed it.</p><button type="button" class="clip from" data-start="102.5"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></span><span class="go">Play from 1:42</span><span class="on">Playing now</span></button><div class="verdict" style="--vc:var(--claim)"><span class="v claim">Claim</span><p>Aakash reports OpenAI&#x27;s unreviewed claim accurately, caveats included, and the 896 pages and the unrun Lean check are in OpenAI&#x27;s own files, but one background line is wrong: a 1986 Gross-Zagier result already covers a curve of rank 3.</p></div><div class="sources"><a class="ulink" href="https://github.com/openai/math/blob/main/history.md#december-19-2026" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2134484434296668476" target="_blank" rel="noopener">Aakash Gupta</a></div><details class="plain"><summary>Explain it simply</summary><p>Some equations have endless fraction answers, but all of them can be built from a few starting answers, and the number of starting answers you need is called the rank. Around 1960, two mathematicians, Birch and Swinnerton-Dyer, guessed you can find that number a totally different way: count the equation&#x27;s answers in clock arithmetic, build a special function from the counts, and see how many times it touches zero at one spot. OpenAI says its computer program proved that guess is true for every one of these equations. The proof is 896 pages long, and OpenAI says a computer checker accepts its main result. Mathematicians have not finished checking it yet.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 19, OpenAI added four manuscripts to its <a href="https://github.com/openai/math/blob/main/history.md#december-19-2026">public math repository</a>. The lead paper, <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q</a>, runs 896 pages and opens: "We prove that for every elliptic curve E/Q the rank of E(Q) equals the order of vanishing of L(E,s) at 1." The repository says its papers come from "an unnamed internal OpenAI model." Sam Altman <a href="https://x.com/sama/status/2134459705598894566">linked it</a> that evening through alphaXiv. It is not on arXiv and has no peer review.</p>
+<h3>How it works</h3>
+<p>An elliptic curve is an equation like y² = x³ - 2x. All of its fraction solutions can be built from a few starting ones, and the number of independent starting points is the rank. Around 1960, Birch and Swinnerton-Dyer counted solutions modulo many primes on Cambridge's EDSAC-2 computer and guessed that the rank equals how many times a function built from those counts, L(E,s), hits zero at s = 1. The <a href="https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf">official Clay statement</a>, written by Andrew Wiles, asks for exactly this. A refined version, in a remark, also predicts the first nonzero coefficient from pieces including Sha and the regulator. The paper says: "We do not determine" it in general.</p>
+<p>OpenAI's <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">Lean guide</a> says a machine-checked proof covers the rank equality. The <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BSD.lean">target statement</a> is adapted from Google DeepMind's Formal Conjectures library, and a tool called Comparator checks that the proof matches it.</p>
+<h3>Fact vs hype</h3>
+<p>Aakash's numbers against the sources:</p>
+<ul>
+<li>896 pages and an unreleased internal model: confirmed.</li>
+<li>Rank 0 and 1 settled by Gross and Zagier (1986) and Kolyvagin (1989): confirmed, and for every curve once modularity was fully proven in 2001.</li>
+<li>"For rank 2 or higher, nobody had proven it for even one curve": wrong. A <a href="https://arxiv.org/pdf/1706.01781">1986 Gross-Zagier result</a> covers a specific curve of rank 3. No general result existed.</li>
+<li>Leading coefficient still open: confirmed in OpenAI's own notes.</li>
+<li>Lean files not run: confirmed. The <a href="https://github.com/openai/math/pull/10">pull request</a> that added 23,624 files ends: "I did not run Lean or Comparator locally." That is one employee's note, not proof OpenAI never ran them.</li>
+<li>Navier-Stokes on <a href="https://openai.com/index/navier-stokes-solution/">September 8</a> and Levent Alpöge's Riemann proof with Claude on <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">November 20</a>: confirmed. That is 102 days to December 19, or 103 by Altman's UTC timestamp. OpenAI also claimed the Riemann hypothesis itself on December 12.</li>
+<li>Clay's rules: publication in a qualifying outlet, two years, then general acceptance. <a href="https://www.claymath.org/millennium-problems/rules/">Confirmed</a>.</li>
+<li>Birch, born September 25, 1931, is 95.</li>
+<li>Crypto is safe: fair. Bitcoin's curve lives in clock arithmetic; this paper is about fraction solutions.</li>
+</ul>
+<p>Outside checking is thin. The Lean community certified Alpöge's Riemann proof within a day; for BSD I found no such statement by December 20, no named mathematician's reaction in a major outlet, and only blog reports of independent Lean builds, one citing MIT's Andrew Sutherland, which I could not confirm at the source. OpenAI withdrew three papers over a sign error in October.</p>
+<h3>Why it matters</h3>
+<p>If it holds, a machine has settled the main part of a $1 million Millennium Prize problem that stood for over 60 years. It also shows the bottleneck moving from finding proofs to checking them: 896 pages and about 23,600 Lean files now wait on a small pool of experts.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf" target="_blank" rel="noopener"><span>The 896-page paper (PDF)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://github.com/openai/math/pull/10" target="_blank" rel="noopener"><span>OpenAI&#x27;s pull request adding the papers and Lean files</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://github.com/openai/math/blob/main/lean/docs/386.md" target="_blank" rel="noopener"><span>OpenAI&#x27;s guide to what the Lean proof covers</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="2026-51-claude-pretraining-block" class="item" aria-labelledby="2026-51-claude-pretraining-block-t" data-title="Anthropic will block LLM pretraining research in its next Opus · Dec 18"><div class="run"><span class="n">02 / 05</span><span class="t">Anthropic will block LLM pretraining research in its next Opus</span><a href="#contents">Contents</a></div><p class="meta">Fri, Dec 18, 2026 · 4 min read</p><h2 class="title" id="2026-51-claude-pretraining-block-t">Anthropic will block LLM pretraining research in its next Opus</h2><p class="lede">On December 18, Anthropic co-founder Sam McCandlish announced that starting with its next Opus model, Claude will visibly block work on LLM pretraining and hand it to an older Claude, and that since Fable 5.2 public models have been trained to improve more slowly at LLM research. Anthropic&#x27;s own research models have no such limits.</p><button type="button" class="clip from" data-start="184.7"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></span><span class="go">Play from 3:04</span><span class="on">Playing now</span></button><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Anthropic&#x27;s own post backs the block, the fallback, the uncapped internal models and the six to 12 month lead, and every number Aakash cites checks out except the 486 repos, an unsourced early count that has since grown; tying the block to fake accounts and reading Nvidia&#x27;s clip as a jab at Anthropic are his interpretations.</p></div><div class="sources"><a class="ulink" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2134529732272332857" target="_blank" rel="noopener">Aakash Gupta</a><a class="ulink" href="https://x.com/aakashgupta/status/2134641217426313667" target="_blank" rel="noopener">Aakash Gupta</a></div><details class="plain"><summary>Explain it simply</summary><p>Building a big AI model takes huge numbers of computer chips. A clever new recipe, called a compute multiplier, can get the same result from fewer chips: three tricks that each halve the chips needed cut it to one eighth. Chips are made in only a few factories, so countries can control who buys them, but a recipe is just an idea that spreads once it is shared. Anthropic says AI is getting good at finding these recipes, so its next Opus will block help with the first stage of building a model and hand that work to an older Claude. Critics point out that Anthropic&#x27;s own private models have no such limit.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 18, Anthropic co-founder Sam McCandlish <a href="https://x.com/Sam_McCandlish/status/2134118897267728668">announced on X</a> and in a <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">blog post</a> that, starting with its next Opus model, Claude will block work on LLM pretraining, the first stage of building a model: "pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes." The blocks are visible. In Anthropic's apps, blocked work falls back to an earlier Claude automatically; API developers can opt in to that.</p>
+<p>He also said that since Fable 5.2 in November, public models have been trained to improve more slowly at LLM research, to keep them from going "substantially beyond" Opus 5.5. Anthropic's own research models have none of these limits. This follows June, when Anthropic briefly limited Fable 5 on this work without telling users, then switched to visible fallbacks.</p>
+<h3>How it works</h3>
+<p>The case rests on compute multipliers: algorithm tricks that get a stronger model from the same chips. Anthropic's example: three tricks that each halve the chips needed cut the total to one eighth. Chips come from a few specialized factories, so export controls can limit them; ideas spread through papers, leaks and job changes. Anthropic says a multiplier that took people over a year to find might now take a model hours.</p>
+<p>On the API, a block arrives as a normal response with <code>stop_reason: "refusal"</code>. The <a href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback">refusals docs</a> already list a <code>frontier_llm</code> category, billed even when refused before any output, and fallback is opt-in through a beta <code>fallbacks</code> setting.</p>
+<p>Anthropic also says it is delaying its next major pretraining run by at least six weeks and testing a 14-day wait before using new models on capabilities research.</p>
+<h3>Fact vs hype</h3>
+<p>Aakash Gupta's numbers mostly hold. Anthropic's <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">February 23 report</a> names DeepSeek, Moonshot and MiniMax: about 24,000 fraudulent accounts, over 16 million exchanges, and one proxy network running more than 20,000 accounts. DeepSeek was the smallest, at about 150,000 exchanges. The report names educational and startup accounts as the routes most abused. The "six to 12 months" lead over China is in Anthropic's post, and Nvidia did commit <a href="https://blogs.nvidia.com/blog/microsoft-nvidia-anthropic-announce-partnership/">up to $10 billion</a> in November 2025. Nvidia's <a href="https://developer.nvidia.com/topics/ai/nemotron">own page</a> lists over 12 trillion open pretraining tokens, more than the 10 trillion he cites.</p>
+<p>Tejas Kumar's <a href="https://tej.as/blog/who-controls-ai">tally</a> is real: he hand-sorted 374 comments from X, Hacker News and Reddit and found 291 against, 8 for and 75 neither. It samples vocal commenters; it is not a poll. The 486 repos figure traces to an unnamed count for Saturday night and could not be checked, but a GitHub code search on December 20 found the <a href="https://github.com/the-shop/mitnc">MITNC license</a> in more than 860 repositories.</p>
+<p>Two points are interpretation. Anthropic gives three reasons (dangerous models spreading, progress outrunning human control, China catching up), not only fake accounts. Nvidia's <a href="https://x.com/NVIDIAAI/status/2134458337437864235">clip</a> never names Anthropic: Jensen Huang says AI should reach "every researcher, every student" and calls open source "fundamentally necessary."</p>
+<h3>Why it matters</h3>
+<p>A leading AI lab is deliberately stopping its public model from helping with one area of AI research while its own internal models keep full ability. That sets up an argument over who gets to use AI to build AI: Anthropic cites safety and China, while Nvidia and most developers who commented push for open research.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener"><span>Anthropic: Expanding our safeguards on AI research</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks" target="_blank" rel="noopener"><span>Anthropic&#x27;s February report on distillation attacks</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback" target="_blank" rel="noopener"><span>Claude API docs: refusals and fallback</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="2026-51-ceglowski-ai-split" class="item" aria-labelledby="2026-51-ceglowski-ai-split-t" data-title="Maciej Cegłowski on the code/text divide over AI · Dec 16"><div class="run"><span class="n">03 / 05</span><span class="t">Maciej Cegłowski on the code/text divide over AI</span><a href="#contents">Contents</a></div><p class="meta">Wed, Dec 16, 2026 · 4 min read</p><h2 class="title" id="2026-51-ceglowski-ai-split-t">Maciej Cegłowski on the code/text divide over AI</h2><p class="lede">In a December 16 essay on a Cornell AI summit he attended in May, Pinboard founder Maciej Cegłowski wrote that people who used AI for coding or data work were convinced it is transformative, while humanities and social science participants dismissed it, and the two sides could barely argue. Simon Willison quoted the passage on December 19.</p><button type="button" class="clip from" data-start="482.9"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></span><span class="go">Play from 8:02</span><span class="on">Playing now</span></button><div class="verdict" style="--vc:var(--claim)"><span class="v claim">Claim</span><p>Simon quotes Maciej word for word, but the divide is one attendee&#x27;s impression of a single academic summit, from someone firmly on the coding side, not a measured finding.</p></div><div class="sources"><a class="ulink" href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/" target="_blank" rel="noopener">Simon Willison</a></div><details class="plain"><summary>Explain it simply</summary><p>Some people use AI to write computer code. Code either runs or it doesn&#x27;t, so they can quickly see the AI do real jobs that work. Other people mostly meet AI through essays students had it write, which shows its weakest side. Maciej Cegłowski noticed that these two groups at a meeting about AI came away with opposite opinions and could hardly talk to each other. That is his impression from one event, not a measured study.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 16 Maciej Cegłowski, the programmer behind Pinboard and the Idle Words blog, published <a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm">Notes From Atop the AI Summit</a>. It covers the <a href="https://www.communitycenteredai.org/">Community-Centered AI Thought Summit</a> at Cornell University, May 18 to 20, 2026, where he sat on a panel. The summit's own page names AI's "core problems" as its carbon footprint, displacement of local expertise and violations of community consent. <a href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/">Simon Willison quoted</a> the code/text passage on December 19.</p>
+<p>The essay has two parts. First his opening remarks: AI has ended writing as "proof of effort" and photos and video as "proof of reality", so we may drift toward a world where you trust a text because someone you know vouches for it. Then a list of observations from the event, with the code/text divide first.</p>
+<h3>How it works</h3>
+<p>His core observation: people who had used AI to write code or work with data were "completely persuaded" it is transformative. Participants in the humanities and social sciences tended to dismiss it as "an overhyped engine for turning mass copyright violations into bad student writing." Arguing across that line, he wrote, made you sound "condescending or like a cult member."</p>
+<p>He gives reasons for the gap. Many participants met AI mostly by grading AI-written student work. Those who had tried it mostly used free tiers and missed how fast it is improving. A "surprising number" were proud never to have used it, which he likened to oceanographers proud they can't swim.</p>
+<p>One plain way to read the divide: code gives fast feedback. It runs or it fails, and tests pass or don't, so a coder watches the tool do real work and can check it. Someone who sees only AI prose, especially student essays written to skip the effort, sees its weakest use.</p>
+<p>His other conclusions: the organizers ruled AGI out of scope, which he thinks let skeptics treat AI like crypto. People struggled with the idea that AI could be "a world-changing technology <em>and</em> a bubble at the same time." And the best session was local and state officials describing being swamped by AI-written petitions, letters, environmental impact statements and lawsuits.</p>
+<h3>Fact vs hype</h3>
+<p>Simon quotes Maciej accurately. But this is one attendee's impression of one academic gathering, not a survey; nobody counted who believed what. Maciej is also on one side of the divide. In his own remarks he called programming "already dead" and said models will be "more competent at writing code than any human being." He calls his account of the other side harsh himself.</p>
+<p>Treat it as a sharp, well-placed observation, not a finding.</p>
+<h3>Why it matters</h3>
+<p>Much of the public argument over whether AI is transformative or hype may come down to what kind of use people have had. Those who have had it do checkable work, like code, see something different from those who mostly meet AI-written text.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.communitycenteredai.org/" target="_blank" rel="noopener"><span>Community-Centered AI Thought Summit (Cornell, May 2026)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/" target="_blank" rel="noopener"><span>Simon Willison: Quoting Maciej Cegłowski</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="2026-51-storm-video-ai-copies" class="item" aria-labelledby="2026-51-storm-video-ai-copies-t" data-title="&#x27;Storm&#x27; director refused AI licenses, then AI copies went viral · Oct 20"><div class="run"><span class="n">04 / 05</span><span class="t">&#x27;Storm&#x27; director refused AI licenses, then AI copies went viral</span><a href="#contents">Contents</a></div><p class="meta">Tue, Oct 20, 2026 · 4 min read</p><h2 class="title" id="2026-51-storm-video-ai-copies-t">&#x27;Storm&#x27; director refused AI licenses, then AI copies went viral</h2><p class="lede">In an October 20 Vulture interview, director Romain Gavras said viral AI copies of his &quot;Storm&quot; video for GENER8ION and Yung Lean, many made with Higgsfield&#x27;s Genjutsu tool, made him want to quit filmmaking, after he had turned down AI companies that asked to license it. Aakash Gupta retold the story on December 20.</p><button type="button" class="clip from" data-start="787.5"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></span><span class="go">Play from 13:07</span><span class="on">Playing now</span></button><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Vulture&#x27;s interview and public records back the story and every number, though two details are Aakash&#x27;s framing: Vulture says Iconoclast covered only some costs, with Gavras paying in too, and never says he ruled out suing.</p></div><div class="sources"><a class="ulink" href="https://www.vulture.com/article/romain-gavras-yung-lean-storm-ai-copies.html" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2134580818719003062" target="_blank" rel="noopener">Aakash Gupta</a></div><details class="plain"><summary>Explain it simply</summary><p>A tool called Genjutsu watches a short video and keeps exactly how everyone moves and how the camera swoops, then repaints the people with whatever pictures you give it, like dogs. The real &quot;Storm&quot; video took a real school, 66 boys and days of practice; a copy takes a 30-second clip and a few photos. The director said no when AI companies asked to pay to use his video, but that did not stop people copying it. A copyright lawyer says the law usually blames the person who makes a copy, not the company that made the tool. With thousands of people making copies, the lawyer says suing over most of them is close to impossible.</p></details><div class="prose"><h3>What happened</h3>
+<p>"Storm," Romain Gavras's seven-and-a-half-minute video for GENER8ION (his project with producer Surkin), starring the Swedish rapper Yung Lean, came out on <a href="https://www.youtube.com/watch?v=x6_mbnsh6VU">YouTube</a> on April 24. Its climax is 66 schoolboys dancing Damien Jalet's choreography, shot in one unbroken take on 16mm film. In September, social media filled with AI copies of that half-minute, with the boys swapped for dogs, babies, Kim Jong-un and worse.</p>
+<p>Gavras told <a href="https://www.vulture.com/article/romain-gavras-yung-lean-storm-ai-copies.html">Vulture</a> on October 20 that his daughter sent him the first one: "Look, this dog is doing it." It stopped being funny. "A trend like this can make even good work look lame. Part of me wanted to quit filmmaking, move back to Greece, and become an olive farmer." A few AI companies had asked to license "Storm," and he turned them down: "There's an economic model coming that we didn't want to be a part of."</p>
+<h3>How it works</h3>
+<p>Many copies came from Genjutsu, which Higgsfield <a href="https://higgsfield.ai/blog/higgsfield-genjutsu">launched on August 31</a>. You upload a clip of 4 to 30 seconds plus up to 30 reference images. It keeps the motion, timing and camera moves and swaps the people, costumes or scenery. Vulture says earlier apps could swap a body or two; Genjutsu replaced all 67 people in "Storm." A 15-second clip costs roughly $2 to $15 depending on resolution, per Higgsfield's price table; Vulture put an HD clip at about $7.</p>
+<p>The legal snag: copyright lawyer Aaron Moss told Vulture the choreography is very likely protected, but the law usually blames whoever presses the button, the way a photocopier user is liable and the machine's maker is not. A company can be on the hook if it actively encouraged the copying, for example by using the dance in its marketing. Otherwise the targets are thousands of anonymous users in dozens of countries. "The practical ability to sue over most of these copies is close to zero," Moss said.</p>
+<h3>Fact vs hype</h3>
+<p>Aakash's numbers hold up:</p>
+<ul>
+<li>40M+ views: YouTube showed about 50.6 million on December 20.</li>
+<li>Shot at Collège Cardinal Mercier in Belgium, choreography drawn from schoolboy chanting and locker-room behavior, five UK Music Video Awards, a Grammy nomination for Best Music Video: per the video's <a href="https://en.wikipedia.org/wiki/Storm_(music_video)">Wikipedia page</a> and the outlets it cites.</li>
+<li>Four VMA nominations, with Video of the Year going to Taylor Swift's "The Fate of Ophelia": <a href="https://www.officialcharts.com/chart-news/mtv-vmas-2026-winners-sienna-spiro-madonna-taylor-swift/">confirmed</a>. "Storm" won none.</li>
+<li>Higgsfield at $5.4 billion: a $400 million round announced <a href="https://siliconangle.com/2026/08/17/higgsfield-raises-400m-at-5-4-billion-valuation/">August 17</a>.</li>
+</ul>
+<p>Two details are his own framing. He says Iconoclast paid for the location, the boys, the choreographer and two cinematographers; Vulture says Iconoclast covered "some of the costs" while Gavras worked for free and put in his own money. And Vulture never says Gavras ruled out suing: he called that "a question for his lawyers." Vulture also doesn't say when the license offers came. I found no lawsuit or new statement since October.</p>
+<h3>Why it matters</h3>
+<p>Copying a whole choreographed crowd scene now takes a 30-second clip, a few photos and a few dollars, so famous work becomes free demo material for AI video apps. Copyright law mostly blames the person making each copy, which leaves artists facing thousands of anonymous users instead of one company.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.youtube.com/watch?v=x6_mbnsh6VU" target="_blank" rel="noopener"><span>▶ Watch: GENER8ION - STORM starring Yung Lean</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://higgsfield.ai/blog/higgsfield-genjutsu" target="_blank" rel="noopener"><span>Higgsfield: Genjutsu announcement and pricing</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://en.wikipedia.org/wiki/Storm_(music_video)" target="_blank" rel="noopener"><span>Storm (music video), Wikipedia</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://siliconangle.com/2026/08/17/higgsfield-raises-400m-at-5-4-billion-valuation/" target="_blank" rel="noopener"><span>SiliconANGLE: Higgsfield raises $400M at $5.4B</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="2026-51-teacher-ai-study" class="item" aria-labelledby="2026-51-teacher-ai-study-t" data-title="Schools that bought AI tools for teachers saw test scores rise · Dec 14"><div class="run"><span class="n">05 / 05</span><span class="t">Schools that bought AI tools for teachers saw test scores rise</span><a href="#contents">Contents</a></div><p class="meta">Mon, Dec 14, 2026 · 4 min read</p><h2 class="title" id="2026-51-teacher-ai-study-t">Schools that bought AI tools for teachers saw test scores rise</h2><p class="lede">An NBER working paper released December 14 finds that U.S. districts that bought AI platforms for teachers, such as MagicSchool, Diffit, Brisk and SchoolAI, saw grade 3 to 8 math and English scores rise 0.066 standard deviations within two years, and 0.136 in middle schools. The licenses cost a median of about $3.80 per pupil a year.</p><button type="button" class="clip from" data-start="1066"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></span><span class="go">Play from 17:46</span><span class="on">Playing now</span></button><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Tyler quotes the paper&#x27;s abstract word for word and its numbers check out, but they are in school-average units (about 0.03 per student for the headline), come from districts that chose to adopt, and the paper is not yet peer-reviewed.</p></div><div class="sources"><a class="ulink" href="https://www.nber.org/papers/w36146" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://marginalrevolution.com/marginalrevolution/2026/12/the-effects-of-teacher-facing-generative-ai.html" target="_blank" rel="noopener">Marginal Revolution</a></div><details class="plain"><summary>Explain it simply</summary><p>Some school districts bought AI tools that help teachers make lessons and worksheets, and the students never touch the AI. Researchers compared how test scores changed in those schools with how they changed in similar schools that did not buy the tools. Two years later, middle schools had pulled ahead by roughly a seventh to a quarter of what a typical middle schooler learns in a year. The tools cost under four dollars a student a year. The districts chose to buy them, so the researchers cannot be fully sure the tools caused the whole gain.</p></details><div class="prose"><h3>What happened</h3>
+<p>Four economists, Christopher Campos and Ryan Lee of Chicago Booth, Eric Chyn of UT Austin and John Singleton of Rochester, released <a href="https://www.nber.org/papers/w36146">NBER working paper 36146</a> on December 14. It asks whether school districts that buy AI platforms for their teachers see student test scores rise. Tyler Cowen <a href="https://marginalrevolution.com/marginalrevolution/2026/12/the-effects-of-teacher-facing-generative-ai.html">quoted its abstract</a> on December 20, word for word.</p>
+<p>The headline: two years after a district adopts, scores in grades 3 to 8 are 0.066 standard deviations higher than at comparable schools that did not, in both math and English. In middle schools the gain reaches 0.136.</p>
+<h3>How it works</h3>
+<p>The authors found purchases in public procurement records (the GovSpend database) and checked them against school board records and news reports. They found district-wide deals with four platforms: MagicSchool, Diffit, Brisk and SchoolAI. These help teachers write lesson plans, worksheets and quizzes, and rework material for a particular student's level. Students don't use them. The median license cost about $3.80 per pupil a year.</p>
+<p>The study compares 353 adopting districts with 4,723 others across 36 states. Its "staggered difference-in-differences" design asks how each school's scores changed after adoption, against how scores changed at non-adopting schools in the same state over the same years.</p>
+<p>To see what changed in class, the authors surveyed principals and used data from one platform they keep anonymous. Teacher activity there rose about 150 percent in the quarter of purchase, and 72 percent of active teachers used it to adapt materials for different students. Principals in both groups reported time savings, with little difference between them; the difference was in how teachers taught. Adopting districts were about a quarter more likely to offer AI training, and schools reporting stronger training tended to gain more.</p>
+<h3>Fact vs hype</h3>
+<p>The post's numbers match the paper. Some things shrink them:</p>
+<ul>
+<li>The units are school averages, which vary less than individual students, so a gap looks bigger. The paper converts the middle school effect to 0.061 standard deviations per student; the same conversion puts the headline near 0.03. By <a href="https://mdrc.org/sites/default/files/full_473.pdf">national test norms</a>, a middle schooler grows about 0.23 to 0.41 standard deviations a year, so 0.061 is roughly a seventh to a quarter of a year's progress.</li>
+<li>The paper notes that's about what giving middle school math teachers ready-made lessons achieved in an earlier study, before AI.</li>
+<li>Adoption wasn't random. Adopters were larger, more suburban and higher scoring. Scores trended alike before adoption, but something else changing at the same time can't be ruled out. When the authors shuffled which districts adopted, 500 times, 7 percent of the fake results were as large.</li>
+<li>The two-year figure rests only on the earliest adopters, and the English gain alone just misses the usual significance bar.</li>
+<li>It is a working paper, not yet peer-reviewed, and the principal survey had about a 15 percent response rate.</li>
+</ul>
+<p>Tyler's line about phones is his own comparison; the paper doesn't measure phones.</p>
+<h3>Why it matters</h3>
+<p>As schools restrict student AI, this is what its authors call the first national evidence that AI aimed at teachers can raise test scores, at a few dollars a student. The effects are modest and the study is observational, but it separates AI that helps professionals from AI that does the learner's work.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.nber.org/system/files/working_papers/w36146/w36146.pdf" target="_blank" rel="noopener"><span>The full paper (NBER PDF)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://mdrc.org/sites/default/files/full_473.pdf" target="_blank" rel="noopener"><span>MDRC: effect-size benchmarks from national test norms</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><script>
+(() => {
+  const audio = document.getElementById("player"), box = document.querySelector(".player");
+  const rows = [...document.querySelectorAll(".stories li")], starts = rows.map((r) => +r.dataset.start);
+  const arts = rows.map((r) => document.getElementById(r.dataset.id));  // each row's story in full, or null when it has no write-up
+  const nowBox = box.querySelector(".now");
+  const bar = box.querySelector("input"), at = box.querySelector(".at"), total = box.querySelector(".total");
+  const nowN = box.querySelector(".now .n"), nowT = box.querySelector(".now .t");
+  const clock = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const pad = (n) => String(n).padStart(2, "0");
+  let cur = null, dragging = false;
+  const show = () => {
+    const t = audio.currentTime;
+    let i = -1;
+    starts.forEach((s, k) => { if (t >= s - 0.5) i = k; });
+    if (i !== cur) {
+      cur = i;
+      rows.forEach((r, k) => r.classList.toggle("now", i >= 0 && starts[k] === starts[i]));  // stories covered together share a start
+      arts.forEach((a, k) => a && a.classList.toggle("now", i >= 0 && starts[k] === starts[i]));
+      nowBox.toggleAttribute("data-go", i >= 0 && !!arts[i]);
+      nowN.textContent = i < 0 ? "Intro" : `${pad(i + 1)} / ${pad(rows.length)}`;
+      nowT.textContent = i < 0 ? "Before the first story" : rows[i].dataset.title;
+      if ("mediaSession" in navigator)
+        navigator.mediaSession.metadata = new MediaMetadata({title: i < 0 ? document.querySelector("h1").textContent : rows[i].dataset.title, artist: "the ai frontier"});
+    }
+    if (!dragging) bar.value = t;
+    at.textContent = clock(t);
+  };
+  const seek = (t) => {
+    const go = () => { audio.currentTime = t; show(); };
+    if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go, {once: true});
+    audio.play();
+  };
+  const jump = (i) => seek(starts[i]);
+  const fit = () => document.documentElement.style.setProperty("--ph", `${box.offsetHeight}px`);  // stories land below the pinned player
+  fit();
+  addEventListener("resize", fit);
+  audio.addEventListener("loadedmetadata", () => { bar.max = audio.duration; total.textContent = clock(audio.duration); });
+  audio.addEventListener("timeupdate", show);
+  audio.addEventListener("play", () => { box.classList.add("on"); show(); });
+  audio.addEventListener("pause", () => box.classList.remove("on"));
+  box.querySelector(".pp").addEventListener("click", () => (audio.paused ? audio.play() : audio.pause()));
+  bar.addEventListener("input", () => { dragging = true; at.textContent = clock(bar.value); });
+  box.querySelectorAll(".nudge").forEach((b) => b.addEventListener("click", () => {
+    if (audio.readyState < 1) return;
+    audio.currentTime = Math.min(Math.max(0, audio.currentTime + +b.dataset.by), audio.duration);
+    show();
+  }));
+  bar.addEventListener("change", () => { audio.currentTime = +bar.value; dragging = false; show(); });
+  rows.forEach((r, i) => r.querySelector(".jump").addEventListener("click", () => jump(i)));
+  arts.forEach((a, i) => a && a.querySelector(".from").addEventListener("click", () =>
+    a.classList.contains("now") && !audio.paused ? audio.pause() : jump(i)));
+  nowBox.addEventListener("click", () => {  // goes to the story playing only when asked: the page is read at its own pace
+    const a = cur !== null && cur >= 0 && arts[cur];
+    if (a) a.scrollIntoView({behavior: "smooth"}); else if (audio.paused) audio.play();
+  });
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.setActionHandler("nexttrack", () => (cur ?? -1) + 1 < rows.length && jump((cur ?? -1) + 1));
+    navigator.mediaSession.setActionHandler("previoustrack", () => jump(Math.max(0, cur)));
+  }
+})();
+</script>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b").catch(() => {});
+  const note = async (line) => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const old = await cache.match("/roundup/alert-log");
+    const text = ((old ? await old.text() : "") + new Date().toISOString().slice(11, 19) + " page " + line + "\n").slice(-1500);
+    await cache.put("/roundup/alert-log", new Response(text));
+  };
+  const go = (url, how) => { if (url && url !== location.href) note(how + " to " + new URL(url).pathname).finally(() => { location.href = url; }); };
+  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open, "message"));
+  const tapped = async () => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const hit = await cache.match("/roundup/alert-open");
+    if (!hit) return;
+    await cache.delete("/roundup/alert-open");
+    const { url, at } = await hit.json();
+    if (Date.now() - at < 120000) go(url, "cache");
+  };
+  // The tap can reach the service worker a moment after the app is back, so look a few times.
+  const watch = () => [0, 400, 1000, 2000, 4000].forEach((ms) => setTimeout(tapped, ms));
+  watch();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watch(); });
+}
+</script>
+</body>
+</html>
