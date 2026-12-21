@@ -459,7 +459,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
   const follow = subs.querySelector(".follow"), fold = subs.querySelector(".fold");
   const words = [...body.querySelectorAll(".w")], times = words.map((w) => +w.dataset.t);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = -1, at = null, following = true, raf = 0;
+  let cur = -1, at = null, following = true, raf = 0, glided = 0;  // glided: where tick last left the panel
   const room = () => { document.body.style.paddingBottom = `${subs.offsetHeight + 24}px`; };  // the page ends above the panel
   room();
   addEventListener("resize", room);
@@ -493,14 +493,18 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
       gap = Math.max(0, words[cur].offsetTop - lead) - body.scrollTop;
       // a little each frame, no jumps; at least a pixel, since the browser rounds scrollTop
       if (Math.abs(gap) > 1) body.scrollTop += still ? gap : Math.sign(gap) * Math.min(Math.abs(gap), Math.max(1, Math.abs(gap) * 0.12));
+      glided = body.scrollTop;
     }
     raf = !audio.paused || Math.abs(gap) > 1 ? requestAnimationFrame(tick) : 0;
   };
   const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  const resume = () => { following = true; follow.hidden = true; run(); };
+  const resume = () => { following = true; follow.hidden = true; glided = body.scrollTop; run(); };
+  const stop = () => { following = false; follow.hidden = false; };
   audio.addEventListener("play", run);
   audio.addEventListener("seeked", run);
-  ["touchstart", "wheel"].forEach((e) => body.addEventListener(e, () => { following = false; follow.hidden = false; }, {passive: true}));
+  ["touchstart", "wheel"].forEach((e) => body.addEventListener(e, stop, {passive: true}));
+  // any other scroll (scrollbar drag, keys) leaves the panel somewhere tick didn't put it
+  body.addEventListener("scroll", () => { if (following && Math.abs(body.scrollTop - glided) > 2) stop(); }, {passive: true});
   follow.addEventListener("click", resume);
   body.addEventListener("click", (e) => {
     const w = e.target.closest(".w");
