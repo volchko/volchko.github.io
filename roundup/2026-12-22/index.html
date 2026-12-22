@@ -208,8 +208,10 @@ h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: 
 .subs-head { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .subs-head .label { flex: 1; margin: 0; }
 /* after a scroll by hand: floats over the transcript, or sits in its header when the panel is folded */
-.subs .follow { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2; transform: translateX(-50%);
-  min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg);
+.subs .follow { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2; }
+.tostory { position: fixed; bottom: calc(var(--sh, env(safe-area-inset-bottom)) + 14px); z-index: 5; }  /* the same for the stories above */
+.tostory[hidden] { display: none; }
+.subs .follow, .tostory { left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg);
   font: 600 16px/1 var(--font); white-space: nowrap; box-shadow: 0 4px 16px rgba(0, 0, 0, .3); cursor: pointer; }
 .subs.small .follow { position: static; transform: none; min-height: 34px; padding: 0 14px; font-size: 14px; box-shadow: none; }
 .subs .follow[hidden] { display: none; }
