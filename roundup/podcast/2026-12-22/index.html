@@ -554,7 +554,11 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
   const stop = () => { following = false; follow.hidden = false; };
   audio.addEventListener("play", run);
   audio.addEventListener("seeked", run);
-  ["touchstart", "wheel"].forEach((e) => body.addEventListener(e, stop, {passive: true}));
+  body.addEventListener("wheel", stop, {passive: true});
+  // a finger has to move to count as a scroll: on a plain tap the button would pop up under it and take the tap
+  let touched = 0;
+  body.addEventListener("touchstart", (e) => { touched = e.touches[0].clientY; }, {passive: true});
+  body.addEventListener("touchmove", (e) => { if (Math.abs(e.touches[0].clientY - touched) > 6) stop(); }, {passive: true});
   // any other scroll (scrollbar drag, keys) leaves the panel somewhere tick didn't put it
   body.addEventListener("scroll", () => { if (following && Math.abs(body.scrollTop - glided) > 2) stop(); }, {passive: true});
   follow.addEventListener("click", resume);
