@@ -203,9 +203,10 @@ h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: 
 .subs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; height: 38vh; overflow: hidden;
   max-height: 380px; background: var(--bg); border-top: 1px solid var(--ink); box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, .35);
   padding-bottom: env(safe-area-inset-bottom); }
-.subs.small { height: 150px; }
+.subs.small { height: 162px; }
+.subs.closed { visibility: hidden; }
 .subs-head, .subs-body { box-sizing: border-box; width: 100%; max-width: 720px; margin: 0 auto; padding: 0 var(--pad); }
-.subs-head { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.subs-head { display: flex; align-items: center; gap: 10px; min-height: 52px; }
 .subs-head .label { flex: 1; margin: 0; }
 /* after a scroll by hand: floats over the transcript, or sits in its header when the panel is folded */
 .subs .follow { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2; }
@@ -213,7 +214,7 @@ h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: 
 .tostory[hidden] { display: none; }
 .subs .follow, .tostory { left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg);
   font: 600 16px/1 var(--font); white-space: nowrap; box-shadow: 0 4px 16px rgba(0, 0, 0, .3); cursor: pointer; }
-.subs.small .follow { position: static; transform: none; min-height: 34px; padding: 0 14px; font-size: 14px; box-shadow: none; }
+.subs.small .follow { position: static; transform: none; min-height: 34px; padding: 0 12px; font-size: 13px; box-shadow: none; }
 .subs .follow[hidden] { display: none; }
 /* the player's buttons again: in the header, or in the empty margin beside the hosts when the window is wide */
 .subs .ctl { display: flex; align-items: center; gap: 4px; }
@@ -221,9 +222,17 @@ h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: 
 .subs .ctl .pp svg { width: 13px; height: 13px; }
 .subs.small:has(.follow:not([hidden])) .label { display: none; }  /* a phone's header has room for the buttons only */
 .subs.small:has(.follow:not([hidden])) .ctl { margin-right: auto; }
-.subs .fold { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -10px; padding: 0; border: 0;
-  background: none; color: var(--ink); font: 400 20px/1 var(--font); cursor: pointer; transition: transform var(--m-out); }
-.subs.small .fold { transform: rotate(180deg); }
+.subs .size { display: flex; gap: 6px; }
+.subs .fold, .subs .close { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-strong);
+  border-radius: 50%; background: #ffffff; color: var(--ink); cursor: pointer; }
+.subs .size svg, .reopen svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.subs.small .fold svg, .reopen svg { transform: rotate(180deg); }
+/* closed: this brings the transcript back, from the corner its close button was in */
+.reopen { position: fixed; right: max(var(--pad), calc(50% - 360px + var(--pad))); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6;
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 18px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: #ffffff; color: var(--ink); font: 600 15px/1 var(--font); box-shadow: 0 4px 16px rgba(0, 0, 0, .18); cursor: pointer; }
+.reopen[hidden] { display: none; }
+.subs .size button:active, .reopen:active { transform: scale(.96); transition-duration: var(--m-press); }
 .subs-body { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
 .subs-body::after { content: ""; display: block; height: 24vh; }  /* room for the last line to rise into view */
@@ -468,7 +477,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); 
   const offer = () => {  // show the button when the story playing is off screen
     const a = story();
     if (tracking || !a) { back.hidden = true; return; }
-    const subs = document.querySelector(".subs"), r = a.getBoundingClientRect(), top = box.offsetHeight;
+    const subs = document.querySelector(".subs:not(.closed)"), r = a.getBoundingClientRect(), top = box.offsetHeight;
     const middle = (top + innerHeight - (subs ? subs.offsetHeight : 0)) / 2;
     back.hidden = r.top <= middle && r.bottom > top + 60;
   };
