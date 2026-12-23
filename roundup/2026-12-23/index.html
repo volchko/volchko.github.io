@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="./">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Picks, Wed, Dec 23, 2026: 10 items, each checked against its source.">
+<link rel="manifest" href="/roundup/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="AI roundups">
+<meta property="og:title" content="AI roundup · Dec 23 · 10 stories">
+<meta property="og:description" content="Picks, Wed, Dec 23, 2026: 10 items, each checked against its source.">
+<link rel="apple-touch-icon" href="/roundup/icon.png"><link rel="icon" href="/roundup/icon.png">
+<title>AI roundup · Dec 23 · 10 stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ebebe8; --raised: #e1e1dd; --ink: #000000; --muted: #666662; --soft: #2e2e2b;
+  --accent: #d0106f; --accent-ink: #ffffff; --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --confirmed: #0f7a52; --claim: #55554f; --overstated: #9a5b00; --unconfirmed: #b42318;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --r: 14px; --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { --pad: 20px; margin: 0 auto; max-width: 720px; font: 17px/1.6 var(--font); font-variant-numeric: tabular-nums;
+  padding: calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 40px); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px;
+  border-radius: 10px; font-weight: 500; z-index: 9; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* a story reached from the contents takes focus for screen readers, without the outline */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Masthead */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; min-height: 48px; padding-top: 10px;
+  font: 400 22px/1 var(--serif); letter-spacing: -0.02em; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs span[aria-hidden] { opacity: .45; }
+
+/* Type */
+h1 { font: 400 clamp(32px, 8.6vw, 46px)/1.08 var(--serif); letter-spacing: -0.026em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--soft); font-size: 20px; line-height: 1.55; margin: 0 0 20px; max-width: 34em; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; }
+
+/* Links: a rest line, and the ink line draws on hover */
+.prose a, .ulink { color: var(--accent); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+              linear-gradient(color-mix(in oklab, var(--accent) 40%, transparent), color-mix(in oklab, var(--accent) 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--m-out) ease-out; }
+.prose a:is(:hover, :focus-visible), .ulink:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; transition-duration: var(--m-in); }
+
+/* Verdict chips */
+.v { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); letter-spacing: .02em; padding: 5px 9px 5px 8px;
+  border-radius: 999px; color: var(--vc); background: color-mix(in oklab, var(--vc) 11%, var(--bg)); white-space: nowrap; }
+.v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.v.confirmed { --vc: var(--confirmed); } .v.claim { --vc: var(--claim); }
+.v.overstated { --vc: var(--overstated); } .v.unconfirmed { --vc: var(--unconfirmed); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+/* Linked cards and rows: lift 2px on hover, press on click */
+.card { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+  color: inherit; text-decoration: none; transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+a.card:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.card + .card { margin-top: 12px; }
+.card .t { font: 400 23px/1.22 var(--serif); letter-spacing: -0.015em; margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 4px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line); min-height: 64px; transition: background var(--m-out); }
+.list a:active { background: var(--surface); }
+.list .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.list .t { font: 400 21px/1.3 var(--serif); letter-spacing: -0.01em; }
+/* One line of the roundup's own words, fading to gray */
+.list .q { grid-column: 2; font-size: 15px; line-height: 1.5; white-space: nowrap; overflow: hidden; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+.list .s { grid-column: 2; margin-top: 2px; }
+#contents { scroll-margin-top: 12px; }
+
+/* Each item in full; its running head stays pinned while it is read */
+.item { margin-top: 56px; scroll-margin-top: 0; }
+.run { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 48px;
+  margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); font-size: 14px; border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line); background: var(--bg); }
+.run .n { font-weight: 600; white-space: nowrap; }
+.run .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 16px/1.3 var(--serif); }
+.run a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.item > .meta { margin-top: 18px; }
+h2.title { font: 400 clamp(28px, 7.4vw, 38px)/1.12 var(--serif); letter-spacing: -0.022em; margin: 0 0 12px; text-wrap: balance; }
+h3.label { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 32px 0 12px; }
+.arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* Item page */
+.plain { margin: 18px 0 4px; border-radius: var(--r); background: #ffffff; border: 1px solid var(--line); }
+.plain summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px;
+  font: 500 17px/1.3 var(--font); cursor: pointer; list-style: none; }
+.plain summary::-webkit-details-marker { display: none; }
+.plain summary::after { content: "+"; font: 400 24px/1 var(--font); color: var(--accent); transition: transform var(--m-out); }
+.plain[open] summary::after { transform: rotate(45deg); }
+.plain p { margin: 0; padding: 0 18px 18px; font-size: 19px; line-height: 1.6; }
+.verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: var(--r); background: #ffffff;
+  border: 1px solid var(--line); border-left: 3px solid var(--vc, var(--line-strong)); }
+.verdict p { margin: 10px 0 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+.sources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0 0; font-size: 16px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { font-size: 19px; line-height: 1.75; margin-top: 8px; }
+.prose h3 { font: 400 26px/1.25 var(--serif); letter-spacing: -0.015em; margin: 36px 0 8px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose code { font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.further { list-style: none; margin: 0; padding: 0; }
+.further li { border-top: 1px solid var(--line); }
+.further a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; min-height: 48px;
+  color: var(--ink); text-decoration: none; }
+.further a .arr { color: var(--muted); flex: none; transition: transform var(--m-out); }
+
+/* Podcast episodes that cover the roundup */
+.listen { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 14px 16px; min-height: 64px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); color: inherit; text-decoration: none;
+  transition: transform var(--m-out) ease-out, border-color var(--m-out), box-shadow var(--m-out); }
+.listen + .listen { margin-top: 10px; }
+.listen:active { transform: translateY(1px) scale(.99); transition-duration: var(--m-press); }
+.listen .play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); }
+.listen .play svg { width: 14px; height: 14px; fill: currentColor; margin-left: 2px; }
+.listen .body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.listen .k { font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.listen .t { font: 400 21px/1.25 var(--serif); letter-spacing: -0.01em; }
+.listen .s { font-size: 14px; color: var(--muted); }
+.listen .arr { flex: none; color: var(--muted); }
+
+/* A story's part of the podcast: plays in place and fills as it plays */
+.clip { --p: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 16px; padding: 0 16px 0 6px;
+  border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); font: 500 15px/1 var(--font); cursor: pointer;
+  background: linear-gradient(to right, color-mix(in oklab, var(--accent) 14%, #ffffff) calc(var(--p) * 100%), #ffffff 0);
+  transition: border-color var(--m-out); }
+.clip:active { transform: scale(.98); transition-duration: var(--m-press); }
+.clip .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.clip .ic svg { width: 11px; height: 11px; fill: currentColor; }
+.clip .ic svg:first-child { margin-left: 2px; }
+.clip .ic .pause, .clip.on .ic svg:first-child { display: none; }
+.clip.on .ic .pause { display: block; }
+.clip .len { color: var(--muted); }
+
+/* Listener: the player stays pinned, the stories come in the hosts' order */
+.player { position: sticky; top: 0; z-index: 5; margin: 20px calc(var(--pad) * -1) 0; padding: 12px var(--pad);
+  background: var(--bg); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.player .row { display: flex; align-items: center; gap: 12px; }
+.pp { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.pp:active { transform: scale(.96); }
+.pp svg { width: 16px; height: 16px; fill: currentColor; }
+.pp svg:first-child { margin-left: 3px; }
+.pp .pause, .on .pp svg:first-child { display: none; }
+.on .pp .pause { display: block; }
+.player .now { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.player .now .n { display: block; font: 600 12px/1.4 var(--font); color: var(--muted); letter-spacing: .06em; }
+.player .now[data-go] .n::after { content: " · Go to story"; color: var(--accent); }
+.player .now .t { display: block; font: 400 19px/1.3 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player .seek { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.player input { flex: 1; min-width: 0; margin: 0; accent-color: var(--accent); }
+.nudge { flex: none; position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.nudge:active { transform: scale(.94); transition-duration: var(--m-press); }
+.nudge svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nudge.fwd svg { transform: scaleX(-1); }
+.nudge span { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 2px; font: 600 10px/1 var(--font); }
+.player .clock { display: flex; justify-content: space-between; margin: 0 50px; font-size: 12px; color: var(--muted); }
+.stories { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.stories li { display: flex; align-items: center; border-bottom: 1px solid var(--line); transition: background var(--m-out); }
+.stories li.now { background: #ffffff; box-shadow: inset 3px 0 0 var(--accent); }
+.stories .jump { flex: 1; display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; min-height: 64px; padding: 14px 4px 14px 8px;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.stories .n { font: 400 17px/1.4 var(--serif); color: var(--muted); padding-top: 1px; }
+.stories .t { font: 400 20px/1.3 var(--serif); letter-spacing: -0.01em; }
+.stories .at { grid-column: 2; font-size: 13px; color: var(--muted); }
+.stories li.now .at { color: var(--accent); font-weight: 600; }
+.stories .read { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px;
+  color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500; }
+/* Under the player each story is in full: the player names the story, so no running head */
+.player ~ .item { scroll-margin-top: calc(var(--ph, 150px) + 12px); padding-top: 18px; border-top: 1px solid var(--ink); }
+.player ~ .item .run { display: none; }
+.player ~ .item > .meta { margin-top: 0; }
+.from .on, .player.on ~ .item.now .from .go { display: none; }
+.player.on ~ .item.now .from .on { display: inline; }
+.player.on ~ .item.now .from .ic svg:first-child { display: none; }
+.player.on ~ .item.now .from .ic .pause { display: block; }
+.player ~ .item.now .from { border-color: var(--accent); }
+
+/* Subtitles: the hosts as two sides of a chat, pinned to the bottom; it scrolls on its own, the page stays free */
+.subs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; height: 38vh; overflow: hidden;
+  max-height: 380px; background: var(--bg); border-top: 1px solid var(--ink); box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, .35);
+  padding-bottom: env(safe-area-inset-bottom); }
+.subs.small { height: 150px; }
+.subs-head, .subs-body { box-sizing: border-box; width: 100%; max-width: 720px; margin: 0 auto; padding: 0 var(--pad); }
+.subs-head { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.subs-head .label { flex: 1; margin: 0; }
+/* after a scroll by hand: floats over the transcript, or sits in its header when the panel is folded */
+.subs .follow { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2; }
+.tostory { position: fixed; bottom: calc(var(--sh, env(safe-area-inset-bottom)) + 14px); z-index: 5; }  /* the same for the stories above */
+.tostory[hidden] { display: none; }
+.subs .follow, .tostory { left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg);
+  font: 600 16px/1 var(--font); white-space: nowrap; box-shadow: 0 4px 16px rgba(0, 0, 0, .3); cursor: pointer; }
+.subs.small .follow { position: static; transform: none; min-height: 34px; padding: 0 14px; font-size: 14px; box-shadow: none; }
+.subs .follow[hidden] { display: none; }
+/* the player's buttons again: in the header, or in the empty margin beside the hosts when the window is wide */
+.subs .ctl { display: flex; align-items: center; gap: 4px; }
+.subs .ctl .pp { width: 36px; height: 36px; }
+.subs .ctl .pp svg { width: 13px; height: 13px; }
+.subs.small:has(.follow:not([hidden])) .label { display: none; }  /* a phone's header has room for the buttons only */
+.subs.small:has(.follow:not([hidden])) .ctl { margin-right: auto; }
+.subs .fold { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -10px; padding: 0; border: 0;
+  background: none; color: var(--ink); font: 400 20px/1 var(--font); cursor: pointer; transition: transform var(--m-out); }
+.subs.small .fold { transform: rotate(180deg); }
+.subs-body { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
+.subs-body::after { content: ""; display: block; height: 24vh; }  /* room for the last line to rise into view */
+.subs.small .subs-body { -webkit-mask-image: none; mask-image: none; }
+.bub { width: fit-content; max-width: 84%; margin: 0 0 8px; padding: 8px 13px; border-radius: 19px;
+  font: 400 17px/1.5 var(--font); transition: opacity var(--m-out); }
+.bub.a { background: var(--raised); border-bottom-left-radius: 6px; }
+.bub.b { margin-left: auto; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 6px; }
+.bub.cur ~ .bub, .bub.cur ~ .sdiv, .w.now ~ .w { opacity: .45; }
+.w { cursor: pointer; border-radius: 5px; transition: background var(--m-out); }
+.bub.a .w.now { background: color-mix(in oklab, var(--accent) 20%, transparent); }
+.bub.b .w.now { background: rgba(255, 255, 255, .3); }
+.ball { position: absolute; left: 0; top: 0; z-index: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg); opacity: 0; pointer-events: none; transition: opacity var(--m-out); }
+.sdiv { margin: 16px 0 10px; text-align: center; font: 600 12px/1.4 var(--font); letter-spacing: .06em; color: var(--muted); }
+
+/* Alerts box on the list */
+.alerts { display: flex; align-items: center; gap: 14px; margin: 0 0 8px; padding: 14px 16px; border-radius: var(--r);
+  background: #ffffff; border: 1px solid var(--line); }
+.alerts[hidden] { display: none; }
+.alerts p { flex: 1; margin: 0; font-size: 16px; line-height: 1.45; color: var(--soft); }
+.alerts button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent);
+  color: var(--accent-ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.alerts button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); }
+.alerts button[hidden] { display: none; }
+.alerts button:disabled { opacity: .6; }
+
+/* Legend and footer */
+dl.legend { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; margin: 0; align-items: baseline; font-size: 16px; }
+dl.legend dt { margin: 0; } dl.legend dd { margin: 0; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; }
+
+@media (min-width: 620px) {
+  body { --pad: 28px; }
+}
+@media (min-width: 1100px) {
+  .subs .ctl { position: absolute; right: calc(50% + 360px + 8px); top: 50%; transform: translateY(-50%); gap: 8px; }
+  .subs .ctl .pp { width: 56px; height: 56px; }
+  .subs .ctl .pp svg { width: 18px; height: 18px; }
+  .subs.small:has(.follow:not([hidden])) .label { display: block; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover, .listen:hover { transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); transition-duration: var(--m-in); }
+  .list a:hover { background: #ffffff; transition-duration: var(--m-in); }
+  .further a:hover .arr { transform: translateX(3px); color: var(--accent); transition-duration: var(--m-in); }
+  .crumbs a:hover, .further a:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  a.card:hover, .listen:hover, .further a:hover .arr { transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="mark" href="../"><i aria-hidden="true"></i>AI roundups</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">AI roundups</a><span aria-hidden="true">/</span><span>Picks · Dec 23</span></nav>
+<main id="main">
+<p class="meta"><b>Picks</b> · Wed, Dec 23, 2026 · 10 items</p><h1>Claude can sign in to websites for you, and Claude Code&#x27;s creator on what&#x27;s next</h1><div class="tally"><span class="v confirmed">4 confirmed</span><span class="v claim">3 claim</span><span class="v overstated">3 overstated</span></div><nav id="contents" aria-label="Contents"><h2 class="label">Contents</h2><ol class="list"><li><a href="#claude-saved-logins"><span class="n">01</span><span class="t">Claude can now save your website logins and sign in for you</span><span class="q">“So treat &quot;Always allow&quot; like handing out a house key.”</span><span class="s"><span class="v confirmed">Confirmed</span></span></a></li><li><a href="#cherny-software-singularity"><span class="n">02</span><span class="t">Claude Code&#x27;s creator: software is now faster to build than plan</span><span class="q">“If AI wrote every line of code instantly, for free, the average software engineer would get about 19% more done.”</span><span class="s"><span class="v claim">Claim</span></span></a></li><li><a href="#deepnote-data-apps-benchmark"><span class="n">03</span><span class="t">Only 17 of 250 AI-built data apps pass Deepnote&#x27;s strict test</span><span class="q">“Picture telling your boss the number is $53.6 million when the real one is $536,446.”</span><span class="s"><span class="v claim">Claim</span></span></a></li><li><a href="#deepmind-security-oversight-agent"><span class="n">04</span><span class="t">Google DeepMind&#x27;s agent guard checks AI actions before they run</span><span class="q">“No single safeguard stops every attack, and strengthening these defenses remains an active area of research.”</span><span class="s"><span class="v claim">Claim</span></span></a></li><li><a href="#obvious-automerge-warranty"><span class="n">05</span><span class="t">Obvious offers up to $1M if code it cleared exposes data</span><span class="q">“I&#x27;ve never seen an LGTM that came with a policy.”</span><span class="s"><span class="v overstated">Overstated</span></span></a></li><li><a href="#claude-research-block-backlash"><span class="n">06</span><span class="t">Developers answer Claude&#x27;s research block with a no-Claude license</span><span class="q">“And by the end of this video, you might want to boycott Anthropic.”</span><span class="s"><span class="v overstated">Overstated</span></span></a></li><li><a href="#mistral-5"><span class="n">07</span><span class="t">Mistral 5 Nano: a 95B open model that can run on a big Mac</span><span class="q">“It uses 6.7 billion of its 95 billion parameters for each word.”</span><span class="s"><span class="v confirmed">Confirmed</span></span></a></li><li><a href="#kimi-k3-2-flash"><span class="n">08</span><span class="t">Kimi K3.2 Flash matches its big sibling&#x27;s score for less money</span><span class="q">“It writes a lot to get there, about 277,000 tokens a task against 81,000 for K3.1 Pro.”</span><span class="s"><span class="v confirmed">Confirmed</span></span></a></li><li><a href="#gpt-ada-games"><span class="n">09</span><span class="t">OpenAI&#x27;s GPT-Ada helped build two downloadable games in two weeks</span><span class="q">“Creativity and taste remains, but this will speed things up 100x”</span><span class="s"><span class="v overstated">Overstated</span></span></a></li><li><a href="#chatgpt-financial-services"><span class="n">10</span><span class="t">ChatGPT for Financial Services adds screeners and analyst estimates</span><span class="q">“A single footnote can materially change an analyst&#x27;s understanding of a company&#x27;s financial position.”</span><span class="s"><span class="v confirmed">Confirmed</span></span></a></li></ol></nav><article id="claude-saved-logins" class="item" aria-labelledby="claude-saved-logins-t" data-title="Claude can now save your website logins and sign in for you · Dec 22"><div class="run"><span class="n">01 / 10</span><span class="t">Claude can now save your website logins and sign in for you</span><a href="#contents">Contents</a></div><p class="meta">Tue, Dec 22, 2026 · 4 min read</p><h2 class="title" id="claude-saved-logins-t">Claude can now save your website logins and sign in for you</h2><p class="lede">On December 22, Anthropic announced that Claude can save website logins and use them when a task needs a sign-in, in beta on Pro, Max and Ultra plans in the US. By default you approve each sign-in with a passkey; an &quot;Always allow&quot; setting drops most of those checks and leaves Anthropic holding the key to the password.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>Anthropic&#x27;s help page backs the feature and Aakash Gupta&#x27;s account of who holds the key, and a court order backs the Plaid numbers; how safe it is in practice rests on Anthropic&#x27;s own description, and we found no outside test.</p></div><div class="sources"><a class="ulink" href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2135715295172132984" target="_blank" rel="noopener">Aakash Gupta</a><a class="ulink share" href="claude-saved-logins/" data-title="Claude can now save your website logins and sign in for you">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>Imagine a helper who runs errands for you but needs a key to get into some buildings. You can keep the key in a box that only opens with your fingerprint, so the helper has to come and ask every time. Or you can let the helper&#x27;s company hold a key, so errands get done while you sleep. The second way is easier, but you have to trust the company and the helper more. That is why it makes sense to use it only for places where a mistake would not hurt much.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 22, Anthropic <a href="https://x.com/claudeai/status/2135407515081064800">announced on X</a> that Claude can save logins for websites and sign in when a task needs one. Its <a href="https://claude.com/changelog/saved-logins-for-browser-tasks">changelog</a> lists the feature under December 18. It is a beta, rolling out gradually on Pro, Max and Ultra plans in the US.</p>
+<p>The X post names only Mac and iOS. The <a href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you">help page</a> gives the full list: Claude on the web, Claude for Mac (macOS 15 or later), Claude for iOS, and Claude Duet except its Android app. Claude for Windows, Claude for Android and Claude in Chrome don't support it yet.</p>
+<h3>How it works</h3>
+<p>When Claude reaches a login page, you fill in a form and check "Save for next time". Then you pick a setting for that site:</p>
+<ul>
+<li><strong>Ask every time (default).</strong> You approve each sign-in with your passkey. The password gets a second lock that your passkey opens and Anthropic can't.</li>
+<li><strong>Always allow.</strong> Claude can sign in without asking, though it may still check, for example on a new device. Anthropic holds the key. A scheduled task can use the login while you are away, once you approve that task.</li>
+</ul>
+<p>In both cases Anthropic can see the site and your username. In the cloud browser, the password is entered on Anthropic's servers. Password fields are hidden from Claude, but it may see a password if the site displays it.</p>
+<h3>Fact vs hype</h3>
+<p><strong>The 90-day limit is real.</strong> Saved passwords expire 90 days after you last saved them, in both settings. The site and username stay until you remove them, and encrypted backups can keep a removed or expired password for up to about three weeks.</p>
+<p><strong>Removing a login doesn't sign Claude out.</strong> The cloud browser can stay signed in for up to seven days after its last use, longer in Duet. The Mac app's built-in browser can stay signed in across sessions.</p>
+<p><strong>The Plaid comparison checks out, with a twist.</strong> Aakash Gupta compares this to Plaid, the service that connects bank accounts to apps like Venmo. The <a href="https://angeion-public.s3.amazonaws.com/www.PlaidSettlement.com/docs/Order+Granting+Final+Approval+of+Class+Action+Settlement.pdf">court order</a> confirms about 98 million class members, a $58 million fund and an estimated 1.28% claims rate. But the money left after fees and costs was shared among the people who filed, so few claims meant bigger payments, estimated at $31.50 each. Plaintiffs said Plaid's screens looked like the bank's own. Claude asks openly, and Anthropic says many banks and single sign-on providers can't be saved at all.</p>
+<p><strong>The remaining risk is what Claude does once inside.</strong> Anthropic's <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely">safety guide</a> warns that web pages can hide instructions meant to hijack Claude, and says the chance of an attack is "non-zero".</p>
+<h3>Why it matters</h3>
+<p>Assistants that act on websites need a way past the login page, and this is Anthropic's answer. The choice between the two settings decides whether Claude has to ask you first and whether Anthropic can unlock the password by itself.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://claude.com/changelog/saved-logins-for-browser-tasks" target="_blank" rel="noopener"><span>Claude changelog: Saved logins for Claude&#x27;s browser tasks</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://9to5mac.com/2026/12/22/claude-saved-logins-iphone-mac/" target="_blank" rel="noopener"><span>9to5Mac: Claude can now sign in to websites for you on iPhone and Mac</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener"><span>Claude Help Center: Use Claude Cowork safely</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="cherny-software-singularity" class="item" aria-labelledby="cherny-software-singularity-t" data-title="Claude Code&#x27;s creator: software is now faster to build than plan · Dec 21"><div class="run"><span class="n">02 / 10</span><span class="t">Claude Code&#x27;s creator: software is now faster to build than plan</span><a href="#contents">Contents</a></div><p class="meta">Mon, Dec 21, 2026 · 4 min read</p><h2 class="title" id="cherny-software-singularity-t">Claude Code&#x27;s creator: software is now faster to build than plan</h2><p class="lede">On December 21, Boris Cherny, who created Claude Code, published an essay saying we are entering a &quot;software singularity&quot;, the point where software is faster to build than to plan. It says Claude now writes nearly 100% of the code merged at Anthropic and that the Claude Code team has given up on long-term roadmaps.</p><div class="verdict" style="--vc:var(--claim)"><span class="v claim">Claim</span><p>This is an essay by the person who built Claude Code, using mostly Anthropic&#x27;s own numbers: other Anthropic figures support the low end of the &quot;10-100&quot; engineers claim, while a study of more than 700 firms found more code but no clear rise in finished work.</p></div><div class="sources"><a class="ulink" href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2135388138621292602" target="_blank" rel="noopener">Aakash Gupta</a><a class="ulink" href="https://simonwillison.net/2026/Dec/23/boris-cherny/" target="_blank" rel="noopener">Simon Willison</a><a class="ulink share" href="cherny-software-singularity/" data-title="Claude Code&#x27;s creator: software is now faster to build than plan">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>Imagine a kitchen where a robot can chop vegetables in one second. Dinner still isn&#x27;t instant, because someone has to choose the recipe, shop, cook and taste. If chopping was only a small part of the work, a super-fast chopper saves only a little time. To make dinner much faster, you have to speed up the other steps too. The creator of Claude Code says the team there is doing that with software, and now choosing the recipe is the slow part.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 21, Boris Cherny, who created Claude Code at Anthropic, published <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">We are entering the software singularity</a>. The essay defines that as "the point at which software becomes faster to build than to plan", and calls it narrower than the usual idea of machines smarter than people.</p>
+<p>The main example is planning. The Claude Code team's first six-month roadmap took four to six months to finish, the next two to three, the next one month. Then they gave up on long-term roadmaps.</p>
+<h3>How it works</h3>
+<p>Cherny says the speed comes from finding the slowest step, fixing it, then moving to the next: coding, permission prompts, code review, merging, security review. The essay also credits small teams with little red tape.</p>
+<p>Aakash Gupta's post shows why the other steps matter. In an <a href="https://www.infoworld.com/article/3831759/developers-spend-most-of-their-time-not-coding-idc-report.html">IDC survey</a>, developers said "developing applications" took 16% of their time in 2024. Cut that to zero and the same work takes 84% of the time, which is about 19% more output. The arithmetic is right. It assumes AI speeds up nothing else, though, and AI tools now also help with tests, reviews and deployment.</p>
+<h3>Fact vs hype</h3>
+<p><strong>Anthropic's own figures:</strong></p>
+<ul>
+<li><strong>Nearly 100% of merged code.</strong> Anthropic's <a href="https://www.anthropic.com/research/ai-changing-ai-research">research post</a> says agents authored 96.4% of merged changes on November 30.</li>
+<li><strong>One product engineer now does the work of 10 to 100.</strong> The same post reports about 16 times more merged changes per author from January to October, and about nine times more output per person in the typical AI research area. Lines of code per person are up about 150 times, but in June Anthropic called a smaller lines-of-code figure "almost certainly an overstatement" of <a href="https://www.anthropic.com/institute/recursive-self-improvement">real productivity</a>.</li>
+<li><strong>Fewer defects.</strong> For Claude Code, Anthropic says merged changes more than doubled from June to September while the share reverted <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">fell by more than 40%</a>.</li>
+</ul>
+<p><strong>Outside evidence is more mixed:</strong></p>
+<ul>
+<li><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a> supports the claim that models can handle tasks of 30 to 40 hours, but at a 50% success rate and with huge error bars: 12 to 1,253 hours for Opus 5.5.</li>
+<li>A Harvard study of more than 700 firms, <a href="https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/">reported by Ars Technica</a>, found 30% more code after agents arrived, 49% longer reviews and no significant change in finished work. Its data ends in March 2026.</li>
+<li>A <a href="https://arxiv.org/abs/2607.01904">study of 802 developers</a> at one company found it did double merged changes per engineer, in the tenth month. The load on each reviewer doubled too.</li>
+</ul>
+<p><strong>Forecast or opinion:</strong> that better models will soon need less steering, and that this may be the first evidence of a general singularity. Cherny also lists limits: some big projects still take many months, and steering the model well is still a struggle.</p>
+<h3>Why it matters</h3>
+<p>If building gets cheap, deciding what to build and checking that it works become the slow parts. The evidence from outside Anthropic suggests most companies haven't cleared those steps yet, so more code has not reliably meant more finished software.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener"><span>Anthropic: How AI is changing AI research</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/" target="_blank" rel="noopener"><span>Ars Technica: AI coding agents generate more code, but not more software</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.infoworld.com/article/3831759/developers-spend-most-of-their-time-not-coding-idc-report.html" target="_blank" rel="noopener"><span>InfoWorld: Developers spend most of their time not coding (IDC)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="deepnote-data-apps-benchmark" class="item" aria-labelledby="deepnote-data-apps-benchmark-t" data-title="Only 17 of 250 AI-built data apps pass Deepnote&#x27;s strict test · Dec 22"><div class="run"><span class="n">03 / 10</span><span class="t">Only 17 of 250 AI-built data apps pass Deepnote&#x27;s strict test</span><a href="#contents">Contents</a></div><p class="meta">Tue, Dec 22, 2026 · 3 min read</p><h2 class="title" id="deepnote-data-apps-benchmark-t">Only 17 of 250 AI-built data apps pass Deepnote&#x27;s strict test</h2><p class="lede">On December 22, Deepnote published a test in which five AI coding agents each built 50 data apps from one-sentence prompts. Only 17 of the 250 apps showed all five expected answers clearly with no detected data errors, and 66 working apps had a serious data error.</p><div class="verdict" style="--vc:var(--claim)"><span class="v claim">Claim</span><p>The numbers match Deepnote&#x27;s report, but Deepnote sells its own AI data app builder, and &quot;only 17 correct&quot; is a strict bar: the other 233 include 125 apps that mainly missed answers the agents were never told to include.</p></div><div class="sources"><a class="ulink" href="https://deepnote.com/research/data-apps-benchmark" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2135393441874104426" target="_blank" rel="noopener">Aakash Gupta</a><a class="ulink share" href="deepnote-data-apps-benchmark/" data-title="Only 17 of 250 AI-built data apps pass Deepnote&#x27;s strict test">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>Five AI helpers were each asked to build 50 small apps that turn a company&#x27;s records into charts. The testers had a secret list of five questions each app should answer. Only 17 of the 250 apps answered all five clearly with no mistakes found. One app mixed up cents and dollars, so a number came out 100 times too big. It still looked fine, which is why someone has to check the numbers.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 22, Deepnote released its <a href="https://deepnote.com/research/data-apps-benchmark">Data Apps Benchmark</a>. Five AI coding agents got the same 50 one-sentence prompts, such as "Build a customer support performance dashboard." That made 250 apps.</p>
+<p>Overall scores out of 5, and working apps with a serious data error:</p>
+<ul>
+<li><strong>Claude Code</strong> (Claude Opus 5.5): 3.46, 2 of 49</li>
+<li><strong>Snowflake Cortex Code</strong> (Claude Opus 5.5): 3.15, 10 of 48</li>
+<li><strong>Codex</strong> (GPT-6.2 Sol): 3.00, 1 of 49</li>
+<li><strong>Gemini CLI</strong> (Gemini 4 Carbon): 2.99, 25 of 48</li>
+<li><strong>Databricks Genie Code</strong> (an undisclosed OpenAI model): 2.58, 28 of 47</li>
+</ul>
+<p>Codex was cheapest at $0.35 per app on average. Gemini cost $4.62.</p>
+<h3>How it works</h3>
+<p>The agents searched 10 GB of records from a made-up web hosting company. Before each task, Deepnote wrote down five business questions the app should answer, and didn't tell the agents.</p>
+<p>People rated clarity, content, interactivity, design and clutter without knowing which agent built the app. AI reviewers checked whether the hidden questions were answered and whether the numbers matched the records. Scripts tested things like keyboard use and phone screens.</p>
+<h3>Fact vs hype</h3>
+<p>Aakash Gupta's figures match the report. The $53.6 million app came from Databricks: it found the right 353 customers, then showed cents as dollars. The post's "another 65" apps make 66 in total, or 27.4% of the 241 that worked.</p>
+<p>"Only 17 were correct", the line Deepnote's founder used on X, needs unpacking. Those 17 had all five answers, clear at a glance, with no detected data errors. Of the rest, Deepnote sorts 125 under missing insights and 31 under unclear, which is not the same as wrong. Six of the 17 still had serious usability problems.</p>
+<p>Other limits:</p>
+<ul>
+<li><strong>Deepnote has a stake.</strong> It sells <a href="https://deepnote.com/docs/data-apps">its own agent that builds data apps from a chat</a>. That agent isn't in the ranking, and the report suggests using "tools like Deepnote."</li>
+<li><strong>One try each.</strong> Deepnote says it is unclear how often the same prompt would give a similar result.</li>
+<li><strong>First place is not certain.</strong> Claude Code's lead over Snowflake was not statistically clear after Deepnote corrected for multiple comparisons.</li>
+<li><strong>AI did the number checking,</strong> so "no errors" means none were found.</li>
+<li><strong>Settings are missing.</strong> The report names models but gives no effort levels. Claude Opus 5.6 came out the day before and wasn't tested.</li>
+</ul>
+<p>The most useful result may be Claude Code against Snowflake. Both ran the same model, yet Snowflake's working apps had serious errors about five times as often. The software around a model matters too.</p>
+<h3>Why it matters</h3>
+<p>Anyone can now get a dashboard from one sentence, and a wrong one can look just as polished as a right one. In this test, one in six apps that scored well for design still gave a wrong or unfounded answer.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://deepnote.com/docs/data-apps" target="_blank" rel="noopener"><span>Deepnote docs: its own AI data app builder</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://huggingface.co/datasets/deepnote/pagemantle-company-dataset" target="_blank" rel="noopener"><span>Hugging Face: the fictional company dataset used in the test</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://emergent.fm/news/617" target="_blank" rel="noopener"><span>Emergent.fm: short report on the benchmark</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="deepmind-security-oversight-agent" class="item" aria-labelledby="deepmind-security-oversight-agent-t" data-title="Google DeepMind&#x27;s agent guard checks AI actions before they run · Dec 21"><div class="run"><span class="n">04 / 10</span><span class="t">Google DeepMind&#x27;s agent guard checks AI actions before they run</span><a href="#contents">Contents</a></div><p class="meta">Mon, Dec 21, 2026 · 3 min read</p><h2 class="title" id="deepmind-security-oversight-agent-t">Google DeepMind&#x27;s agent guard checks AI actions before they run</h2><p class="lede">Google DeepMind shared an early assessment of a security oversight agent that checks what an AI agent is about to do and allows it, asks a person or blocks it. It already checks Google&#x27;s internal coding agents and has begun rolling out in Google Antigravity&#x27;s Auto mode and for code execution in the Gemini app.</p><div class="verdict" style="--vc:var(--claim)"><span class="v claim">Claim</span><p>These are Google&#x27;s own results, and one is worded generously: the post says attacks fell nearly 3x compared with existing safeguards alone, while its white paper gives 2.2x for that and 2.9x against no defense at all.</p></div><div class="sources"><a class="ulink" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Google DeepMind</a><a class="ulink share" href="deepmind-security-oversight-agent/" data-title="Google DeepMind&#x27;s agent guard checks AI actions before they run">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>Some AI helpers can do things on a computer, like open files or run programs. A trickster can hide a note on a web page that tells the helper to do something bad. Google built a guard that looks at each action just before it happens and says yes, no, or ask a person first. The guard uses fixed rules for easy cases and asks another AI about the tricky ones. It stops many tricks, but not all of them.</p></details><div class="prose"><h3>What happened</h3>
+<p>In a post dated December 21, Google DeepMind <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">shared an early assessment</a> of its security oversight agent, with a <a href="https://deepmind.google/documents/63/SecurityOversightAgent.pdf">white paper</a>. The guard already checks the coding agents Google's own developers use. It is starting to reach individuals in Google Antigravity's Auto mode and code execution in the Gemini app.</p>
+<h3>How it works</h3>
+<p>The main threat is prompt injection: instructions hidden in a web page, document or code repository that trick an agent into leaking data or running harmful code.</p>
+<p>The guard sits between the agent and its tools. It sees file reads and edits, shell commands, scripts, web access and calls to outside tools. Each action gets one of three answers: allow, ask or deny.</p>
+<p>Fixed rules settle the easy cases. Harder ones go to an AI model for a narrow check. The guard also remembers where data came from during a session, so it can notice when something from an untrusted page is about to trigger a risky step. In a week of live use, 65.5% of more than 30 million actions needed no AI check.</p>
+<h3>Fact vs hype</h3>
+<p>The post's headline numbers look different next to the paper:</p>
+<ul>
+<li><strong>"Nearly 3x" fewer attacks:</strong> in a contest run by Gray Swan AI, successful attacks fell from 0.999% with existing safeguards to 0.445% with the guard added. That is 2.2x. The 2.9x figure compares it with no defense at all, at 1.287%.</li>
+<li><strong>"4x" fewer than an AI-only monitor:</strong> true overall, 19.2% against 76.9% on a scale where an unguarded agent is 100%. The guard scored 0% in three of four settings and 80% in the fourth, where an attack is spread across sessions and its memory is wiped in between.</li>
+<li><strong>"In half":</strong> attacks with up to 10 tries fell from 18.2% to 10.2%, a 44% cut.</li>
+</ul>
+<p>On catches, it blocked 84.9% of unsafe steps in replays built from bug bounty reports, so about 15% got through. It did stop at least part of 94.7% of the unsafe sessions.</p>
+<p>On false alarms, it flagged 1.43% of live actions. In a replay of 10,000 safe sessions it blocked 1.2% of steps, which Google calls an upper limit on false alarms. But in an audit of 1,327 blocks, 39.5% of those not caused by errors were things the developer had already approved.</p>
+<p>The paper lists more weak spots: disguised shell commands, persuasive comments inside scripts, and people who get so many prompts that they click yes. Gray Swan ran an outside contest, but the rest is Google testing its own system.</p>
+<h3>Why it matters</h3>
+<p>AI agents now run commands and open web pages, and a hidden instruction on a page can turn them against their user. A guard that checks actions, not just words, is becoming a standard part of these tools, and Google has published where its own still fails.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://deepmind.google/documents/63/SecurityOversightAgent.pdf" target="_blank" rel="noopener"><span>Google DeepMind: the white paper (PDF)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://antigravity.google/docs/cli/modes/" target="_blank" rel="noopener"><span>Google Antigravity docs: how Auto mode works</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://ai.info/news/google-deepmind-ai-agent-security-oversight-rollout" target="_blank" rel="noopener"><span>AI.info: report on the rollout</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="obvious-automerge-warranty" class="item" aria-labelledby="obvious-automerge-warranty-t" data-title="Obvious offers up to $1M if code it cleared exposes data · Dec 22"><div class="run"><span class="n">05 / 10</span><span class="t">Obvious offers up to $1M if code it cleared exposes data</span><a href="#contents">Contents</a></div><p class="meta">Tue, Dec 22, 2026 · 3 min read</p><h2 class="title" id="obvious-automerge-warranty-t">Obvious offers up to $1M if code it cleared exposes data</h2><p class="lede">On December 22, Obvious launched AutoMerge, which decides whether a low-risk code change can be merged without human review. If a change it cleared exposes or destroys data, a warranty pays covered losses up to $50,000 a year, or up to $1 million on a qualifying plan.</p><div class="verdict" style="--vc:var(--overstated)"><span class="v overstated">Overstated</span><p>The launch is real and the post is right that it covers data breaches and data loss, but what it calls insurance is a warranty that Obvious says &quot;is not an insurance policy&quot;, it starts at $50,000, and access is by request.</p></div><div class="sources"><a class="ulink" href="https://obvious.ai/automerge" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/aakashgupta/status/2135411656591356021" target="_blank" rel="noopener">Aakash Gupta</a><a class="ulink share" href="obvious-automerge-warranty/" data-title="Obvious offers up to $1M if code it cleared exposes data">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>When programmers change an app, another person usually checks the change first. A company called Obvious has a robot checker that says which small changes are safe enough to skip that step. If the robot is wrong and people&#x27;s private data leaks or gets erased, Obvious promises to cover certain costs. It&#x27;s like a repair shop that promises to pay if its work breaks something. The promise has limits, and it doesn&#x27;t cover every kind of problem.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 22, Obvious launched <a href="https://obvious.ai/automerge">AutoMerge</a>. It checks pull requests, which are proposed code changes, and decides which low-risk ones can be merged without a person reading them. The examples on its page include changes written by people and by agents such as Claude Code, Codex and Devin.</p>
+<p>You can't simply switch it on. The page has a "Request access" form and says every request is reviewed.</p>
+<h3>How it works</h3>
+<p>AutoMerge first studies where a company keeps customer data and which code can reach it. The team sets rules, for example that text changes and tests can be cleared but database changes can't. AutoMerge then tries to break each change. Sign-in, billing and customer data go to a person.</p>
+<p>The warranty applies if a cleared change has a defect that exposes, corrupts or deletes data:</p>
+<ul>
+<li><strong>Limit:</strong> $50,000 a year per enrolled customer, or $1 million on a qualifying plan, with no deductible. Some losses may have lower limits.</li>
+<li><strong>Pays for:</strong> claims by third parties, breach response, regulatory defense and penalties, payment card assessments and data restoration.</li>
+<li><strong>Doesn't cover:</strong> your own lost revenue or downtime, moving or holding money, public packages, safety-critical systems, phishing, stolen credentials or ransomware.</li>
+<li><strong>Void if:</strong> a required check was bypassed, or the deployed code differs from what was approved.</li>
+</ul>
+<h3>Fact vs hype</h3>
+<p>Aakash Gupta's post says unapproved code can qualify for "up to $1M in insurance." Obvious's page says: "The warranty is not an insurance policy." Obvious gives the warranty and holds a policy from the insurer Corgi behind it. Customers report a loss to Obvious, which files the claim, and Corgi pays the customer or its vendors. Customers aren't insured under that policy. Obvious blurs this too, since its <a href="https://obvious.ai/pricing">pricing page</a> advertises "liability coverage."</p>
+<p>Gupta does say the cover is for security breaches and data loss, and added in a reply that AutoMerge is on a waitlist.</p>
+<p>The full warranty terms don't appear to be public. The page calls its list a summary and doesn't name the qualifying plans. Obvious's general <a href="https://obvious.ai/terms">terms of service</a>, last updated in May, disclaim all warranties and cap most liability at a year of fees. A buyer should ask which document wins.</p>
+<p>The 31% figure in the post is real but easy to misread. Faros, which sells engineering analytics, found 31.3% more pull requests merged with no review when it compared teams' lowest and highest periods of AI use. That is a rise, not a share of all pull requests, and it doesn't prove AI was the cause. It is also from April. In <a href="https://www.faros.ai/blog/ai-speed-trap-takeaways">September</a> Faros put the rise at 76.3%, using a different comparison.</p>
+<h3>Why it matters</h3>
+<p>AI writes code faster than people can read it, so some of it already ships unread. A company putting money behind its own approvals is a new answer to the question of who pays when that goes wrong, and the exclusions show how narrow that answer still is.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://obvious.ai/pricing" target="_blank" rel="noopener"><span>Obvious: pricing and plans</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.faros.ai/blog/ai-speed-trap-takeaways" target="_blank" rel="noopener"><span>Faros: The Speed Trap, with both no-review figures</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://aicrier.com/post/k13pocpsnbflov6h0du7" target="_blank" rel="noopener"><span>AICrier: AutoMerge launch and its fine print</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="claude-research-block-backlash" class="item" aria-labelledby="claude-research-block-backlash-t" data-title="Developers answer Claude&#x27;s research block with a no-Claude license · Dec 19"><div class="run"><span class="n">06 / 10</span><span class="t">Developers answer Claude&#x27;s research block with a no-Claude license</span><a href="#contents">Contents</a></div><p class="meta">Sat, Dec 19, 2026 · 4 min read</p><h2 class="title" id="claude-research-block-backlash-t">Developers answer Claude&#x27;s research block with a no-Claude license</h2><p class="lede">After Anthropic said its next Opus model would block research on pretraining language models, a web agency published a license on December 19 that lets everyone except Anthropic use the code, and it passed 23,000 GitHub stars in four days. Tim Sweeney, Hugging Face&#x27;s CEO and a Transformer co-author criticized the block; Anthropic answered on December 21 that it is keeping it.</p><div class="verdict" style="--vc:var(--overstated)"><span class="v overstated">Overstated</span><p>The license, the record pull request and the quotes are real, but we found online cancellations and no &quot;rallies&quot;, nobody has published a verified count of people leaving, and the pull request&#x27;s author describes it as a joke about something else.</p></div><div class="sources"><a class="ulink" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://www.youtube.com/watch?v=eDYEtCdAZlA" target="_blank" rel="noopener">Matthew Berman</a><a class="ulink" href="https://www.youtube.com/shorts/Q3uHqRs9xV0" target="_blank" rel="noopener">Matthew Berman (short)</a><a class="ulink" href="https://www.youtube.com/watch?v=aPqG5OIbiJo" target="_blank" rel="noopener">Fireship</a><a class="ulink share" href="claude-research-block-backlash/" data-title="Developers answer Claude&#x27;s research block with a no-Claude license">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>When people share computer code, they attach a note called a license that says who may use it and how. Most sharing notes say &quot;anyone can use this&quot;. Some programmers are upset with the AI company Anthropic, so they wrote a note that says &quot;anyone except Anthropic&quot;. Clicking a star to show you like the idea takes a second, but putting the note on your own project is a bigger step. No judge has decided yet whether a note like this would hold up.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 18, Anthropic said its next Opus model would <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">block work on LLM pretraining</a>, the first stage of building a language model, while its own research models stay unrestricted. This is about the response.</p>
+<ul>
+<li><strong>A license.</strong> On December 19, a web agency called The Shop published <a href="https://github.com/the-shop/mitnc">MIT + NO CLAUDE</a>. It had about 23,100 GitHub stars on December 23.</li>
+<li><strong>A pull request.</strong> "No Thanks", a proposal to delete all 13.3 million lines of Anthropic's Rattle language, had 19,087 reactions on December 23. GitHub's search ranks it first, far ahead of second place at 6,209. It was closed without merging on December 22.</li>
+<li><strong>Cancellations.</strong> People posted canceled subscriptions under #declaude.</li>
+</ul>
+<h3>How it works</h3>
+<p>The license gives everyone the usual MIT freedoms except Anthropic, including its crawlers, products and training systems. Its README says it is "source-available", not open source, because open source rules forbid excluding a particular company. A project can apply it only to code it has the rights to.</p>
+<h3>Fact vs hype</h3>
+<p><strong>The quotes are real.</strong> Epic's Tim Sweeney <a href="https://x.com/TimSweeneyEpic/status/2134307728604484042">called the block</a> "absolutely not a safety feature". Hugging Face CEO Clem Delangue <a href="https://x.com/ClementDelangue/status/2134178008927748568">said</a> it makes the world "much more unsafe" by concentrating power. Transformer co-author Lukasz Kaiser <a href="https://x.com/lukaszkaiser/status/2134130782893699114">wrote</a> that it has "nothing to do with security".</p>
+<p><strong>"Mass unsubscription rallies" goes too far.</strong> We found posts, not rallies, and <a href="https://www.trendingtopics.eu/declaude-anthropic-ai-research-backlash/">no reliable cancellation figures</a>.</p>
+<p><strong>The pull request didn't start as this protest.</strong> It was opened about eight hours before the earliest post we found sharing the announcement. Its author calls it a joke, and objects that Rattle came out without input from researchers in the field. The crowd gave it the wider meaning.</p>
+<p><strong>Matthew Berman stretches the policy.</strong> The video says other companies can't use Claude for anything to do with language models. The block covers pretraining. Anthropic says fine-tuning and everyday coding aren't targeted, and blocked work goes to Opus 5.5. Berman urges viewers to reconsider paying for Claude; the video is sponsored by Grok Bot, and Grok is a Claude rival.</p>
+<p><strong>Anthropic's case.</strong> It argues that training shortcuts spread quickly and can't be recalled, and could help others build powerful models without safeguards, speed AI up beyond human control or help China catch up. Its own discoveries, it says, can be guarded. On December 21 it <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">acknowledged the criticism</a>, kept the block and said it affects fewer than 0.1% of sessions. It also said it is "sympathetic" to the view that its internal research should have limits, and backs laws covering every frontier lab.</p>
+<p><strong>How wide is the anger?</strong> Engineer Tejas Kumar, who opposes the block, <a href="https://tej.as/blog/who-controls-ai">sorted 374 comments</a>: 291 against, 8 for. Kumar notes that a pile-on isn't a poll.</p>
+<h3>Why it matters</h3>
+<p>Much of modern AI was built on openly shared research and code, and some of the people who share it are now trying to shut one company out. The dispute is about who decides what is too dangerous to help with, and whether a company can set that rule for others while exempting itself.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener"><span>Anthropic: Opus 5.6 launch post, with its reply to the criticism</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener"><span>TechCrunch: Is Anthropic restricting AI research for safety, or to &#x27;kneecap&#x27; its competitors?</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://tej.as/blog/who-controls-ai" target="_blank" rel="noopener"><span>Tejas Kumar: Who controls AI? (the count of 374 comments)</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="mistral-5" class="item" aria-labelledby="mistral-5-t" data-title="Mistral 5 Nano: a 95B open model that can run on a big Mac · Dec 17"><div class="run"><span class="n">07 / 10</span><span class="t">Mistral 5 Nano: a 95B open model that can run on a big Mac</span><a href="#contents">Contents</a></div><p class="meta">Thu, Dec 17, 2026 · 4 min read</p><h2 class="title" id="mistral-5-t">Mistral 5 Nano: a 95B open model that can run on a big Mac</h2><p class="lede">Mistral released previews of two open-weight models built with NVIDIA: Mistral 5 Nano, with 95 billion parameters, and the larger Flash, with 422 billion. Nano is small enough that people are already running it on high-memory Macs and gaming PCs.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The release, sizes and home-computer speeds match their sources, but the 35.7 score is from an older version of the index (it is now 33), and the Mac and graphics card speeds come from individual users and developers.</p></div><div class="sources"><a class="ulink" href="https://mistral.ai/news/mistral-5" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://theaibridges.substack.com/p/claude-opus-56-is-out-astra-still" target="_blank" rel="noopener">The AI Bridges</a><a class="ulink share" href="mistral-5/" data-title="Mistral 5 Nano: a 95B open model that can run on a big Mac">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>Imagine a huge team of experts in one building. For each small piece of an answer, only a few of them get up and help. That makes the work quick, because most of the team is resting. But the building still needs a chair for everyone. That is why this AI can answer fast on a home computer, yet needs a computer with a lot of memory.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 17, the French company Mistral <a href="https://mistral.ai/news/mistral-5">released previews of two Mistral 5 models</a>, nicknamed NemoChonks and built with NVIDIA. Both are open weight, so anyone can download them.</p>
+<p>Nano has 95 billion parameters, the adjustable numbers that make up a model. Flash has 422 billion and is meant for servers. The files first appeared as bare torrent links on X, before the full announcement.</p>
+<h3>How it works</h3>
+<p>Both models are a "mixture of experts". Nano uses only 6.7 billion of its parameters for each token, a small piece of a word. That keeps it fast, but all 95 billion still have to sit in memory.</p>
+<p>The usual trick is to store each number in about 4 bits, which shrinks Nano to roughly 53 to 55 GB. Results people have published so far:</p>
+<ul>
+<li><strong>M5 Max Mac, 128 GB:</strong> 73 tokens a second, with a 53.5 GB memory peak on short prompts (<a href="https://huggingface.co/TokenAI-zer/NemoChonk-Nano-95B-A7B-Preview-4bit-MLX">test</a>).</li>
+<li><strong>M5 Ultra Mac, 96 GB:</strong> 102 tokens a second, before extra speed-ups (<a href="https://libre-software.net/ai/mistral-5-nano-mac-studio-m5-ultra/">test</a>).</li>
+<li><strong>M1 Max Mac, 64 GB:</strong> 23.5 tokens a second, with the graphics memory limit raised and only about 7% of memory left free (<a href="https://huggingface.co/grokked-it/Mistral-5-Nano-95B-A7B-Preview-GGUF">test</a>).</li>
+</ul>
+<p>A free program called <a href="https://github.com/V3sr/chonk.cpp">chonk.cpp</a> takes another route. It keeps the busiest experts on a graphics card and the rest in ordinary memory. On a 24 GB RTX 3090, its developer measured 91 tokens a second, against 37 for the popular llama.cpp with the same file.</p>
+<h3>Fact vs hype</h3>
+<ul>
+<li><strong>The score has already changed.</strong> Mistral's model card lists Nano at 35.6 on the Artificial Analysis index. A tougher version of the index arrived a day after launch, and Nano now <a href="https://artificialanalysis.ai/models/mistral-5-0-nano">scores 33</a>. Qwen 4 is at 24, so Nano still has a clear lead.</li>
+<li><strong>"The best open models ever released" is marketing.</strong> Mistral adds "pound-for-pound", but its own chart puts Flash behind Kimi K3.1 Pro and just behind DeepSeek.</li>
+<li><strong>Flash still trails the top closed models.</strong> In blind coding comparisons Mistral published, Flash was preferred 28% of the time against Claude Opus 5.5.</li>
+<li><strong>It has weak spots.</strong> Nano scored only about 20% on a test of factual recall, so give it documents to work from.</li>
+<li><strong>The home speeds are small tests.</strong> They come from single users and developers, with different settings, so don't treat them as a ranking.</li>
+</ul>
+<p>The license is mostly permissive. Companies with over $1 billion in yearly revenue, or that sell access to models as a service, need a separate agreement.</p>
+<h3>Why it matters</h3>
+<p>Models you can download keep working offline, keep your data on your own machine, and can't be switched off by their maker. Nano brings a noticeably stronger one within reach of expensive home computers, though not ordinary laptops.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank" rel="noopener"><span>Hugging Face: Mistral 5 Nano model card and download</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://artificialanalysis.ai/models/mistral-5-0-nano" target="_blank" rel="noopener"><span>Artificial Analysis: Mistral 5 Nano scores, cost and speed</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://libre-software.net/ai/mistral-5-nano-mac-studio-m5-ultra/" target="_blank" rel="noopener"><span>Libre Software: Mistral 5 Nano tested on a 96 GB Mac Studio</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="kimi-k3-2-flash" class="item" aria-labelledby="kimi-k3-2-flash-t" data-title="Kimi K3.2 Flash matches its big sibling&#x27;s score for less money · Dec 22"><div class="run"><span class="n">08 / 10</span><span class="t">Kimi K3.2 Flash matches its big sibling&#x27;s score for less money</span><a href="#contents">Contents</a></div><p class="meta">Tue, Dec 22, 2026 · 4 min read</p><h2 class="title" id="kimi-k3-2-flash-t">Kimi K3.2 Flash matches its big sibling&#x27;s score for less money</h2><p class="lede">Moonshot AI released Kimi K3.2 Flash, a smaller and cheaper model that scored 43 on the Artificial Analysis index, level with its own larger K3.1 Pro. It works in Kimi&#x27;s apps now, but open API access and the downloadable version are still to come.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The score, token count and prices all check out, but the 43 comes from Max effort, which Moonshot does not recommend for everyday work, and Qwen 4 is a far smaller model that you can already download.</p></div><div class="sources"><a class="ulink" href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://theaibridges.substack.com/p/claude-opus-56-is-out-astra-still" target="_blank" rel="noopener">The AI Bridges</a><a class="ulink share" href="kimi-k3-2-flash/" data-title="Kimi K3.2 Flash matches its big sibling&#x27;s score for less money">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>AI companies charge by the token, which is a small piece of a word. Imagine two taxis: one charges much less per mile, but takes a longer route. You still save money, just not as much as the sign on the door suggests. Kimi K3.2 Flash is the cheap taxi with the long route. To compare prices fairly, look at the cost of the whole trip.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 22, the Chinese company Moonshot AI <a href="https://www.kimi.ai/blog/kimi-k3-2-flash">introduced Kimi K3.2 Flash</a>, its "first attempt to build a smaller model with a focus on speed and cost efficiency". It accepts text, images and video, and can hold up to a million tokens at once.</p>
+<p>It is live on Kimi's website and apps, and in its Kimi Code tool. Moonshot says API access and the open model weights, the files you would need to run it yourself, will follow "in the coming weeks". When we checked on December 23, its <a href="https://platform.kimi.ai/docs/pricing/chat">developer docs</a> still said the model wasn't available there yet and told people to contact sales.</p>
+<h3>How it works</h3>
+<p>Reasoning models write out long working notes before they answer, and developers pay for those notes. That makes two numbers matter: the price per token, and how many tokens a job takes.</p>
+<p>Flash will cost $0.30 per million tokens in and $1.20 out, against $2 and $10 for K3.1 Pro. But <a href="https://artificialanalysis.ai/models/kimi-k3-2-flash">Artificial Analysis</a>, which runs its own tests, counted about 277,000 output tokens per task, against about 81,000 for K3.1 Pro.</p>
+<p>So the price per token is roughly seven to eight times lower, while the cost per test task is only about three times lower: $1.54 against $4.59.</p>
+<h3>Fact vs hype</h3>
+<ul>
+<li><strong>The score is real, with a condition.</strong> Flash scored 43 at Max effort, its hardest-thinking setting. Moonshot says it tends to overthink there, and suggests Low or High for everyday work.</li>
+<li><strong>A tie on average isn't a tie everywhere.</strong> K3.1 Pro did better on a test of command-line work (68 against 57) and on factual recall (49 against 36). Moonshot itself says K3.1 Pro is still stronger on demanding tasks.</li>
+<li><strong>The Qwen comparison is lopsided.</strong> <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Qwen 4</a> scored 24, but it is a small model that people can already download and run at home. It also cost less than half as much per task.</li>
+<li><strong>"Flash" is not yet a measured speed.</strong> Artificial Analysis had no speed figures for it when we looked.</li>
+<li><strong>Important details are missing.</strong> Moonshot hasn't said how big the model is, and the license will only be known when the weights are published.</li>
+</ul>
+<p>Moonshot also lists a flaw it calls "scope overreach": the model may occasionally explore files or folders outside the job it was given. It advises setting explicit limits and running it in a sandbox, a sealed-off area.</p>
+<h3>Why it matters</h3>
+<p>A cheap model now matches a much pricier one on a broad independent test. It also shows why price per token can mislead: this model writes so much that the saving per job is far smaller than the price list suggests.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://artificialanalysis.ai/models/kimi-k3-2-flash" target="_blank" rel="noopener"><span>Artificial Analysis: Kimi K3.2 Flash scores, tokens and cost</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener"><span>Kimi API docs: prices and availability</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/" target="_blank" rel="noopener"><span>SiliconANGLE: Moonshot launches Kimi K3.2 Flash</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="gpt-ada-games" class="item" aria-labelledby="gpt-ada-games-t" data-title="OpenAI&#x27;s GPT-Ada helped build two downloadable games in two weeks · Dec 21"><div class="run"><span class="n">09 / 10</span><span class="t">OpenAI&#x27;s GPT-Ada helped build two downloadable games in two weeks</span><a href="#contents">Contents</a></div><p class="meta">Mon, Dec 21, 2026 · 4 min read</p><h2 class="title" id="gpt-ada-games-t">OpenAI&#x27;s GPT-Ada helped build two downloadable games in two weeks</h2><p class="lede">On December 21, OpenAI showed two games that small teams built in about two weeks with GPT-Ada, a model only selected partners can use. CRITTERZ is based on an upcoming animated film, Bite Size Town casts you as a hungry stapler, and both are free research previews for Mac and Windows.</p><div class="verdict" style="--vc:var(--overstated)"><span class="v overstated">Overstated</span><p>The games are real and free to download, but the time savings are OpenAI&#x27;s own account, nothing in it supports &quot;100x&quot;, and the one press hands-on we found praised the look of CRITTERZ and called its gameplay clunky.</p></div><div class="sources"><a class="ulink" href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://x.com/alex_grankin/status/2135504197143396426" target="_blank" rel="noopener">Alex Grankin</a><a class="ulink share" href="gpt-ada-games/" data-title="OpenAI&#x27;s GPT-Ada helped build two downloadable games in two weeks">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>In most video games, objects are hollow, like a chocolate egg. If a player can bite a wooden duck in half, someone has to make the inside too, and the wood lines have to match on both pieces. That is slow work for an artist. OpenAI says its new AI helped make one duck like that in four hours. People still chose the ideas, planned the adventure and wrote what the characters say.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 21, OpenAI <a href="https://openai.com/index/next-generation-game-development">published two games</a> made with GPT-Ada, an unreleased model open only to selected partners. Both are free research previews for Mac and Windows.</p>
+<ul>
+<li><strong>CRITTERZ</strong> turns the island from an upcoming animated film into an adventure game. OpenAI worked with the filmmakers, Native Foreign and Amersia.</li>
+<li><strong>Bite Size Town</strong> is an original game. You start as a stapler biting a wooden apple and grow until a house fits in your jaws.</li>
+</ul>
+<p>OpenAI says small teams built both in about two weeks. It doesn't say how many people, or what the computing cost.</p>
+<h3>How it works</h3>
+<p><strong>The model</strong> built the main character, Skye, from film clips and concept art, including movements the film never showed. It also made the landscape, the bending grass and the glider physics.</p>
+<p><strong>People</strong> supplied the film material, picked one idea from dozens of prototypes, placed characters, wrote dialogue and refined how objects break. Specialists at Epic Games, which makes the Unreal Engine, shared advice for Bite Size Town.</p>
+<p><strong>Two custom tools</strong> connected them. Character Studio let artists adjust Skye's eyebrows, eyelids and mouth separately. A 3D map editor let the team lay out a mission, which OpenAI says was playable an hour after the model got the map.</p>
+<p>Breakable objects were the hard part. Each piece needs its own inner surfaces, with wood grain that lines up across the cuts.</p>
+<h3>Fact vs hype</h3>
+<p>Alex Grankin writes that game development coding "is about to be solved" and that this will speed things up "100x". That is a forecast. OpenAI's best example is one wooden duck made in four hours instead of "a full week", or roughly 10 times faster for a 40-hour week. Earlier on, the same page says "multiple days".</p>
+<p>What has been checked, and what hasn't:</p>
+<ul>
+<li><strong>The duck is built as described.</strong> Engineer Satyajit Ghana <a href="https://ai.satyajit.si/articles/openai-ada-unreal-game.md">decoded the 3D file on OpenAI's page</a> and found the 16 large chunks and 37 fragments. Ghana doesn't report playing the games.</li>
+<li><strong>The four hours and the week are OpenAI's word.</strong> So is the claim that about 600 more objects got the same level of detail. It doesn't say how many needed fixing.</li>
+<li><strong>The praise on the page comes from partners and engine makers,</strong> including Epic and Unity.</li>
+</ul>
+<p>Independent play reports are thin. <a href="https://www.axios.com/2026/12/22/openai-critterz-video-game-code">Axios played CRITTERZ</a> and liked the island, the physics and a giant spider boss. It found the gameplay "clunky and choppy", possibly because of the MacBook Air it ran on, and the dialogue "way too basic".</p>
+<p>On <a href="https://news.ycombinator.com/item?id=50990964">Hacker News</a>, some called the demos generic or underwhelming, mostly without saying they had played. One commenter said their girlfriend was playing CRITTERZ and was "absolutely delighted". We found no independent review of Bite Size Town.</p>
+<h3>Why it matters</h3>
+<p>Trying out a game idea usually takes weeks, so most ideas never get tried. If AI makes rough versions cheap, small teams can test many more of them. These two previews also show what is left to do: a good-looking world is not yet a fun game.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://www.youtube.com/watch?v=Fe1KhJWR-UI" target="_blank" rel="noopener"><span>▶ Watch: The future of game development</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.axios.com/2026/12/22/openai-critterz-video-game-code" target="_blank" rel="noopener"><span>Axios: We played OpenAI&#x27;s &quot;Critterz&quot; video game</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://ai.satyajit.si/articles/openai-ada-unreal-game.md" target="_blank" rel="noopener"><span>Satyajit Ghana: GPT-Ada&#x27;s Unreal games, taken apart</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development" target="_blank" rel="noopener"><span>The Decoder: OpenAI unveils GPT-Ada for game development</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><article id="chatgpt-financial-services" class="item" aria-labelledby="chatgpt-financial-services-t" data-title="ChatGPT for Financial Services adds screeners and analyst estimates · Dec 22"><div class="run"><span class="n">10 / 10</span><span class="t">ChatGPT for Financial Services adds screeners and analyst estimates</span><a href="#contents">Contents</a></div><p class="meta">Tue, Dec 22, 2026 · 4 min read</p><h2 class="title" id="chatgpt-financial-services-t">ChatGPT for Financial Services adds screeners and analyst estimates</h2><p class="lede">On December 22, OpenAI updated ChatGPT for Financial Services, its plan for banks and investment firms, with GPT-6.3 Astra, a new financial search index and a tool that builds shortlists of companies. It also added analyst estimates from LSEG and private company data from Grata; no price is published.</p><div class="verdict" style="--vc:var(--confirmed)"><span class="v confirmed">Confirmed</span><p>The update and its data sources check out in OpenAI&#x27;s own documents, but the win over Claude Fable 5.2 is on OpenAI&#x27;s internal test, and an outside test of analyst research puts Fable first and GPT-6.3 Astra 12th.</p></div><div class="sources"><a class="ulink" href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">Primary source</a><a class="ulink" href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">OpenAI</a><a class="ulink share" href="chatgpt-financial-services/" data-title="ChatGPT for Financial Services adds screeners and analyst estimates">Share</a></div><details class="plain"><summary>Explain it simply</summary><p>Companies publish long reports about their money, and important facts can hide in the tiny notes at the bottom. Imagine looking for one sentence in a stack of phone books. OpenAI&#x27;s tool reads and summarizes the reports ahead of time, a bit like making a very good index for the back of a book. Then it can find the right page faster when someone asks. It can still be wrong, so people need to check its answers.</p></details><div class="prose"><h3>What happened</h3>
+<p>On December 22, OpenAI <a href="https://openai.com/index/chatgpt-financial-services-updates">updated ChatGPT for Financial Services</a>, a product it <a href="https://openai.com/index/introducing-chatgpt-financial-services/">launched in September</a>. It now uses GPT-6.3 Astra. Also new:</p>
+<ul>
+<li><strong>Company Screeners</strong> build a shortlist from criteria such as revenue growth above 10%.</li>
+<li><strong>LSEG I/B/E/S</strong> adds analysts' consensus estimates.</li>
+<li><strong>Grata Intelligence</strong> adds private company profiles, ownership and revenue estimates.</li>
+<li><strong>Email with ChatGPT</strong> compares two versions of a loan term sheet.</li>
+<li><strong>Earnings calls</strong> can be replayed from a line in the transcript.</li>
+</ul>
+<p>The Excel, Word and PowerPoint add-ins now share ChatGPT history and memory.</p>
+<p>It is for financial institutions only. Existing Enterprise customers ask their account team, and others contact sales. OpenAI publishes no price. The plan <a href="https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services">covers a whole workspace</a>, so it can't be mixed with standard Enterprise seats.</p>
+<h3>How it works</h3>
+<p>OpenAI hosts the included data itself and processes filings before anyone searches them, so details in footnotes are easier to find. Citations point back to specific tables and passages.</p>
+<p>The included data has limits. Daloopa's figures arrive 24 hours late, with a cap of 3,000 data points per user per month. Nasdaq quotes are delayed by at least 15 minutes. The LSEG estimates cover nine metrics.</p>
+<p>OpenAI says it encrypts firms' data and doesn't train on it by default. Administrators set retention and can export supported logs, and eligible firms can choose where content is stored.</p>
+<h3>Fact vs hype</h3>
+<p>OpenAI's headline result is its own: on 56 internal investment banking tasks, GPT-6.3 Astra averaged 50.9% against 46.8% for Claude Fable 5.2, at about 70% lower cost per task. That is also a reminder that the winner earned only about half the available score.</p>
+<p>Outside tests are mixed. All of these are from Vals AI, read on December 23:</p>
+<ul>
+<li><strong><a href="https://www.vals.ai/benchmarks/fabv2-1">Analyst research</a>:</strong> Fable 5.2 is first at 69.47%. Astra is 12th at 65.95% and cost about twice as much per test. Each score has an error of about two points, so the order isn't certain.</li>
+<li><strong><a href="https://www.vals.ai/benchmarks/emb-v1-1">Excel modeling</a>:</strong> Astra is first at 78.23%, just ahead of Fable at 77.38%.</li>
+</ul>
+<p>Vals gives models its own set of tools, so it doesn't measure OpenAI's full product. OpenAI says the new search index raised Astra's scores on two external benchmarks at all five effort levels. That compares its new index with its old one, not with a rival.</p>
+<p>The main rival is <a href="https://claude.com/solutions/financial-services">Claude for Financial Services</a>, which also connects to LSEG, PitchBook and Daloopa. Independent reaction to this update is sparse. Enterprise AI writer <a href="https://www.beri.net/article/chatgpt-for-financial-services-gpt-6-3-astra-company-screeners-lseg-ibes-grata-datasite-separate-workspace-plan-no-published-price-data-caps-bank-pilot-checklist">Rajesh Beri</a> says it is worth a pilot, but advises firms to keep their data subscriptions until they have scored the results.</p>
+<h3>Why it matters</h3>
+<p>AI companies are moving from one chatbot for everyone to versions built for a single profession, with licensed data included. The model is only part of the product: which data it can search, and what you may do with the results, matter just as much.</p></div><h3 class="label">Go further</h3><ul class="further"><li><a href="https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services" target="_blank" rel="noopener"><span>OpenAI Help Center: data sources, limits and access</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.vals.ai/benchmarks/fabv2-1" target="_blank" rel="noopener"><span>Vals AI: Finance Agent v2.1 leaderboard</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li><li><a href="https://www.cnbc.com/2026/09/10/openai-chatgpt-for-financial-services-targets-work-of-junior-bankers.html" target="_blank" rel="noopener"><span>CNBC: the September launch and junior bankers</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul></article><h2 class="label">Reading the verdicts</h2><dl class="legend"><dt><span class="v confirmed">Confirmed</span></dt><dd>The primary source backs what the roundup says.</dd><dt><span class="v claim">Claim</span></dt><dd>An opinion, forecast or statement someone made, reported accurately.</dd><dt><span class="v overstated">Overstated</span></dt><dd>The roundup goes further than the source does.</dd><dt><span class="v unconfirmed">Unconfirmed</span></dt><dd>No primary source could be found.</dd></dl><script>
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest("a.share");
+  if (!a) return;
+  e.preventDefault();
+  if (navigator.share) { try { await navigator.share({ title: a.dataset.title, url: a.href }); } catch (_) {} return; }
+  try { await navigator.clipboard.writeText(a.href); a.textContent = "Link copied"; setTimeout(() => { a.textContent = "Share"; }, 2000); }
+  catch (_) { location.href = a.href; }
+});
+</script><script>
+(() => {
+  const home = location.pathname.replace(/[^/]*$/, "");
+  const items = [...document.querySelectorAll("article.item")];
+  const pageTitle = document.title;
+  let current = null;
+  function show(item) {
+    if (item === current) return;
+    current = item;
+    history.replaceState(null, "", item ? home + item.id + "/" : home);
+    document.title = item ? item.dataset.title : pageTitle;
+  }
+  function update() {
+    let at = null;
+    for (const item of items) { if (item.getBoundingClientRect().top <= 60) at = item; else break; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) at = items[items.length - 1] || at;
+    show(at);
+  }
+  let queued = false;
+  addEventListener("scroll", () => {
+    if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); }
+  }, { passive: true });
+  // links within the page scroll here instead of loading the story's address
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const target = a && document.getElementById(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    const item = target.matches("article.item") ? target : null;
+    history.pushState(null, "", item ? home + item.id + "/" : home);  // Back returns to where the jump started
+    current = item;
+    document.title = item ? item.dataset.title : pageTitle;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
+  update();
+})();
+</script>
+</main>
+<footer>Each item is written from its primary source. The verdict says how the roundup's wording holds up.</footer>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/roundup/sw.js?v=951dee4c5b").catch(() => {});
+  const note = async (line) => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const old = await cache.match("/roundup/alert-log");
+    const text = ((old ? await old.text() : "") + new Date().toISOString().slice(11, 19) + " page " + line + "\n").slice(-1500);
+    await cache.put("/roundup/alert-log", new Response(text));
+  };
+  const go = (url, how) => { if (url && url !== location.href) note(how + " to " + new URL(url).pathname).finally(() => { location.href = url; }); };
+  navigator.serviceWorker.addEventListener("message", (e) => e.data && go(e.data.open, "message"));
+  const tapped = async () => {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("roundup-alert");
+    const hit = await cache.match("/roundup/alert-open");
+    if (!hit) return;
+    await cache.delete("/roundup/alert-open");
+    const { url, at } = await hit.json();
+    if (Date.now() - at < 120000) go(url, "cache");
+  };
+  // The tap can reach the service worker a moment after the app is back, so look a few times.
+  const watch = () => [0, 400, 1000, 2000, 4000].forEach((ms) => setTimeout(tapped, ms));
+  watch();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watch(); });
+}
+</script>
+</body>
+</html>
